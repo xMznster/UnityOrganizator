@@ -89,6 +89,22 @@ export function groundFromBounds(bounds) {
   };
 }
 
+// Range of (p - centre) . right(angle) over the model, from bounds.extents; null when the
+// angle is not on the grid. right(a) = (cos a, 0, -sin a); right(a + 180) = -right(a).
+function extentRange(extents, angle, cx, cz) {
+  const steps = wrap360(angle) / extents.step;
+  const index = Math.round(steps);
+  if (Math.abs(steps - index) > 1e-6) return null;
+  const count = extents.min.length;
+  const k = index % count;
+  const flipped = Math.floor(index / count) % 2 === 1;
+  const [s, c] = sinCosDeg(k * extents.step);
+  const offset = cx * c - cz * s;
+  const lo = extents.min[k] - offset;
+  const hi = extents.max[k] - offset;
+  return flipped ? [-hi, -lo] : [lo, hi];
+}
+
 /**
  * One framing shared by every yaw (and every animation frame, when `bounds` is the union
  * over the animation): the model fits in the frame for ALL the given yaws.
@@ -98,7 +114,9 @@ export function groundFromBounds(bounds) {
  * the floor (bounds.min y) lands on the same pixel row for every yaw. That row is
  * snapped to a whole pixel so feet do not shimmer between directions.
  *
- * @param {{ min: number[], max: number[] }} bounds  world-space box
+ * @param {{ min: number[], max: number[], extents?: object }} bounds  world-space box; with the optional
+ *        `extents` from SceneAdapter.bounds() the fit is tighter (measured silhouette width per yaw
+ *        instead of the box corners)
  * @param {number} pitch       degrees
  * @param {number[]} yaws      degrees
  * @param {number} frameW      frame width in pixels
@@ -128,7 +146,32 @@ export function frameBounds(bounds, pitch, yaws, frameW, frameH, opts = {}) {
   let hMax = 0;
   let vMin = Infinity;
   let vMax = -Infinity;
+  const [sp, cp] = sinCosDeg(pitch);
+  const extents = bounds.extents && bounds.extents.step > 0 ? bounds.extents : null;
   for (const yaw of list) {
+    // Tight path: the horizontal range of the model along a direction, measured on the
+    // real vertices (bounds.extents), for yaws that fall on its angular grid.
+    if (extents) {
+      const side = extentRange(extents, yaw, cx, cz); //        along the camera's right axis
+      const depth = extentRange(extents, yaw - 90, cx, cz); //  along the horizontal axis towards the camera
+      if (side && depth) {
+        if (side[1] > hMax) hMax = side[1];
+        if (-side[0] > hMax) hMax = -side[0];
+        let lo = cp * (min[1] - cyBox) - sp * (sp >= 0 ? depth[1] : depth[0]);
+        let hi = cp * (max[1] - cyBox) - sp * (sp >= 0 ? depth[0] : depth[1]);
+        if (extents.vMin && extents.pitch === pitch) {
+          // exact vertical range measured for this pitch; re-centre it on (cx, cyBox, cz)
+          const j = Math.round(wrap360(yaw) / extents.step) % extents.vMin.length;
+          const [sy, cy] = sinCosDeg(j * extents.step);
+          const offset = cp * cyBox - sp * (cx * sy + cz * cy);
+          lo = extents.vMin[j] - offset;
+          hi = extents.vMax[j] - offset;
+        }
+        if (lo < vMin) vMin = lo;
+        if (hi > vMax) vMax = hi;
+        continue;
+      }
+    }
     const { right, up } = viewBasis(yaw, pitch);
     for (let corner = 0; corner < 8; corner++) {
       const x = (corner & 1 ? max[0] : min[0]) - cx;
@@ -142,7 +185,6 @@ export function frameBounds(bounds, pitch, yaws, frameW, frameH, opts = {}) {
       if (v > vMax) vMax = v;
     }
   }
-  const [sp, cp] = sinCosDeg(pitch);
   if (shadowRadius > 0) {
     let ratio = sp < 0 ? -sp : sp;
     if (ratio < shadowMinRatio) ratio = shadowMinRatio;
@@ -154,8 +196,8 @@ export function frameBounds(bounds, pitch, yaws, frameW, frameH, opts = {}) {
 
   const availW = Math.max(1, frameW - 2 * padding);
   const availH = Math.max(1, frameH - 2 * padding);
-  let vSpan = vMax - vMin;
-  let hSpan = 2 * hMax;
+  const vSpan = vMax - vMin;
+  const hSpan = 2 * hMax;
   let worldHeight = Math.max((vSpan * frameH) / availH, (hSpan * frameH) / availW);
   if (!(worldHeight > 0)) worldHeight = 1; // empty or single-point bounds
   worldHeight /= zoom;

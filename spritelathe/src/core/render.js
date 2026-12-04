@@ -61,7 +61,7 @@ export const STYLE_DEFAULTS = {
     doc: 'Strength of the directional light. Above 1 widens the fully lit band.',
   },
   ambient: {
-    group: 'light', type: 'number', default: 0.3, min: 0, max: 1, step: 0.05, label: 'Ambient',
+    group: 'light', type: 'number', default: 0.25, min: 0, max: 1, step: 0.05, label: 'Ambient',
     doc: 'Base light level before the directional light is added. Higher shrinks the shadow bands.',
   },
   bands: {
@@ -69,7 +69,7 @@ export const STYLE_DEFAULTS = {
     doc: 'Number of light levels. 0 = smooth shading, 1 = flat colour, 2-4 = classic cel shading.',
   },
   shadowDarkness: {
-    group: 'light', type: 'number', default: 0.5, min: 0, max: 1, step: 0.05, label: 'Shadow darkness',
+    group: 'light', type: 'number', default: 0.55, min: 0, max: 1, step: 0.05, label: 'Shadow darkness',
     doc: 'How dark the darkest band is. 0 = no shading at all, 1 = black.',
   },
   hueShift: {
@@ -127,7 +127,7 @@ export const STYLE_DEFAULTS = {
     doc: 'Inner line where neighbouring pixels belong to different meshes.',
   },
   innerObjectDepth: {
-    group: 'outline', type: 'number', default: 0.01, min: 0, max: 0.5, step: 0.005, label: 'Part line depth gap',
+    group: 'outline', type: 'number', default: 0.025, min: 0, max: 0.5, step: 0.005, label: 'Part line depth gap',
     doc: 'Lines between parts are only drawn where the parts are at least this far apart in depth (fraction of the frame height). 0 = always.',
   },
   innerDepth: {

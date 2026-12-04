@@ -94,7 +94,9 @@ function depthOf(object, root) {
  *   meshes: { id: number, name: string, vertices: number, triangles: number, skinned: boolean, visible: boolean }[],
  *   warnings: string[],
  *   setMeshVisible(id: number, visible: boolean): void,
- *   bounds(opts?: { clips?: string[], samples?: number, lockRoot?: boolean }): { min: number[], max: number[] },
+ *   bounds(opts?: { clips?: string[], samples?: number, lockRoot?: boolean, pitch?: number }):
+ *     { min: number[], max: number[], extents: { step: number, min: number[], max: number[],
+ *       pitch?: number, vMin?: number[], vMax?: number[] } },
  *   sample(clip: string | null, time: number, opts?: { lockRoot?: boolean }): object,
  *   dispose(): void
  * }}
@@ -104,6 +106,12 @@ function depthOf(object, root) {
  * on (clip, time, lockRoot) and the visibility flags, never on earlier calls.
  * Meshes are skipped while they (or an ancestor) have visible = false, or after
  * setMeshVisible(id, false); triObject always holds the stable mesh id.
+ *
+ * bounds().extents is an optional refinement of the box that camera.js frameBounds() uses
+ * for a tighter fit: for k = 0..15, min[k]..max[k] is the range of x * cos(a) - z * sin(a)
+ * over all vertices, a = k * step degrees (the model's horizontal extent as seen from yaw a).
+ * When bounds() is given the camera `pitch`, extents.vMin[j]..vMax[j] (j = 0..31) is also the
+ * exact vertical range, in world units along the screen's up axis, as seen from yaw j * step.
  *
  * lockRoot removes the net horizontal travel of the clip: the node that carries the
  * root motion is moved back by (travel from first to last frame) * time / duration, so a
@@ -360,9 +368,21 @@ export function createSceneAdapter(object3d, clips = []) {
       _v.x -= dx * k;
       _v.z -= dz * k;
       if (node.parent) _v.applyMatrix4(_m.copy(node.parent.matrixWorld).invert());
+      lockedNode = node;
+      lockedPosition.copy(node.position);
       node.position.copy(_v);
       node.updateMatrixWorld(true);
     }
+  }
+
+  // The mixer only writes a property when its animated value changes, so the root
+  // position moved by lockRoot is put back once the geometry has been read.
+  let lockedNode = null;
+  const lockedPosition = new THREE.Vector3();
+  function releaseRoot() {
+    if (!lockedNode) return;
+    lockedNode.position.copy(lockedPosition);
+    lockedNode = null;
   }
 
   // ---- geometry extraction ------------------------------------------------------
@@ -466,7 +486,21 @@ export function createSceneAdapter(object3d, clips = []) {
 
   function sample(clip, time, opts = {}) {
     applyPose(clip, time || 0, !!opts.lockRoot);
-    return build();
+    const result = build();
+    releaseRoot();
+    return result;
+  }
+
+  // Horizontal support directions for bounds().extents: direction k is the camera's
+  // "right" axis at yaw k * 11.25 degrees, (cos a, 0, -sin a). Snapped to 1e-9 so the
+  // table is the same on every engine.
+  const EXTENT_DIRECTIONS = 16;
+  const extentX = new Float64Array(EXTENT_DIRECTIONS);
+  const extentZ = new Float64Array(EXTENT_DIRECTIONS);
+  for (let k = 0; k < EXTENT_DIRECTIONS; k++) {
+    const a = (k * Math.PI) / EXTENT_DIRECTIONS;
+    extentX[k] = Math.round(Math.cos(a) * 1e9) / 1e9;
+    extentZ[k] = -Math.round(Math.sin(a) * 1e9) / 1e9;
   }
 
   function bounds(opts = {}) {
@@ -474,13 +508,43 @@ export function createSceneAdapter(object3d, clips = []) {
     const samples = Math.max(1, Math.floor(opts.samples || 1));
     const min = [Infinity, Infinity, Infinity];
     const max = [-Infinity, -Infinity, -Infinity];
+    const eMin = new Array(EXTENT_DIRECTIONS).fill(Infinity);
+    const eMax = new Array(EXTENT_DIRECTIONS).fill(-Infinity);
+    // Optional: exact vertical screen range per yaw for one camera pitch.
+    const hasPitch = typeof opts.pitch === 'number';
+    const pitchRad = hasPitch ? (opts.pitch * Math.PI) / 180 : 0;
+    const sinPitch = Math.sin(pitchRad);
+    const cosPitch = Math.cos(pitchRad);
+    const vMin = new Array(EXTENT_DIRECTIONS * 2).fill(Infinity);
+    const vMax = new Array(EXTENT_DIRECTIONS * 2).fill(-Infinity);
     const grow = (s) => {
       const p = s.positions;
       for (let i = 0, n = s.vertexCount * 3; i < n; i += 3) {
-        for (let k = 0; k < 3; k++) {
-          const value = p[i + k];
-          if (value < min[k]) min[k] = value;
-          if (value > max[k]) max[k] = value;
+        const x = p[i], y = p[i + 1], z = p[i + 2];
+        if (x < min[0]) min[0] = x;
+        if (x > max[0]) max[0] = x;
+        if (y < min[1]) min[1] = y;
+        if (y > max[1]) max[1] = y;
+        if (z < min[2]) min[2] = z;
+        if (z > max[2]) max[2] = z;
+        for (let k = 1; k < EXTENT_DIRECTIONS; k++) {
+          if (k === 8) continue;
+          const d = x * extentX[k] + z * extentZ[k];
+          if (d < eMin[k]) eMin[k] = d;
+          if (d > eMax[k]) eMax[k] = d;
+        }
+        if (hasPitch) {
+          // up(yaw) . p = cos(pitch) * y - sin(pitch) * (p . towardsCamera(yaw)),
+          // towardsCamera(yaw) = (sin yaw, 0, cos yaw) = (-extentZ, 0, extentX)
+          const cy = cosPitch * y;
+          for (let k = 0; k < EXTENT_DIRECTIONS; k++) {
+            const d = sinPitch * (z * extentX[k] - x * extentZ[k]);
+            const lo = cy - d, hi = cy + d;
+            if (lo < vMin[k]) vMin[k] = lo;
+            if (lo > vMax[k]) vMax[k] = lo;
+            if (hi < vMin[k + EXTENT_DIRECTIONS]) vMin[k + EXTENT_DIRECTIONS] = hi;
+            if (hi > vMax[k + EXTENT_DIRECTIONS]) vMax[k + EXTENT_DIRECTIONS] = hi;
+          }
         }
       }
     };
@@ -497,7 +561,17 @@ export function createSceneAdapter(object3d, clips = []) {
       }
     }
     if (min[0] === Infinity) return { min: [0, 0, 0], max: [0, 0, 0] };
-    return { min, max };
+    eMin[0] = min[0];
+    eMax[0] = max[0];
+    eMin[8] = -max[2];
+    eMax[8] = -min[2];
+    const extents = { step: 180 / EXTENT_DIRECTIONS, min: eMin, max: eMax };
+    if (hasPitch) {
+      extents.pitch = opts.pitch;
+      extents.vMin = vMin;
+      extents.vMax = vMax;
+    }
+    return { min, max, extents };
   }
 
   const meshes = entries.map((e) => ({

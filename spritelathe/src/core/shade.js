@@ -95,7 +95,7 @@ export function shadeGBuffer(g, materials, light, style, out) {
   const dark = style.shadowDarkness;
   const shift = style.hueShift;
   const rim = style.rim;
-  const rimEdge = 1 - style.rimWidth;
+  const rimWidth = style.rimWidth;
   const coolR = 1 + (COOL[0] - 1) * shift, coolG = 1 + (COOL[1] - 1) * shift, coolB = 1 + (COOL[2] - 1) * shift;
   const warmR = 1 + (WARM[0] - 1) * shift, warmG = 1 + (WARM[1] - 1) * shift, warmB = 1 + (WARM[2] - 1) * shift;
 
@@ -148,7 +148,7 @@ export function shadeGBuffer(g, materials, light, style, out) {
         gg *= m * (coolG + (warmG - coolG) * value);
         b *= m * (coolB + (warmB - coolB) * value);
       }
-      if (rim > 0 && nz < 1 - rimEdge && nz >= 0 && ndl > 0) {
+      if (rim > 0 && nz < rimWidth && nz >= 0 && ndl > 0) {
         r += (255 - r) * rim;
         gg += (255 - gg) * rim;
         b += (255 - b) * rim;
@@ -459,10 +459,28 @@ export function drawInnerLines(o, style, worldHeight) {
       }
     }
   }
+  // A line pixel with no other line pixel around it is a dot, not a line: drop it.
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      const p = y * width + x;
+      if (marks[p] !== 1) continue;
+      let linked = false;
+      for (let dy = -1; dy <= 1 && !linked; dy++) {
+        const yy = y + dy;
+        if (yy < 0 || yy >= height) continue;
+        for (let dx = -1; dx <= 1; dx++) {
+          const xx = x + dx;
+          if ((dx === 0 && dy === 0) || xx < 0 || xx >= width) continue;
+          if (marks[yy * width + xx] !== 0) { linked = true; break; }
+        }
+      }
+      if (!linked) marks[p] = 2;
+    }
+  }
   const fixed = style.innerColor === 'auto' ? null : parseColor(style.innerColor);
   const amount = style.innerDarken;
   for (let p = 0, n = width * height; p < n; p++) {
-    if (!marks[p]) continue;
+    if (marks[p] !== 1) continue;
     const i = p * 4;
     if (fixed) {
       rgba[i] = fixed[0];
