@@ -1,0 +1,1469 @@
+{
+ "A1": {
+  "id": "A1",
+  "name": "Browser-only German e-invoice tool (ZUGFeRD / XRechnung), one-time license",
+  "concrete_product": "Offline-capable static web app (PWA) for German freelancers and micro-businesses that issue a handful of B2B invoices a month and refuse subscriptions: customer and article master data plus consecutive invoice numbers stored locally in the browser, export as ZUGFeRD/Factur-X (EN 16931) PDF and XRechnung XML, plus a local viewer for received e-invoices with CSV export. Free: viewer and single invoices. Paid: one-time 29 EUR license key that unlocks saved master data, number ranges, batch export and backup. Pure creation, viewing and validation cannot be the paid part, because all three are already free, unlimited and account-free elsewhere.",
+  "demand_evidence": [
+   {
+    "claim": "Google autocomplete (hl=de, fetched today) for 'e-rechnung erstellen' lists 'e-rechnung erstellen kostenlos' first, then '... kostenlos elster', '... programm', '... software'; for 'zugferd erstellen' it lists '... kostenlos', '... open source', '... excel kostenlos'. Search interest exists but is explicitly looking for free.",
+    "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=de&gl=de&q=e-rechnung%20erstellen"
+   },
+   {
+    "claim": "Regulatory driver (per search-result summaries of ETL/IHK pages, not read in full): receive duty since 1 Jan 2025; issue duty from 1 Jan 2027 for businesses above 800,000 EUR prior-year turnover and from 1 Jan 2028 for all other B2B businesses; Kleinunternehmer (§ 19 UStG) never have to issue. The small businesses this product targets therefore have no legal pressure until 2028.",
+    "source_url": "https://www.etl.de/e-rechnung/zeitplan/"
+   },
+   {
+    "claim": "People do pay for e-invoicing, but as subscriptions with storage and accounts: kostenlose-erechnung.de sells Business at 119 EUR/year net and Business Plus at 229 EUR/year net on top of a free tier of 3 e-invoices a month.",
+    "source_url": "https://kostenlose-erechnung.de/ratgeber/e-rechnung-erstellen-kostenlos-tools/"
+   },
+   {
+    "claim": "A one-time-purchase desktop product exists: Billfix on Digistore24 is listed at 199 EUR (149 EUR promotional) as a no-subscription purchase with ZUGFeRD and XRechnung (seen in search-result summary only; no sales figures available).",
+    "source_url": "https://www.digistore24.com/product/708969?voucher=START50"
+   },
+   {
+    "claim": "Counter-evidence for a new entrant: eInvoiceTool, a free in-browser viewer/validator launched on Product Hunt in 2026, shows 1 upvote and 2 followers after 22 days.",
+    "source_url": "https://www.producthunt.com/products/einvoicetool"
+   }
+  ],
+  "competitors": [
+   {
+    "name": "firma.de E-Rechnung generator and 'E-Rechnung oeffnen' viewer",
+    "pricing": "Free, no registration, 'ohne Limit'; XML and PDF are generated in the browser; viewer validates with the KoSIT rules without uploading the file",
+    "url": "https://www.firma.de/e-rechnung/",
+    "weakness": "Single invoices only: up to 50 line items, one tax case, no credit notes or corrections, no non-EUR currencies, no saved customer database. AI fill-in sends data to a server."
+   },
+   {
+    "name": "Lexware E-Rechnungsgenerator",
+    "pricing": "Free, no registration (ZUGFeRD PDF)",
+    "url": "https://www.lexware.de/tools/e-rechnung-generator/",
+    "weakness": "Per search summary: no XRechnung for public authorities; exists as a funnel into the Lexware Office subscription."
+   },
+   {
+    "name": "PDF24 e-invoice generator",
+    "pricing": "Free, no registration, no stated limits (per kostenlose-erechnung.de comparison)",
+    "url": "https://kostenlose-erechnung.de/ratgeber/e-rechnung-erstellen-kostenlos-tools/",
+    "weakness": "No sending and no master-data management (per the same comparison; not verified on PDF24's own site)."
+   },
+   {
+    "name": "kostenlose-erechnung.de",
+    "pricing": "Free 3 e-invoices/month; Business 119 EUR/year net; Business Plus 229 EUR/year net",
+    "url": "https://kostenlose-erechnung.de/ratgeber/e-rechnung-erstellen-kostenlos-tools/",
+    "weakness": "Subscription and account needed for saved data; monthly cap on the free tier."
+   },
+   {
+    "name": "sevdesk free generator and viewer",
+    "pricing": "Free tier with up to 3 invoices/month; viewer free without registration",
+    "url": "https://sevdesk.de/e-rechnungsgenerator/",
+    "weakness": "Account needed for the free plan; funnel into a subscription."
+   },
+   {
+    "name": "B2Brouter viewer/validator",
+    "pricing": "Free; basic plan up to 24 transactions/year",
+    "url": "https://www.b2brouter.net/de/e-rechnung-validator/",
+    "weakness": "Registration required for the ZUGFeRD viewer (per search summary); files go to their server."
+   },
+   {
+    "name": "ELSTER viewer of the tax administration",
+    "pricing": "Free",
+    "url": "https://www.firma.de/e-rechnung-oeffnen/",
+    "weakness": "Viewer only (existence confirmed via firma.de's own page, which points to e-rechnung.elster.de; not opened directly)."
+   },
+   {
+    "name": "Billfix (Digistore24)",
+    "pricing": "One-time 199 EUR, 149 EUR promotional (search snippet)",
+    "url": "https://www.digistore24.com/product/708969?voucher=START50",
+    "weakness": "High price; desktop purchase. Shows the one-time niche is already occupied, with unknown sales."
+   },
+   {
+    "name": "Open-source libraries and apps (gflohr/e-invoice-eu, BeInX PWA, attestwire/en16931)",
+    "pricing": "Free, open source",
+    "url": "https://github.com/gflohr/e-invoice-eu",
+    "weakness": "Developer-oriented or unpolished; but they make it trivial for anyone to ship another free clone."
+   }
+  ],
+  "price_points": "Market anchors: free (firma.de, Lexware, PDF24, ELSTER, sevdesk tools); 119 to 229 EUR/year for cloud subscriptions (kostenlose-erechnung.de); 149 to 199 EUR one-time for desktop software (Billfix, search snippet). A realistic price for an unknown static tool is 19 to 39 EUR one-time; I would test 29 EUR.",
+  "distribution": "Only organic search and word of mouth. The German results for 'e-rechnung erstellen kostenlos', 'xrechnung viewer', 'zugferd validator' are held by Lexware, sevdesk, firma.de, Zoho, PDF24, B2Brouter, easybill, Papierkram and the tax administration, all with strong domains and content teams. A page on a github.io sub-path with no backlinks will realistically not reach page one. A single mydealz freebie post or a GitHub README could bring a short spike, but that requires the owner to post it and attracts users who want free tools.",
+  "owner_launch_steps": "1) Merge the branch (GitHub Pages deploy). 2) Payment account: Lemon Squeezy is no longer an option - its own docs state it accepts no new sign-ups and shuts down on 31 March 2027. Remaining no-backend route is Gumroad (account with real identity, payout details, product creation, paste product ID); fees reported at 10% + 0.50 USD per sale. Stripe Managed Payments is the official successor but reportedly delivers no license keys. 3) A commercial German website needs an Impressum with the owner's real name and address and a privacy notice, and commercial income normally requires a trade/tax registration if the owner does not already have one (stated from general knowledge, not verified today). Realistically 30 to 60 minutes plus payout verification, not 15.",
+  "owner_ongoing_work": "Format updates when XRechnung/ZUGFeRD versions change (competitors currently state XRechnung 3.0.2 and ZUGFeRD 2.5.2), which happens roughly yearly; support mail when a recipient's system rejects a file; license-key questions; income-tax/VAT reporting of Gumroad payouts. Estimated a few hours per quarter, with a spike at each format change.",
+  "operating_costs": "0 EUR fixed (GitHub Pages). Per sale: Gumroad about 10% + 0.50 USD, with some sources adding card processing on top (roughly 3.50 to 4.50 EUR on a 29 EUR sale).",
+  "legal_risk": "Medium. Invoices have tax consequences: a formally invalid e-invoice can cost the recipient input-VAT deduction, so wrong output creates liability claims and angry support; needs a clear disclaimer and no 'rechtssicher' promise. No personal data reaches the owner if everything stays in the browser. Client-side license check is trivially bypassable (commercial, not legal, risk). Impressum duty with the owner's home address applies.",
+  "buildable_and_testable_here": "Mostly yes. CII/UBL XML generation, a viewer and the UI can be built in Node and tested with Playwright. Open-source validators (KoSIT validator, Mustang, veraPDF) are Java tools; they can be used only if a JRE can be downloaded into the container (not confirmed). The hard part is a genuinely conformant PDF/A-3 with embedded XML, XMP metadata, fonts and ICC profile produced in the browser; passing veraPDF in one night is uncertain. Not testable: acceptance by real recipient systems (DATEV, ZRE/OZG-RE portals), the live Gumroad license check without an account, and real purchases.",
+  "time_to_first_revenue": "Months, if ever. No indexation or ranking for weeks; target users face no issue duty until 1 Jan 2028 and Kleinunternehmer never. A first sale before late 2027 would be luck.",
+  "failure_mode": "Everything a casual user needs (create, view, validate, in the browser, without account, without limit) is already free from firma.de, Lexware, PDF24 and the tax administration, and those sites own the search results, so nobody finds the new tool and nobody who finds it has a reason to pay.",
+  "unknowns": "Sales volumes of any one-time-license e-invoice product (none found). Whether PDF24 really has no limits (taken from a competitor's comparison). The ELSTER viewer was not opened directly. Exact Gumroad terms for German sellers (identity checks, minimum payout reportedly raised to 100 USD in March 2026 by one unconfirmed source, whether card processing is included in the 10%) and the current Gumroad license-verify API behaviour were not verified. Search volumes are not quantified (autocomplete only). Whether a Java runtime can be installed in the container. Legal statements on Impressum and trade registration are from general knowledge, not checked today.",
+  "scores": {
+   "revenue_potential": 2,
+   "low_initial_investment": 9,
+   "automation_potential": 8,
+   "low_maintenance": 4,
+   "short_time_to_revenue": 2,
+   "scalability": 5,
+   "low_operational_complexity": 7,
+   "feasibility_in_this_environment": 6
+  },
+  "score_reasoning": "Revenue 2: the paid job is given away by at least six well-funded incumbents, including an unlimited in-browser generator and validator, and a fresh free clone on Product Hunt got one upvote. Investment 9: no money, one payment account. Automation 8: static delivery plus license key runs unattended. Maintenance 4: format versions change and invoice rejections generate support. Time to revenue 2: no distribution and no legal pressure on the target group before 2028. Scalability 5: software scales, traffic does not. Complexity 7: no server, but payment account, Impressum and tax reporting remain. Feasibility 6: XML and UI are easy, conformant PDF/A-3 plus Java-based validation in one night is risky."
+ },
+ "A2": {
+  "id": "A2",
+  "name": "Browser-only Nebenkostenabrechnung generator for private landlords",
+  "concrete_product": "Static German web app for private landlords with 1 to 6 units (the typical case: one flat or a small house): enter the 17 BetrKV cost types, units, areas/persons and tenants; the app prorates tenant changes by day, applies selectable allocation keys, offsets prepayments, shows the § 35a EStG labour-cost shares and the CO2 cost split, and produces a cover letter plus statement per tenant as PDF. Everything stays in the browser (JSON backup). Full calculation and on-screen preview are free; a clean PDF without watermark for one billing year costs 19 EUR one-time via license key. Heating consumption billing under HeizkostenV would be limited to entering the metering company's result in version 1.",
+  "demand_evidence": [
+   {
+    "claim": "Market size: Haus & Grund's 2025 landlord survey (via search summary) puts private landlords at about 5.2 million people holding almost two thirds of rental housing, and the typical private landlord owns one rental flat.",
+    "source_url": "https://www.hausundgrund.de/sites/default/files/downloads/hug-vermieterbefragung2025pressekonferenz.pdf"
+   },
+   {
+    "claim": "Hard yearly deadline: the statement must reach the tenant within 12 months after the billing period (31 Dec 2026 for calendar year 2025); a landlord who misses it loses back-payment claims (§ 556 (3) BGB). This creates a recurring November/December rush.",
+    "source_url": "https://www.fachanwalt.de/magazin/mietrecht/nebenkostenabrechnung-frist"
+   },
+   {
+    "claim": "Google autocomplete (hl=de, fetched today) for 'nebenkostenabrechnung erstellen' includes '... kostenlos', '... vorlage', '... programm', '... online'; for 'nebenkostenabrechnung software' it shows '... kostenlos vollversion' and '... testsieger kostenlos'. People search for exactly this job, with a strong free bias.",
+    "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=de&gl=de&q=nebenkostenabrechnung%20erstellen"
+   },
+   {
+    "claim": "People pay yearly for it: objego charges 0.95 EUR per unit per month for its Nebenkosten tool with a 12-month minimum term and claims 'Tausende Vermieter' as users.",
+    "source_url": "https://objego.de/preise/"
+   },
+   {
+    "claim": "Buhl sells WISO Vermieter 365 from 34.99 EUR for up to 5 units, with 20 EUR add-on modules per further 5 units (from search-result summary of buhl.de; the page itself could not be fetched).",
+    "source_url": "https://www.buhl.de/produkte/wiso-vermieter"
+   },
+   {
+    "claim": "The exact concept already exists as a paid product: Nebenkosten-Guru is a single HTML file running locally in the browser, one-time 79.90 EUR (Pro 99.90 EUR), covering HeizkostenV, CO2 split, tenant changes and § 35a; it shows no customer counts or reviews.",
+    "source_url": "https://nebenkosten-guru.de"
+   },
+   {
+    "claim": "Low-end paid evidence: an Excel template for landlords with 1 to 5 units is sold on Digistore24 for 14.90 EUR one-time; the steuertipps Windows program costs 44.95 EUR and shows a single customer review.",
+    "source_url": "https://www.digistore24.com/product/709448"
+   }
+  ],
+  "competitors": [
+   {
+    "name": "WISO Vermieter 365 / Vermieter-Web (Buhl)",
+    "pricing": "From 34.99 EUR per year for up to 5 units; +20 EUR per extra 5-unit module (search summary)",
+    "url": "https://www.buhl.de/produkte/wiso-vermieter",
+    "weakness": "Account and yearly renewal; overkill for a single flat. Strong brand and retail presence."
+   },
+   {
+    "name": "objego",
+    "pricing": "Basics free; Nebenkosten tool 0.95 EUR per unit per month, 12-month minimum; Verwaltung 7.95 EUR/month",
+    "url": "https://objego.de/preise/",
+    "weakness": "Subscription with 12-month term, cloud account holding tenant data."
+   },
+   {
+    "name": "Nebenkosten-Guru",
+    "pricing": "79.90 EUR one-time (Pro 99.90 EUR); early-bird 39.95 EUR ran until 30 Sep 2026 per Capterra snippet",
+    "url": "https://nebenkosten-guru.de",
+    "weakness": "Four times the price proposed here; no visible reviews or operator name on the page. It is, however, more complete (heating cost billing, oil stock valuation) than a one-night build."
+   },
+   {
+    "name": "steuertipps NebenkostenAbrechnung",
+    "pricing": "44.95 EUR per yearly version",
+    "url": "https://shop.steuertipps.de/steuersoftware/nebenkostenabrechnung",
+    "weakness": "Windows 11 only, yearly repurchase, one review."
+   },
+   {
+    "name": "ImmoScout24 VermietenPlus",
+    "pricing": "From 9.90 EUR/month or 99 EUR/year, one-year minimum (search summary)",
+    "url": "https://www.immobilienscout24.de/eigentuemer/plus/nebenkostenabrechnung1.html",
+    "weakness": "Expensive bundle if only the statement is needed."
+   },
+   {
+    "name": "gesetz-ratgeber.de free generator",
+    "pricing": "Free, in-browser, no registration, PDF via print",
+    "url": "https://gesetz-ratgeber.de/rechner-vorlagen/nebenkostenabrechnung",
+    "weakness": "Area key only, no tenant-change proration, no CO2 split, heating share must be computed elsewhere."
+   },
+   {
+    "name": "Free Excel/Word/PDF templates (immoverkauf24, whk-controlling, immowelt)",
+    "pricing": "Free",
+    "url": "https://www.whk-controlling.de/wissen/nebenkostenabrechnung-vorlage",
+    "weakness": "Manual formulas, no guidance on proration or CO2 split; quality not checked."
+   },
+   {
+    "name": "Digistore24 Excel template",
+    "pricing": "14.90 EUR one-time",
+    "url": "https://www.digistore24.com/product/709448",
+    "weakness": "Spreadsheet, not guided; sales unknown."
+   }
+  ],
+  "price_points": "Free templates and one limited free generator; 14.90 EUR one-time (Excel template); 34.99 EUR/year (WISO, up to 5 units); about 11.40 EUR/year per unit (objego); 44.95 EUR per yearly version (steuertipps); 79.90 to 99.90 EUR one-time (Nebenkosten-Guru); 99 EUR/year (ImmoScout24). A 19 EUR per-billing-year unlock sits between the Excel template and WISO and is the only defensible position for an unknown tool.",
+  "distribution": "Organic search only. The query family is real (autocomplete confirms '... erstellen online/programm/kostenlos'), but results are held by Buhl, ImmoScout24, immowelt, Haufe, objego, heise and bank portals. A github.io sub-path with no backlinks will not rank for head terms; long-tail pages (for example tenant change mid-year, CO2 cost split calculator, § 35a statement) might pick up a trickle over 6 to 12 months. The current season ends on 31 Dec 2026, four weeks from today, too soon for a new page to be indexed and trusted, so the first realistic season is autumn 2027. Capterra/heise-download listings would help but need owner action.",
+  "owner_launch_steps": "1) Merge the branch. 2) Payment account: Lemon Squeezy has closed sign-ups and shuts down 31 March 2027 (stated in its own docs), so Gumroad is the practical no-backend option: account with real identity and payout details, create the product, paste the product ID. 3) Impressum with real name and address plus privacy notice on the page; trade/tax registration if not already self-employed (general knowledge, not verified today). 4) Optional but valuable: have someone with tenancy-law knowledge sanity-check a sample statement. Realistically 30 to 60 minutes plus payout verification.",
+  "owner_ongoing_work": "Once a year before the season: update the billing year, CO2 price and any changes to BetrKV/HeizkostenV/CO2KostAufG, and re-test. Support mail will include legal-flavoured questions ('may I bill X?') that the owner must decline to answer individually. Refund requests from landlords whose case is not covered (heating consumption billing, mixed commercial use). Estimated 1 to 2 days per year plus seasonal mail in November/December.",
+  "operating_costs": "0 EUR fixed. Per sale: Gumroad about 10% + 0.50 USD, possibly plus card processing (roughly 2.50 to 3.50 EUR on a 19 EUR sale).",
+  "legal_risk": "Medium to high for a hands-off owner. A formally defective statement can cost the landlord the back payment, so errors in proration, allocation keys or the CO2 split translate directly into money lost and blame. The product must not be advertised as 'rechtssicher' and needs a liability disclaimer; consumer buyers have a withdrawal right for digital goods unless waived at checkout (handled by the merchant of record). Document generators are generally not treated as legal services in Germany, but that point was not verified today. Tenant personal data never leaves the browser, which keeps GDPR exposure low.",
+  "buildable_and_testable_here": "Yes for the core. It is deterministic arithmetic plus PDF layout: buildable in plain JS, unit-testable in Node against hand-computed cases, and end-to-end testable with Playwright/Chromium including PDF generation. Not testable tonight: legal correctness reviewed by a tenancy lawyer, the full HeizkostenV consumption billing against real metering data (should be out of scope for v1), the live license check and a real purchase without a Gumroad account, and print fidelity on real printers.",
+  "time_to_first_revenue": "Most likely autumn 2027 (next deadline season). A sale in December 2026 is possible only if the page happens to be found within four weeks, which is unlikely without any promotion.",
+  "failure_mode": "No discovery: an unranked github.io page competes with Buhl, ImmoScout24, objego and free templates for searchers who mostly type 'kostenlos', and the one moment of urgency (December 2026) passes before the page is indexed. Those who do arrive can use a free template or the free generator instead of paying 19 EUR.",
+  "unknowns": "Actual sales of Nebenkosten-Guru, the Digistore24 template or any small entrant (none published). Buhl's current price was seen only in search snippets (page fetch failed), as were ImmoScout24's prices; Capterra returned 403. Search volumes and seasonality curves are not quantified (no Google Trends data obtained; seasonality is inferred from the statutory deadline). Whether more free in-browser generators exist beyond gesetz-ratgeber.de. Gumroad's exact fees, payout minimum, identity checks for German sellers and license-verify API were not verified first-hand. Legal classification of such a generator and the Impressum/registration duties are from general knowledge. Any 2027 legal changes (for example the radio-meter requirement mentioned by Nebenkosten-Guru) were not checked.",
+  "scores": {
+   "revenue_potential": 3,
+   "low_initial_investment": 9,
+   "automation_potential": 8,
+   "low_maintenance": 4,
+   "short_time_to_revenue": 3,
+   "scalability": 5,
+   "low_operational_complexity": 7,
+   "feasibility_in_this_environment": 8
+  },
+  "score_reasoning": "Revenue 3: unlike A1 there is proven willingness to pay small sums every year (WISO 34.99, objego per unit, 14.90 template, 79.90 single-file clone) and millions of one-flat landlords, but an unknown entrant with no marketing might see single-digit to low double-digit sales per season. Investment 9: no money, one payment account. Automation 8: static delivery and license key need no owner. Maintenance 4: yearly legal/price updates and legally tinged support in the season. Time to revenue 3: this season ends in four weeks, before organic discovery is plausible. Scalability 5: marginal cost is zero but growth depends on search ranking the owner will not work on. Complexity 7: no server or personal data, but payment account, Impressum and liability wording. Feasibility 8: pure calculation and PDF, fully testable with Node and Playwright; only legal review and the live checkout cannot be tested."
+ },
+ "C1": {
+  "id": "C1",
+  "name": "HTML5 browser game on web game portals (ad revenue share)",
+  "concrete_product": "One original, instant-play, single-player casual puzzle/arcade game in plain JS + Canvas (no engine, under 5 MB, mouse and touch, PEGI-12 safe, sessions of 2-5 minutes with a retry loop), hosted on the existing GitHub Pages site and submitted non-exclusively to CrazyGames (Basic Launch, then Full Launch with the CrazyGames SDK for midgame and rewarded ads), with GameDistribution and itch.io as secondary listings. Price to players: free; income is only the portal's ad revenue share. Poki is excluded as the primary target because it is hand-picked and wants 5-year web exclusivity.",
+  "demand_evidence": [
+   {
+    "claim": "CrazyGames pays developers by ad revenue share, but only after a game is selected for Full Launch; in Basic Launch ads are disabled and no revenue is shared. Payout is monthly from a EUR 100 minimum via wire or PayPal. Non-exclusive publishing is allowed.",
+    "source_url": "https://docs.crazygames.com/faq/"
+   },
+   {
+    "claim": "CrazyGames developer terms (18 Aug 2025): compensation is due only if the game is in Full Launch, uses only the CrazyGames SDK for ads, has no other portal branding and is 'distinguishable from existing games'; acceptance can be withheld at full discretion without justification; +50% compensation for 2 months of web exclusivity; payments under EUR 100 roll over. No percentage split is stated in the terms.",
+    "source_url": "https://files.crazygames.com/documents/developer_terms_20250818.pdf"
+   },
+   {
+    "claim": "GameDistribution's developer agreement pays the developer 33% of net revenue, paid within 60 days of the monthly report once the share reaches EUR 100; licence is non-exclusive and the SDK is mandatory.",
+    "source_url": "https://static.gamedistribution.com/terms/developer.html"
+   },
+   {
+    "claim": "Poki: every game is hand-picked, daily releases are limited; revenue is 100% on players the developer brings and 50/50 on players Poki brings; the same game may not be on other web portals.",
+    "source_url": "https://developers.poki.com/guide/working-with-poki"
+   },
+   {
+    "claim": "Secondary guide (Cinevva, 2026) quoting a developer report: eight WebGL games earned 451,327 CrazyGames plays and EUR 556.92 over several years, about EUR 1.2 per 1,000 plays. It also lists hit titles with 83M to 574M plays and says the median of web-game earnings is close to zero.",
+    "source_url": "https://app.cinevva.com/guides/web-game-monetization"
+   },
+   {
+    "claim": "Self-reported and promotional: one developer says a single AI-assisted game earned over USD 25,000, mostly from flat licence fees (USD 1,500-2,500 each) and ads on Coolmath Games, GameDistribution and GamePix, for a game built in 2023 that reached 50M+ players. No time period or verification.",
+    "source_url": "https://gameplaydev.substack.com/p/my-ai-generated-game-earned-25000"
+   },
+   {
+    "claim": "CrazyGames Basic Launch runs 7 to 21 days with a limited audience, ends after at least 7 days and 500 plays, and promotion depends on retention, playtime, CTR and conversion benchmarked against other games (search-result summary of the official docs; the guide page itself returned 404 when I tried to open it).",
+    "source_url": "https://docs.crazygames.com/requirements/intro/"
+   }
+  ],
+  "competitors": [
+   {
+    "name": "Blumgi (Poki-exclusive indie studio)",
+    "pricing": "Free to play, ad funded",
+    "weakness": "Not a weakness for them: reports 100M players in 2 years on Poki. Shows the winners are polished, curated, exclusive titles, not first games by unknown developers.",
+    "url": "https://poki.com/blog/blumgi-my-journey-on-the-web-how-i-reached-100m-players-in-2-years-as-an-indie-game-developer"
+   },
+   {
+    "name": "Hit portal titles such as Monkey Mart, Level Devil, Stickman Hook (as listed in the Cinevva guide)",
+    "pricing": "Free to play, ad funded",
+    "weakness": "Reported 83M to 574M plays each; they absorb most portal traffic. Their only weakness for a newcomer is that portals keep testing new games in small audiences.",
+    "url": "https://app.cinevva.com/guides/web-game-monetization"
+   },
+   {
+    "name": "Playgama (alternative portal/aggregator)",
+    "pricing": "Free to submit; states 50% share on its own site, 70/80/90% tiers on partner-site revenue, USD 100 withdrawal threshold (figures from Playgama's own blog, not independently checked)",
+    "weakness": "Vendor marketing content; reach and real earnings for unknown games not verified.",
+    "url": "https://playgama.com/blog/business-faqs/poki-vs-crazygames-vs-gamedistribution-revenue-share/"
+   },
+   {
+    "name": "Mass of AI-generated browser games on itch.io",
+    "pricing": "Free",
+    "weakness": "Low quality, but the volume buries new uploads: itch.io said page creation doubled in two months and it deleted terabytes of 'AI slop' (seen in search results, article not opened).",
+    "url": "https://www.dexerto.com/gaming/indie-game-platform-itch-io-says-it-deleted-a-couple-terabytes-of-ai-slop-3424393/"
+   }
+  ],
+  "price_points": "Players pay nothing. Developer income is ad share only: CrazyGames split not published in its docs or terms (a third-party guide cites 60% from a 2026 jam's terms, jam-specific); GameDistribution 33% of net revenue; Poki 50% on Poki-sourced players but exclusive and curated; itch.io browser games earn only optional donations. The one concrete yield figure I found is about EUR 1.2 per 1,000 plays (old, secondary). At that rate the EUR 100 payout threshold needs roughly 80,000 monetised plays.",
+  "distribution": "The portal itself is the distribution: CrazyGames shows a new game to a small audience in Basic Launch and widens exposure only if its metrics beat other games. This needs no marketing by the owner, which is the main attraction. It is realistic for getting a few hundred to a few thousand test plays; it is not realistic to expect promotion to Full Launch with a first game built in one night, and nothing is earned before that. itch.io gives almost no organic traffic to a new browser game amid the current AI-game flood. GitHub Pages hosting alone brings no players.",
+  "owner_launch_steps": "No fees. (1) Merge the branch so the game is live on GitHub Pages. (2) Create a CrazyGames developer account with real data, upload the zip, enter description, controls and cover images/video (assets can be prepared in advance), submit: about 15-30 minutes. (3) Wait for the QA check (no stated duration), then 7-21 days of Basic Launch with ads off. (4) If selected for Full Launch: second QA with the SDK build, then Tipalti payment onboarding with address and a tax form. (5) Optional: GameDistribution account and a separate SDK build; itch.io page. Income is taxable business income in Germany; CrazyGames uses self-billing invoices.",
+  "owner_ongoing_work": "Near zero if the game is not promoted. If it reaches Full Launch: keep the SDK on the latest supported version (a condition for compensation in the terms), respond to QA change requests, check monthly self-bills. No support mail, no servers, no moderation.",
+  "operating_costs": "EUR 0. Hosting is on the portals and GitHub Pages. FX fees on payouts may apply.",
+  "legal_risk": "Low. All code and art must be original or properly licensed (terms require originality and rights ownership; no GPL-encumbered code combined with the portal SDK without agreement). Ads to minors are handled by the portal. German tax registration of the income is the owner's responsibility. No fabricated reviews or data are needed.",
+  "buildable_and_testable_here": "The game itself: yes, fully. Vanilla JS/Canvas can be written and end-to-end tested with Playwright/Chromium tonight (desktop and emulated touch viewports, size limits, mute setting, no external requests), and cover screenshots and a gameplay video can be captured with Playwright. Not testable here: real portal SDK ad calls in the portal's QA environment, the portal's manual review, real-device mobile performance, and above all whether real players' retention and playtime beat the portal benchmarks.",
+  "time_to_first_revenue": "Best case about 2 to 4 months: QA wait, 7-21 days Basic Launch with no ads, Full Launch review, enough plays to pass EUR 100, then payment terms of up to NET 60 (CrazyGames says it aims for the 10th of the following month). Most likely case: never.",
+  "failure_mode": "The game does not pass CrazyGames Basic Launch (metrics below platform benchmarks), so ads are never enabled and it earns exactly zero; other portals pay too little per play for an undiscovered game to reach the EUR 100 threshold.",
+  "unknowns": "CrazyGames' actual revenue split, benchmark thresholds, pass rate from Basic to Full Launch, and QA review time are not published. No current (2025-2026) verified earnings figure for an unknown developer's first portal game; the EUR 1.2 per 1,000 plays figure is from a 2018-era report seen only via a secondary guide. GameDistribution's current review process and whether it accepts private individuals without VAT ID in practice. Whether the CrazyGames SDK can be exercised meaningfully on localhost was not checked. Poki's payout threshold and acceptance rate are not public. Portal policies on AI-assisted games were only seen in a vendor blog, not in official docs.",
+  "scores": {
+   "revenue_potential": 2,
+   "low_initial_investment": 10,
+   "automation_potential": 7,
+   "low_maintenance": 7,
+   "short_time_to_revenue": 2,
+   "scalability": 6,
+   "low_operational_complexity": 6,
+   "feasibility_in_this_environment": 8
+  },
+  "score_reasoning": "Revenue 2: income exists only after curated promotion; the only yield data point is about EUR 1.2 per 1,000 plays and the secondary guide calls the median close to zero. Investment 10: no fees anywhere. Automation 7: the portal does delivery, ads and payment, but submission, covers and a second SDK review are manual. Maintenance 7: static game, but compensation is conditional on keeping the SDK current. Time to revenue 2: review plus 7-21 ad-free days plus EUR 100 threshold plus NET 60. Scalability 6: a hit scales without owner work, but it is hit-driven. Complexity 6: one or two portal accounts, Tipalti and tax form, self-billing invoices, no servers. Feasibility 8: the whole game can be built and browser-tested tonight; only portal SDK behaviour, review outcome and real player metrics cannot."
+ },
+ "C2": {
+  "id": "C2",
+  "name": "Roblox experience with game passes and developer products",
+  "concrete_product": "A small single-place incremental/tycoon-style experience written in Luau with Rojo, selling two or three game passes (for example permanent 2x income, auto-collect) at roughly 49-199 Robux and repeatable developer products (boosts) at 10-50 Robux, published to all ages. This is the simplest genre to script without custom art, but it cannot be run or playtested in this container.",
+  "demand_evidence": [
+   {
+    "claim": "Roblox says the median DevEx creator received USD 1,550 in the 12 months to 31 Dec 2025, with 'over 35,000' creators in DevEx out of 'millions monetizing'; the top 1,000 averaged USD 1.3M. Creators generally earn 70% of in-game Robux sales.",
+    "source_url": "https://create.roblox.com/docs/production/earn-on-roblox"
+   },
+   {
+    "claim": "RDC 2026 figures as reported by SAYS: about USD 1.7B paid to creators in the 12 months to 30 June 2026; more than 42,000 DevEx creators; median about USD 1,500; top 10 average USD 65.7M, top 100 USD 10.8M, top 1,000 USD 1.4M.",
+    "source_url": "https://says.com/my/tech/roblox-creators-earn-1-7-billion-developer-payouts"
+   },
+   {
+    "claim": "DevEx needs at least 30,000 Earned Robux (USD 114 at 0.0038 per Robux), a verified email, legal name match, a W-9/W-8 tax form and a Tipalti portal account; first-time review takes about 10 business days; one cash-out per month.",
+    "source_url": "https://create.roblox.com/docs/production/monetization/developer-exchange"
+   },
+   {
+    "claim": "Since 19 May 2026, reaching all ages (most of the audience) requires age check, ID verification, 2FA, an active Roblox Plus subscription or a one-time refundable fee of 1,000 Robux per game, and passing an evaluation in which the game is first trialled only with age-checked 16+ users; duration 'varies' and new games without an audience 'may take longer'.",
+    "source_url": "https://devforum.roblox.com/t/new-publishing-requirements-evaluation-process-for-games/4573166"
+   },
+   {
+    "claim": "Roblox Plus costs USD 4.99 per month (search-result summary of the Roblox newsroom announcement; page not opened).",
+    "source_url": "https://about.roblox.com/newsroom/2026/04/introducing-roblox-plus-subscription"
+   },
+   {
+    "claim": "Discovery: the Recommended For You algorithm needs only 'a very low minimum number of plays from any source' to make a game eligible, then tests it on small user groups and re-evaluates daily on play-through rate, bounce rate, play days and playtime per user; users acquired by ads do not count toward these signals.",
+    "source_url": "https://create.roblox.com/docs/discovery-faq"
+   },
+   {
+    "claim": "Rojo can build place files from the command line, but its workflow syncs into Roblox Studio via a plugin; the page describes no way to run or test an experience outside Studio.",
+    "source_url": "https://create.roblox.com/docs/projects/rojo"
+   }
+  ],
+  "competitors": [
+   {
+    "name": "Top 10 Roblox creators (individual titles not collected in this research)",
+    "pricing": "Free to play; game passes and developer products in Robux",
+    "weakness": "None relevant to a newcomer: they averaged USD 65.7M each in the year to June 2026 and run live-ops teams.",
+    "url": "https://says.com/my/tech/roblox-creators-earn-1-7-billion-developer-payouts"
+   },
+   {
+    "name": "Top 1,000 Roblox creators",
+    "pricing": "Free to play; Robux in-game purchases",
+    "weakness": "Average USD 1.3-1.4M a year; they are studios with frequent content updates, which is exactly what this owner will not do.",
+    "url": "https://create.roblox.com/docs/production/earn-on-roblox"
+   },
+   {
+    "name": "The long tail of DevEx creators (about 42,000) and the 'millions monetizing' below them",
+    "pricing": "Free to play; Robux in-game purchases",
+    "weakness": "Median DevEx earner makes about USD 1,500 a year and most monetising creators never reach DevEx at all; this is the group a new solo entrant joins.",
+    "url": "https://create.roblox.com/docs/production/earn-on-roblox"
+   }
+  ],
+  "price_points": "Game passes about 49-199 Robux, developer products about 10-50 Robux (my proposal, not benchmarked against specific titles). Creator keeps about 70% of in-game Robux sales; cash-out at USD 0.0038 per Earned Robux, so USD 114 at the 30,000 Robux minimum, which needs roughly 43,000 Robux of player spending.",
+  "distribution": "Only the Recommended For You algorithm and Roblox search. Officially a new game needs a few plays from any source before it is even eligible, and those first plays must come from somewhere; with no outreach, no ads and no social content the owner has no source for them beyond their own account. Until the all-ages evaluation is passed the game is shown only to age-checked 16+ users, a minority of the player base. Realistically: near-zero organic players.",
+  "owner_launch_steps": "Create a Roblox account with real data, complete the age check, government ID verification and 2FA, fill in the Maturity and Compliance questionnaire, install Roblox Studio on a Windows or Mac machine, open the built place, playtest and fix what was never run, publish, create the game passes and developer products in Creator Hub and paste their IDs into the code. For all-ages reach: pay for Roblox Plus (USD 4.99 per month) or a refundable 1,000 Robux fee per game, then wait for an evaluation of unspecified length. For payout: W-8BEN, Tipalti account, about 10 business days DevEx review. Far beyond 15 minutes and it includes identity paperwork and a paid item.",
+  "owner_ongoing_work": "Roblox recommendations reward retention signals re-evaluated daily, which in practice means regular content updates; plus handling moderation actions, platform API changes, and monthly manual DevEx cash-out requests. A game left untouched decays.",
+  "operating_costs": "USD 4.99 per month for Roblox Plus while the game should reach all ages, or a one-time refundable 1,000 Robux per game. Hosting and servers are free (Roblox provides them).",
+  "legal_risk": "Medium-low. Audience is largely minors: Roblox's community standards, paid random item rules and maturity labelling apply and violations can suspend DevEx. No copyrighted characters or music may be used. ID verification must use the owner's real identity. Income is taxable in Germany; US tax form W-8BEN needed.",
+  "buildable_and_testable_here": "No. Luau source and a Rojo project can be written, and `rojo build` can produce an .rbxl file in the container, and pure logic could be unit-tested with a standalone Luau runtime. But the experience cannot be run, playtested or visually checked without Roblox Studio (Windows/macOS only), purchases cannot be tested without real game pass and product IDs from an account, and publishing needs an account or an Open Cloud API key. The first real test would be done by the owner in Studio.",
+  "time_to_first_revenue": "Months at best; most likely never. First withdrawable money requires 30,000 Earned Robux, the all-ages evaluation and a roughly 10-business-day first DevEx review.",
+  "failure_mode": "Nobody finds it: with no initial player source and no ongoing updates the game never gathers the plays and retention the recommendation system needs, so it never reaches the 30,000 Earned Robux needed to cash out even once.",
+  "unknowns": "Current USD price of 1,000 Robux and whether the refundable publishing fee is still offered in December 2026. How long the all-ages evaluation takes for a game with no audience. The share of new experiences that ever earn anything (not published; only DevEx-participant medians exist). A search snippet claimed 28% of the top 100 games in August 2026 were launched within the prior 90 days; I did not open a source page for it. Whether selling game passes needs additional seller verification beyond the publishing requirements. Whether Open Cloud Luau execution could substitute for Studio testing was not verified; forum reports say it does not match the Studio environment.",
+  "scores": {
+   "revenue_potential": 2,
+   "low_initial_investment": 5,
+   "automation_potential": 7,
+   "low_maintenance": 3,
+   "short_time_to_revenue": 1,
+   "scalability": 6,
+   "low_operational_complexity": 3,
+   "feasibility_in_this_environment": 1
+  },
+  "score_reasoning": "Revenue 2: even among the roughly 42,000 creators who reach DevEx the median is about USD 1,500 a year, and Roblox itself says millions monetise below that. Investment 5: reaching all ages needs a USD 4.99 monthly subscription or a 1,000 Robux fee, which breaks the zero-spend rule. Automation 7: Roblox handles hosting, payment and delivery, but cash-out is a manual monthly request. Maintenance 3: recommendation signals are re-evaluated daily and reward live updates; moderation and API changes add work. Time to revenue 1: 30,000 Robux threshold plus evaluation plus DevEx review. Scalability 6: unlimited if it catches on, with free servers. Complexity 3: age check, ID verification, 2FA, questionnaire, subscription, Tipalti, W-8BEN, child-audience rules. Feasibility 1: no Roblox Studio here, so nothing can be run or tested end to end and the owner would receive unplayed code."
+ },
+ "B1": {
+  "id": "B1",
+  "name": "Freemium Chrome/Edge extension: web table exporter with one-time Pro licence",
+  "concrete_product": "\"Table/list to CSV, XLSX and Markdown\" exporter for office workers, analysts and students. Free: detect any HTML table, copy or download as CSV with no row cap (the market leader caps free exports at 250 rows and puts file download behind a subscription). Pro, one-time about EUR 9 (no subscription): XLSX download, multi-page and scroll-loaded capture, div/list grids, Markdown, saved column presets. Runs fully locally with activeTab plus scripting permission only (keeps review short), no backend. Pro unlock by licence key checked against a merchant-of-record API. Important correction to the brief: Lemon Squeezy no longer accepts new sign-ups and shuts down on 2027-03-31, so the checkout would have to be Gumroad (licence verify endpoint answered without credentials and with CORS * in my test), Polar (same result for its customer-portal validate endpoint) or Freemius (lists Chrome extensions as supported). Alternative niche with better paying evidence but rejected for this owner: seller tools for kleinanzeigen.de (only 5 extensions in store search, leader has 10,000 users and charges from EUR 4.99 per month) - it depends on a third-party site's logged-in pages, cannot be tested here and carries terms-of-use risk.",
+  "demand_evidence": [
+   {
+    "claim": "Table Capture has 200,000 users, 4.1 stars from 606 ratings; free tier limited to 'Exports of up to 250 rows', Excel/CSV file download and multi-page capture 'requires annual subscription' (seen on listing today).",
+    "source_url": "https://chromewebstore.google.com/detail/iebpjdmgckacbodjpijphcplhebcmeop"
+   },
+   {
+    "claim": "People pay subscriptions for simple generic utilities: Auto Refresh Plus (1,000,000 users, 4.9 from 24.1K ratings on its store listing) charges $3.99/month or $35.91/year for the Individual plan, $7.99-9.99/month Team.",
+    "source_url": "https://autorefresh.io/pricing/"
+   },
+   {
+    "claim": "Counter-evidence on discovery: on the store search page for 'export table to csv', entrants created in 2026 show 5, 6, 7, 20 and 165 users; for 'table to excel' 2026 entrants show 6, 33 and 73 users. Only name-squatting 'Table Capture' clones from mid-2026 reached about 370-380 users.",
+    "source_url": "https://chromewebstore.google.com/search/export%20table%20to%20csv"
+   },
+   {
+    "claim": "85% of Chrome Web Store extensions (95,000) have been installed fewer than 1,000 times; only 0.2% exceed one million.",
+    "source_url": "https://www.debugbear.com/blog/chrome-extension-statistics"
+   },
+   {
+    "claim": "German marketplace-seller niche pays: Kleinanzeigen-Enhanced (10,000 users, 4.7 from 194 ratings per store search data) sells 'Privat ab 4,99 EUR im Monat' and Business 'ab 14,99 EUR im Monat'.",
+    "source_url": "https://kleinanzeigen-enhanced.de"
+   },
+   {
+    "claim": "Typical solo result reported on Indie Hackers in 2026: 'MRR update: $22/month from Chrome extensions' (seen as a search result title and summary, post not opened).",
+    "source_url": "https://www.indiehackers.com/post/mrr-update-22-month-from-chrome-extensions-05b6ca4f40"
+   },
+   {
+    "claim": "Google says (2026-08-20) review times are back to expected baselines and each publisher account now gets a default of two extension slots; no numeric review time is published.",
+    "source_url": "https://developer.chrome.com/blog/cws-review-updates-2026"
+   },
+   {
+    "claim": "Lemon Squeezy 'is no longer accepting new sign-ups' and 'will shut down on March 31, 2027'.",
+    "source_url": "https://www.lemonsqueezy.com/blog/2026-update"
+   }
+  ],
+  "competitors": [
+   {
+    "name": "Table Capture (George Mike)",
+    "pricing": "Free up to 250 rows; Pro by annual subscription (reported as $12/year on the Edge listing via search result, not opened); Cloud tier reported at $25/month",
+    "url": "https://chromewebstore.google.com/detail/iebpjdmgckacbodjpijphcplhebcmeop",
+    "weakness": "Plain CSV/Excel download is behind a subscription, 250-row cap, mediocre 4.1 rating. But it is 'Featured', dates from 2009 and owns the keyword."
+   },
+   {
+    "name": "Data Scraper - Easy Web Scraping",
+    "pricing": "Not verified",
+    "url": "https://chromewebstore.google.com/search/web%20scraper%20table",
+    "weakness": "300,000 users but only 3.6 stars from 701 ratings; general scraper, heavier than a one-click table export."
+   },
+   {
+    "name": "Table Capture - Tabular Data to Spreadsheet",
+    "pricing": "Not verified",
+    "url": "https://chromewebstore.google.com/search/table%20capture",
+    "weakness": "10,000 users, 3.5 stars from 37 ratings."
+   },
+   {
+    "name": "2026 clone wave (Web Table Export - JSON, CSV & Excel; Sheetkeel; Local Table Export; TableKit; Export Web Table to Excel, CSV & Markdown; Table to Excel by TidyKit)",
+    "pricing": "Not verified (mostly appear free)",
+    "url": "https://chromewebstore.google.com/search/export%20table%20to%20csv",
+    "weakness": "5 to 165 users each after 1-4 months. Their weakness is exactly the weakness a new entrant would have: nobody finds them."
+   },
+   {
+    "name": "Kleinanzeigen-Enhanced (alternative niche)",
+    "pricing": "Free tier; Privat from EUR 4.99/month (annual offer from EUR 9.00 advertised); Business from EUR 14.99/month plus VAT",
+    "url": "https://kleinanzeigen-enhanced.de",
+    "weakness": "Subscription for private sellers; but it has existed since 2018, has AI listing features and cross-posting, and the next competitor (Kleinanzeigen Tool, 4,000 users) is still free."
+   }
+  ],
+  "price_points": "Proposed: free core plus one-time Pro at about EUR 9 (range EUR 7-12), positioned against Table Capture's annual subscription. Observed market prices: about $12/year (Table Capture Pro, via search result), $35.91/year or $3.99/month (Auto Refresh Plus), EUR 4.99-14.99/month (Kleinanzeigen-Enhanced). Net per EUR 9 sale after Gumroad (10% + $0.50, seen on gumroad.com/pricing): roughly EUR 7.6.",
+  "distribution": "Only channel without owner effort is Chrome Web Store (and Edge Add-ons) keyword search. Evidence from today's store search pages says this is weak: listings created in 2026 for table-export keywords sit at 5-165 users, and across other utility keywords 2026 entrants visible on page one have about 110-460 users (tab session manager 305, text expander 335, page monitor 237, header editor 260, web-to-markdown 459 and one outlier at 2,000). Realistic expectation for an unknown listing with no reviews: tens to a few hundred weekly users in the first year. At a 2-5% freemium conversion (figure from vendor guides, not audited) that is roughly 1-15 sales in year one. The GitHub Pages site can host a landing page but has no traffic of its own.",
+  "owner_launch_steps": "1) Chrome Web Store developer registration: one-time US$5 by card through Google Payments (amount from a third-party 2026 guide; Google's page only says 'one-time registration fee') - this is money up front and needs the owner's approval. 2) Declare trader status (EU DSA): a paid extension makes the owner a trader, which requires legal name, address and an SMS-capable phone number, verified through a Google payments profile, and published at the bottom of the listing. 3) Upload zip, fill listing text, at least one screenshot, privacy-practices and permission-justification forms, submit for review: reported as a few hours to several days; developers in August 2026 reported 40 minutes to 2 days; April 2026 had a backlog. 4) Create a seller account at Gumroad (or Polar/Freemius), create one product with licence keys, paste the product ID into the extension, set up payout (Polar requires Stripe Identity document plus selfie before first payout, per its docs via search). Zero-fee variant: Microsoft Edge Add-ons only (registration is free per Microsoft docs), but far smaller audience and no published review time. Total is more like 45-90 minutes plus a review wait, not 15 minutes.",
+  "owner_ongoing_work": "Low but not zero: answer occasional store reviews and support mail (broken on site X), react to Chrome Web Store policy mails within their deadlines or the listing is taken down, re-submit when Manifest or policy rules change, refunds are handled by the merchant of record. Payment-provider churn is real (Lemon Squeezy closing within two years of acquisition forces a migration). Expect a few hours per year if the extension stays generic and local-only.",
+  "operating_costs": "No recurring cost. One-time US$5 Chrome Web Store fee (Edge free). Per sale: Gumroad 10% + $0.50; or Polar Starter 5% + 50c plus 1.5% for non-US cards; or Freemius 3.8% + 50c + gateway fees with a $100 minimum payout.",
+  "legal_risk": "Moderate-low. Trader verification publishes the owner's name and address on the listing. German side (general knowledge, not researched today): commercial sales normally require a Gewerbeanmeldung, an Impressum and tax registration even when a merchant of record handles VAT. Must not use the name 'Table Capture' or look like the incumbent (several clones do; that risks takedown). Broad host permissions trigger deeper review and data-use disclosures; keeping to activeTab avoids most of it. EU Cyber Resilience Act reporting duties for manufacturers apply since 2026-09-11; whether a paid browser extension by a solo developer is in scope was not clarified by any source I found.",
+  "buildable_and_testable_here": "Yes for the product itself: Manifest V3 extension in plain JS, loaded into Playwright's Chromium with a persistent context, tested end to end against local HTML fixtures and public pages (table detection, CSV/XLSX/Markdown output, download, licence gating). The negative licence path can be tested against the live Gumroad/Polar endpoints (both answered unauthenticated requests today). Cannot be tested: store submission and review outcome, the positive purchase-to-unlock path (needs the owner's real product ID and a real purchase), behaviour in real Chrome stable/Edge builds, and the long tail of odd real-world tables.",
+  "time_to_first_revenue": "Review hours to days after the owner's steps; first sale realistically 1-6 months later, and quite possibly never. The only revenue within days would come from traffic the owner is unwilling to generate.",
+  "failure_mode": "The listing never ranks: with zero installs and zero reviews it sits behind a 200,000-user Featured incumbent and a wave of 2026 AI-built clones that themselves have 5-165 users, so there is no free user base to convert.",
+  "unknowns": "Actual share of Table Capture users who pay; whether the $12/year figure is current (not on the Chrome listing text I read); current typical review time in December 2026 (Google publishes none); whether Gumroad's reported $100 minimum payout and identity checks apply to a German seller (third-party claims only); whether Stripe Managed Payments offers licence keys; exact scope of the two-slot publisher limit for brand-new accounts; real freemium conversion rates (the 2-5% figure comes from marketing guides); CRA applicability; whether the creation-date field I parsed from store search data is exact.",
+  "scores": {
+   "revenue_potential": 2,
+   "low_initial_investment": 7,
+   "automation_potential": 8,
+   "low_maintenance": 6,
+   "short_time_to_revenue": 3,
+   "scalability": 6,
+   "low_operational_complexity": 6,
+   "feasibility_in_this_environment": 8
+  },
+  "score_reasoning": "Revenue 2: measured user counts of 2026 entrants in this exact keyword are 5-165, which at any plausible conversion is single-digit sales per year. Investment 7: US$5 one-time fee is small but violates the zero-spend rule unless Edge-only. Automation 8: store delivers, merchant of record sells and issues keys, validation works from client code without a backend (verified). Maintenance 6: generic table DOM is stable, but store policy mails, reviews and payment-provider changes need attention. Time to revenue 3: fast review, slow organic installs. Scalability 6: zero marginal cost but capped by store search. Complexity 6: Google developer account with public trader details plus one seller account, no server. Feasibility 8: fully buildable and browser-testable tonight except store review and a real purchase."
+ },
+ "B2": {
+  "id": "B2",
+  "name": "Freemium WordPress plugin on wordpress.org sold via Freemius (WooCommerce shared stock for variations)",
+  "concrete_product": "WooCommerce plugin that lets several variations or products draw from one shared stock pool (for example '1 bar' and 'box of 10' reducing the same inventory by 1 and 10). Free version on wordpress.org: shared stock groups with per-variation deduction multipliers, HPOS and block-checkout compatible. Premium about $39/year via Freemius: bulk assignment, CSV import/export, low-stock alerts per pool, REST API fields, stock log. This was the best gap I could find with data: the paid incumbent on woocommerce.com costs $49/year and 42% of its 12 reviews are 1-star, its free lite version reached 500 active installs within about 3 months of listing with zero ratings, and only two other dedicated plugins exist (300 and 2,000 installs). It is still not truly underserved, and stock logic is support-sensitive. Regulatory niches (EU withdrawal button, e-invoicing XRechnung/ZUGFeRD, guarantee notice, GPSR, digital product passport) were checked and are all flooded with 2026 clones at 0-20 installs. Niches matching the owner's Unity background (Unity WebGL embed: 4 plugins, largest 100 installs; itch.io: all 0) show almost no demand. Shopify alternative is worse: apps must bill through Shopify, need identity verification and review, and since 2026-11-10 an adoption threshold on paying stores was reported; a typical app also needs a server.",
+  "demand_evidence": [
+   {
+    "claim": "Paid incumbent: 'Variation Shared Inventory for WooCommerce' by Webis sells at $49 for a 1-year plan; 12 reviews, 50% five-star and 42% one-star.",
+    "source_url": "https://woocommerce.com/products/variation-shared-inventory-for-woocommerce/"
+   },
+   {
+    "claim": "Directory pull in this niche (wordpress.org API search 'variation shared stock', today): webis-variation-shared-inventory-for-woocommerce 500 active installs (added 2026-08-27, 0 ratings); wpc-shared-stock 300 (added 2026-05-04); attribute-stock-for-woocommerce 2,000 (added 2020).",
+    "source_url": "https://api.wordpress.org/plugins/info/1.2/?action=query_plugins&request[search]=variation%20shared%20stock"
+   },
+   {
+    "claim": "Base rate measured today from the 15,000 newest directory plugins (added 2026-07-14 to 2026-12-03): of those added in July-September, 75-83% show under 10 active installs, 97-98% under 100, and only 0.13-0.35% reached 1,000+ (mostly known brands such as Automattic, WP All Import and payment providers).",
+    "source_url": "https://api.wordpress.org/plugins/info/1.2/?action=query_plugins&request[browse]=new&request[per_page]=250"
+   },
+   {
+    "claim": "Submission flood: February 2026 submissions were double 2025 and quadruple 2024; May 2026 set a record of around 700 per week; the first-review queue peaked at about 1,050 in mid-April before being worked down.",
+    "source_url": "https://make.wordpress.org/plugins/2026/06/13/update-on-the-status-of-the-team-june-2026/"
+   },
+   {
+    "claim": "Week to 2026-11-02: 1,305 plugins requested, 995 approved, 246 rejected; 5,698 in queue, of which 316 not yet processed, 4,515 waiting on the author, 4,431 older than 7 days.",
+    "source_url": "https://make.wordpress.org/updates/2026/11/02/plugins-team-2-nov-2026/"
+   },
+   {
+    "claim": "Unknown entrants can win when they arrive before a legal deadline, and lose afterwards: eu-order-withdrawal-button-for-woocommerce (added 2026-03-26) has 6,000 installs and eu-withdrawal-compliance (added 2026-05-15) 2,000, while withdrawal plugins added from June 2026 onward show 0-20 (EU withdrawal-button duty started June 2026).",
+    "source_url": "https://api.wordpress.org/plugins/info/1.2/?action=query_plugins&request[search]=withdrawal%20button%20woocommerce"
+   },
+   {
+    "claim": "Freemius states most products using it can achieve a 1-2% free-to-paid conversion rate (seen in search result summary of the Freemius blog, page not opened).",
+    "source_url": "https://freemius.com/blog/freemium-pricing-strategy/"
+   },
+   {
+    "claim": "Freemius WordPress pricing: 3.8% + 50c + gateway fees per transaction, plus 2.3% for the WordPress solution, no setup or monthly fees, merchant of record included, minimum payout balance $100.",
+    "source_url": "https://freemius.com/wordpress/pricing/"
+   }
+  ],
+  "competitors": [
+   {
+    "name": "Variation Shared Inventory for WooCommerce (Webis)",
+    "pricing": "$49/year on woocommerce.com; free lite version on wordpress.org",
+    "url": "https://woocommerce.com/products/variation-shared-inventory-for-woocommerce/",
+    "weakness": "Polarised reviews (42% one-star of 12); lite version has no ratings and was last updated 2026-09-03. But it has the official marketplace listing and already holds the directory keyword."
+   },
+   {
+    "name": "WPC Shared Stock for WooCommerce (WPClever)",
+    "pricing": "Free; premium price not verified",
+    "url": "https://wordpress.org/plugins/wpc-shared-stock",
+    "weakness": "Only 300 installs after 7 months, which shows how small the organic demand is even for an established plugin vendor."
+   },
+   {
+    "name": "Attribute Stock for WooCommerce (Lite)",
+    "pricing": "Free lite; premium price not verified",
+    "url": "https://api.wordpress.org/plugins/info/1.2/?action=query_plugins&request[search]=variation%20shared%20stock",
+    "weakness": "Attribute-based model is more complex than simple shared pools; 2,000 installs after almost 7 years."
+   },
+   {
+    "name": "WooCommerce Germanized (reference for German compliance niches)",
+    "pricing": "Free core (70,000 installs); Pro price not verified",
+    "url": "https://api.wordpress.org/plugins/info/1.2/?action=query_plugins&request[search]=widerrufsbutton",
+    "weakness": "None relevant: it already bundles unit prices, withdrawal button and similar duties, which is why German compliance micro-plugins get no installs."
+   }
+  ],
+  "price_points": "Proposed premium $39/year single site (incumbent: $49/year). Other WooCommerce marketplace extensions on the same page are priced $59-$279 annually. Net per $39 sale after Freemius (3.8% + 2.3% + 50c + gateway fees): roughly $34.",
+  "distribution": "wordpress.org directory search and the 'Add Plugin' search inside wp-admin are the only zero-effort channels. Ranking favours active installs, ratings, resolved support threads and recent updates, all of which a new plugin lacks. Measured today: about 1,000 plugins are approved per week, around 80% of 2-4 month old plugins have under 10 installs and about 2% pass 100. Niche comparables suggest 50-500 active installs in the first year if the plugin ranks at all; at Freemius' quoted 1-2% conversion that is 0-10 sales (up to a few hundred dollars per year), and payout only happens above $100.",
+  "owner_launch_steps": "1) wordpress.org account (free), submit plugin zip with readme. 2) Wait for manual review: 316 submissions were unprocessed and 5,698 in queue on 2026-11-02; most entries were waiting on authors, meaning at least one e-mail round of requested fixes is normal. Expect one to several weeks elapsed and several short sessions, not one 15-minute slot. 3) After approval, publish via SVN (credentials, tooling; can be scripted but needs owner secrets). 4) Freemius account: create product, plans and pricing, put product ID and public key into the plugin, upload the premium build, enter payout and tax details. 5) wordpress.org guideline 5 forbids locked features in the hosted plugin ('Plugins may not contain functionality that is restricted or locked'), so two separate builds must be maintained; guideline 7 requires explicit opt-in before contacting Freemius servers. No fees anywhere.",
+  "owner_ongoing_work": "Highest of the two ideas. Bump 'Tested up to' for each WordPress major release and check each WooCommerce release (stock and checkout internals change), answer the public support forum (unanswered threads hurt ranking, stock bugs mean overselling for a merchant), ship each release to two channels (wordpress.org SVN and Freemius), handle licence and refund questions that Freemius forwards. Realistically several hours per month if the plugin gains users; near zero only if it has none.",
+  "operating_costs": "No fixed costs. Freemius takes 3.8% + 2.3% (WordPress) + 50c + payment gateway fees per sale; minimum payout $100. wordpress.org hosting and updates are free.",
+  "legal_risk": "Moderate. Plugin must be GPL-compatible, so premium code can legally be redistributed by others. Stock errors cause real financial loss for merchants; how far a warranty disclaimer protects a German seller of paid software was not researched. Same German trade/tax/Impressum duties as any paid product (general knowledge, not researched today). EU Cyber Resilience Act reporting duties for manufacturers apply since 2026-09-11 and sources say monetised open-source software can make the seller a manufacturer; applicability to a solo plugin author is unclear. Must follow WooCommerce naming rules and avoid copying incumbent code.",
+  "buildable_and_testable_here": "Mostly. PHP is not preinstalled, but WordPress Playground CLI runs WordPress under Node (WASM PHP with SQLite) and can install WooCommerce, or PHP can be installed from the open internet; Playwright can then drive product setup, checkout and stock assertions, and the Plugin Check tool can be run. Cannot be tested: behaviour on real MySQL hosts with object caches and other plugins, real payment gateways and refunds, the live Freemius checkout/licence flow (needs the owner's Freemius product), the wordpress.org review outcome and SVN release. A stock plugin that is only tested on SQLite in one night is a support risk.",
+  "time_to_first_revenue": "Review and fix rounds 1-4 weeks, then slow install growth; first sale plausibly 3-12 months after listing, first payout only after $100 accumulated. A zero-revenue outcome is the most likely one.",
+  "failure_mode": "The plugin stays under 10 active installs like roughly 80% of plugins added in the same months, because directory search ranks by installs, ratings and support history and about 1,000 new plugins arrive every week; with no free users there is nobody to upgrade.",
+  "unknowns": "Current first-response time for new submissions in December 2026 (no figure published; inferred from queue counts); whether wordpress.org still requires 2FA and SVN passwords for committers exactly as announced in 2024 (not re-checked); premium prices and sales of WPC Shared Stock and Attribute Stock; real conversion rate measured against active installs (Freemius' 1-2% uses a different denominator); how much of the Webis lite plugin's 500 installs came from its existing paid customers rather than directory search; whether WooCommerce runs every stock code path correctly under Playground/SQLite; Shopify Partner fee and review duration (search returned no current figures); CRA scope; Freemius onboarding/approval time.",
+  "scores": {
+   "revenue_potential": 2,
+   "low_initial_investment": 10,
+   "automation_potential": 6,
+   "low_maintenance": 3,
+   "short_time_to_revenue": 2,
+   "scalability": 6,
+   "low_operational_complexity": 5,
+   "feasibility_in_this_environment": 6
+  },
+  "score_reasoning": "Revenue 2: measured base rate is brutal (about 2% of new plugins pass 100 installs, about 0.2% pass 1,000) and a 1-2% upgrade rate on a few hundred installs is a handful of $39 sales. Investment 10: no fees at wordpress.org or Freemius. Automation 6: checkout, licensing and updates are automated by Freemius, but review correspondence, dual-channel releases and forum support are manual. Maintenance 3: WordPress and WooCommerce release cadence plus public support forum, in a domain (inventory) where bugs cost merchants money. Time to revenue 2: manual review with fix rounds, slow install growth, $100 payout floor. Scalability 6: zero marginal cost, but support load grows with installs. Complexity 5: no server, but SVN, two builds and a second vendor account. Feasibility 6: buildable and largely testable via WordPress Playground tonight, but not on realistic hosting, and neither the Freemius purchase flow nor the directory review can be exercised."
+ },
+ "D1": {
+  "id": "D1",
+  "name": "Unity Asset Store editor tool / code asset",
+  "concrete_product": "A small editor-productivity extension for Unity 2022.3+/Unity 6 aimed at solo and small-team developers: hierarchy headers, coloured folders, bookmarks and an in-editor project notes/TODO panel, sold on the Unity Asset Store at about $14.99 list price. This is the price band where single-purpose editor enhancers actually sit (vHierarchy 2, Editor Console Pro, Fullscreen Editor). It goes head-on against kubacho lab's established v-series; a differentiated variant (in-editor kanban board linked to assets) fits the owner's existing board/notes code, but I did not verify its competitors.",
+  "demand_evidence": [
+   {
+    "claim": "Paid editor utilities have many paying customers: the Tools/Utilities category lists 4,471 assets, and on the first page Easy Save has 1,040 ratings, Odin Inspector 795, Editor Console Pro 453 ($15), Hot Reload 302, Fullscreen Editor 253 ($10), Asset Inventory 4 210, vHierarchy 2 133 ($17.50). Ratings are a lower bound on purchases; the store shows no sales counts.",
+    "source_url": "https://assetstore.unity.com/tools/utilities?orderBy=1&price=1-"
+   },
+   {
+    "claim": "The store-wide top-paid list is dominated by Tools (Crest Water, Gaia Pro, Naninovel, Final IK with 877 ratings, Dialogue System with 853, Amplify Shader Editor with 701, Hot Reload), mostly priced $40-$225 during a 50%-off sale. Large, deep tools from long-established publishers lead; small utilities do not appear in the top 30.",
+    "source_url": "https://assetstore.unity.com/top-assets/top-paid"
+   },
+   {
+    "claim": "Self-reported publisher anecdotes (unverified, author promotes his own tutorial business): an AR bundle sold 79 copies in 25 hours while included in an official sale; cheaper packages rarely rank highly in store search; sale invitations are the main visibility driver.",
+    "source_url": "https://discussions.unity.com/t/publisher-on-unity-asset-store-complete-tutorial/1696311"
+   },
+   {
+    "claim": "Old (about 2014) forum claim, not a current benchmark: a few publishers make $10k per month but the great majority get well under $100 per month, and the store has no mechanism to promote unknown assets.",
+    "source_url": "https://discussions.unity.com/t/asset-store-stats/558492"
+   }
+  ],
+  "competitors": [
+   {
+    "name": "vHierarchy 2 / vFolders 2 / vInspector 2 / vTabs 2 (kubacho lab)",
+    "pricing": "$17.50 / $19.50 / $19.50 / $14.50 at the time of reading (a store sale was running); bundle $95",
+    "url": "https://assetstore.unity.com/tools/utilities?orderBy=1&price=1-",
+    "weakness": "Narrow single-purpose tools sold separately; a new entrant could bundle features, but these already hold the ranking and reviews (59-133 ratings each)."
+   },
+   {
+    "name": "Odin Inspector and Serializer (Sirenix)",
+    "pricing": "$27.50 shown (sale price), 795 ratings",
+    "url": "https://assetstore.unity.com/tools/utilities?orderBy=1&price=1-",
+    "weakness": "Large and heavy; overkill for people who only want organisation features. Not a real opening for a newcomer."
+   },
+   {
+    "name": "Editor Console Pro (FlyingWorm)",
+    "pricing": "$15, 453 ratings",
+    "url": "https://assetstore.unity.com/tools/utilities?orderBy=1&price=1-",
+    "weakness": "Old single-feature asset; shows that $15 utilities can sell, but took years to accumulate ratings."
+   },
+   {
+    "name": "Fullscreen Editor (Muka Schultze)",
+    "pricing": "$10, 253 ratings",
+    "url": "https://assetstore.unity.com/tools/utilities?orderBy=1&price=1-",
+    "weakness": "Single feature; same lesson as above."
+   },
+   {
+    "name": "Hot Reload (The Naughty Cult)",
+    "pricing": "$39.99 on sale, $79.99 list, 302 ratings",
+    "url": "https://assetstore.unity.com/top-assets/top-paid",
+    "weakness": "Technically deep product with a team behind it; not replicable blind."
+   },
+   {
+    "name": "Generic 'editor tools pack' listings (Ultimate Editor Tools Pack, Editor Productivity Suite Pro, Smart: Editor, Editor Pro 2)",
+    "pricing": "$14.99 / $35 / $55 / $19.99 (from search snippets)",
+    "url": "https://assetstore.unity.com/packages/tools/utilities/ultimate-editor-tools-pack-for-unity-350572",
+    "weakness": "Many near-identical low-visibility packs already crowd this exact niche; sales counts not shown."
+   }
+  ],
+  "price_points": "Single-purpose editor utilities: $10-$20 (Fullscreen Editor $10, vTabs 2 $14.50, Editor Console Pro $15, vHierarchy 2 $17.50, vFolders 2 $19.50). Mid tools: $27-$50 (Odin $27.50 on sale, Asset Inventory 4 $29.50, Easy Save $29.50, Hot Reload $39.99 on sale / $79.99 list). Top sellers: $75-$450 list. Publisher keeps 70% of the sale price after refunds, fees and taxes, so a $14.99 sale nets roughly $10 or less.",
+  "distribution": "Only the Asset Store's own search, category browsing and official sales. For an unknown publisher this is weak: a forum publisher reports cheap packages rarely rank in search and that visibility comes from sale invitations and outside marketing, which the owner will not do. Realistically a handful of organic views per day until ratings accumulate; no evidence of a 'new releases' boost large enough to carry a $15 utility.",
+  "owner_launch_steps": "Far more than 15 minutes. (1) Unity ID plus publisher profile in the Publisher Portal with support email, business contact and (per submission guidelines 4.1.a) an actively maintained website with relevant work; no publisher fee found. (2) Payout profile with mandatory two-factor authentication and tax information. (3) Open the package in a real Unity Editor (2022.3 or newer), fix whatever does not compile or throws warnings, write documentation, make screenshots/key art, then upload with the Asset Store Publishing Tools 'Uploader' from inside the Editor - there is no documented way to upload without the Editor. (4) Submit and wait: Unity's support article (updated 23 Oct 2026) says about ten business days for new submissions; a forum publisher reports 50-60 days. Rejection for 'content quality and presentation' is common and resubmission restarts the wait. (5) AI use must be disclosed in the listing's AI description field.",
+  "owner_ongoing_work": "Customer support by email is expected; compatibility updates for new Unity releases (guidelines already require Unity 2022.3+, URP/HDRP support for 6.5+ submissions, and Domain-Reload-disabled support from Unity 6.6); each update needs the Editor and a review (about two business days). Stale publisher website links can get packages deprecated. This is not a zero-involvement product.",
+  "operating_costs": "No store fee found; Unity keeps 30%. Unity Personal is free. Bank payout only above $250 per quarter; PayPal monthly. Disputes on assets under $50 can be charged back in full plus processor fees.",
+  "legal_risk": "Low to moderate. Must follow the Provider Agreement and submission guidelines (no reflection into internal Editor APIs, own namespaces, no Unity trademarks). AI-written code must be disclosed; mass-produced AI submissions can be rejected. Resubmitting rejected content unchanged can lead to account termination. Owner is solely responsible for taxes on payouts; Unity may withhold without tax documentation.",
+  "buildable_and_testable_here": "No. C# editor code can be written, but without the Unity Editor it cannot be compiled against UnityEditor assemblies, run, screenshotted, validated with the Asset Store Validator, or uploaded. Guideline 1.1.b rejects packages that throw errors or warnings, so shipping never-run editor code to a multi-week review queue is very likely to end in rejection, or worse, in refunds and bad reviews. All real testing, media creation and the upload fall on the owner.",
+  "time_to_first_revenue": "Best case 4-8 weeks: owner testing and upload (hours to days), about ten business days of review by Unity's own figure (up to 50-60 days by one publisher's report), then monthly PayPal payout. Zero is also a realistic outcome.",
+  "failure_mode": "It never gets published: the code cannot be run tonight, the owner would have to debug, document, screenshot and upload from the Editor (well beyond 15 minutes), and the first submission is rejected or stalls in review. If it does get published, it sits unranked beneath vHierarchy/vFolders and a pile of look-alike 'editor tools packs'.",
+  "unknowns": "Actual sales volumes of any competitor (the store shows ratings only). Current typical review time: official figure (about 10 business days) and forum report (50-60 days) conflict. Whether a publisher account needs identity verification for .unitypackage submissions (it is stated only for UPM packages) and what the monthly submission cap is for new publishers. Whether a GitHub Pages site satisfies the publisher-website requirement. Competitors and demand for the in-editor kanban variant. German trade-registration and VAT obligations for Asset Store income were not researched.",
+  "scores": {
+   "revenue_potential": 3,
+   "low_initial_investment": 9,
+   "automation_potential": 7,
+   "low_maintenance": 3,
+   "short_time_to_revenue": 2,
+   "scalability": 6,
+   "low_operational_complexity": 5,
+   "feasibility_in_this_environment": 1
+  },
+  "score_reasoning": "Demand for paid editor tools is real and visible (hundreds of ratings on $10-$30 utilities), but it is concentrated in established publishers and the niche is crowded with look-alike packs, so an unknown entrant gets 3 for revenue. No fee was found (9). The store handles payment and delivery, but support and Unity-version updates are the publisher's job (automation 7, maintenance 3). Review takes at least two weeks and payouts are monthly (time to revenue 2). Publisher profile, payout/tax profile, 2FA, website and support channel give moderate complexity (5). Feasibility is 1: nothing here can compile, run or upload Unity editor code, and the upload must happen from the Unity Editor."
+ },
+ "D2": {
+  "id": "D2",
+  "name": "Code-generated game asset packs (itch.io / Fab / Unity Asset Store / Godot store)",
+  "concrete_product": "A code-generated modular game UI kit sold on itch.io at $4.99 (payments collected by itch.io): 9-slice panels, buttons in all states, progress bars, sliders, toggles, cursors and keyboard/gamepad prompt glyphs in about six colour themes, shipped as SVG plus PNG at 1x/2x/4x with a JSON file of 9-slice margins, engine-neutral, with a clear commercial licence. UI is the asset type where procedural generation is least penalised (functional, not illustrative) and it can be visually checked here with Chromium screenshots. Fab is a possible second listing later; Unity Asset Store is ruled out tonight (Editor upload) and the Godot Asset Store did not sell paid assets in the reports I found.",
+  "demand_evidence": [
+   {
+    "claim": "itch.io's icons tag has 4,679 asset results; paid UI/icon packs among its top sellers are priced $1-$20: 1000+ Fantasy RPG Icons $6, RPG UI pack $3.99, Pixel Art GUI - Menu UI $6, Pixel Keyboard & Mouse Controller Pack $4.99, Ornate Fantasy Pixel UI $7.99, 6000 Fantasy Icons $19.99. itch.io shows no sales counts.",
+    "source_url": "https://itch.io/game-assets/top-sellers/tag-icons"
+   },
+   {
+    "claim": "itch.io's overall top-selling assets are almost entirely hand-made, strongly styled work from established creators (Quaternius, LimeZu, Kenney, KayKit, Pixel Frog); a UI pack (LimeZu Modern User Interface, $3.90) and a UI sound pack (Cute & Cozy UI SFX, GBP 4.99) appear in the top 30. Nothing in the top 30 is described as procedural or AI-made.",
+    "source_url": "https://itch.io/game-assets/top-sellers"
+   },
+   {
+    "claim": "Sound effects tag has 3,346 results; top sellers include Cute & Cozy UI SFX (GBP 4.99), Modern UI SFX ($8), 100-sound packs at $4.54, 2000 Game Sound FX ($39).",
+    "source_url": "https://itch.io/game-assets/top-sellers/tag-sound-effects"
+   },
+   {
+    "claim": "Earnings for ordinary sellers are tiny: one creator of games and game-dev tools reports about $100 per year on itch.io, with under 1% of downloads paying (post dated 9 Nov 2024).",
+    "source_url": "https://spiralatlas.github.io/how-much-i-get-paid-for-my-games-and-game-dev-tools-on-itchio"
+   },
+   {
+    "claim": "Saturation: itch.io lists 102,085 game-asset results tagged 'No AI' and 2,969 tagged 'AI Assisted'; the first page of AI-assisted results is mostly free packs of hundreds of sprites ('500+ FREE Pixel-art Fantasy Character Pack', '100% FREE Dark Bestiary - 448 Pixel Art Monsters').",
+    "source_url": "https://itch.io/game-assets/tag-ai-generated"
+   },
+   {
+    "claim": "Fab was flooded with generated content: one user uploaded over 38,000 (later 41,000) AI-generated assets before removal; Epic kept AI content allowed but requires a 'Created With AI' label that buyers can filter out (article dated 23 May 2025).",
+    "source_url": "https://80.lv/articles/epic-games-adresses-ai-generated-content-plaguing-fab"
+   }
+  ],
+  "competitors": [
+   {
+    "name": "Kenney UI Pack (and Kenney's wider catalogue)",
+    "pricing": "Free, CC0, 430 assets; Kenney All-in-1 bundle $19.99 for 60,000+ assets",
+    "url": "https://kenney.nl/assets/ui-pack",
+    "weakness": "One recognisable flat style used by thousands of games; that is the only opening, and it is a thin one because the price is zero."
+   },
+   {
+    "name": "Franuka - RPG UI pack / RPG Icon pack",
+    "pricing": "$3.99 / $4.99",
+    "url": "https://itch.io/game-assets/top-sellers/tag-icons",
+    "weakness": "Pixel-art RPG theme only; hand-drawn quality is higher than code output is likely to be."
+   },
+   {
+    "name": "Seliel the Shaper - Pixel Art GUI - Menu UI",
+    "pricing": "$6",
+    "url": "https://itch.io/game-assets/top-sellers/tag-icons",
+    "weakness": "Single style and resolution."
+   },
+   {
+    "name": "Crusenho - Complete UI Essential Pack",
+    "pricing": "Pay what you want (free minimum)",
+    "url": "https://itch.io/game-assets/top-sellers/tag-icons",
+    "weakness": "Already free-to-download with Aseprite sources, which undercuts a paid generic kit."
+   },
+   {
+    "name": "Dead Revolver - Pixel Keyboard & Mouse Controller Pack",
+    "pricing": "$4.99",
+    "url": "https://itch.io/game-assets/top-sellers/tag-icons",
+    "weakness": "Input prompts only; free CC0 alternatives exist."
+   },
+   {
+    "name": "LimeZu - Modern User Interface RPG asset pack",
+    "pricing": "$3.90 (on sale)",
+    "url": "https://itch.io/game-assets/top-sellers",
+    "weakness": "Tied to LimeZu's 16x16 series; sells on the back of a large existing audience the owner does not have."
+   }
+  ],
+  "price_points": "$3.99-$7.99 for a single UI or icon pack on itch.io, $1-$5 for small packs, $15-$40 only for very large collections from known creators. itch.io takes a seller-adjustable share (default 10%) plus payment fees; Fab pays 88% with a $100 payout threshold. At $4.99 the owner nets roughly $4 per sale.",
+  "distribution": "itch.io browse pages (most recent, tags, search) and nothing else. A page's first publication puts it on the Most Recent list once; after that ranking depends on sales and ratings the pack will not have. A new seller's first paid page is commonly held out of browse and search for a manual review - community reports say one to three weeks or more - so even the one free burst of visibility may be lost. With honest AI-assisted disclosure the pack is also filtered out by buyers who exclude AI content. Realistic outcome with zero promotion: a few dozen views, zero to a few sales.",
+  "owner_launch_steps": "Create an itch.io account (free, minutes), create a project page, upload the zip and screenshots, paste description, set price, choose 'collected by itch.io' so itch.io is merchant of record and handles VAT, answer the mandatory AI disclosure question, publish. That fits in roughly 15-25 minutes if all files and texts are prepared. Before any payout: complete the tax interview with a tax identification number (30% withholding without one) and pay a one-time $3 tax identity verification fee; payout requests are reviewed for at least 7 days, typically 10-14, longer for first-time sellers. Fab would additionally need a publisher profile, Fab Distribution Agreement, region-dependent tax/payout 'Trader Verification' and a listing review of unknown length.",
+  "owner_ongoing_work": "Close to none: static files, occasional comments on the page, manual payout requests. Adding more packs to grow revenue is new work each time, and itch.io treats automated mass-production of pages and near-identical generated iterations as spam.",
+  "operating_costs": "Zero up front. itch.io revenue share (default 10%, adjustable), payment processor fees of about 2.9% + $0.30 per sale, one-time $3 tax identity verification fee at first payout, possible PayPal/Payoneer withdrawal fees.",
+  "legal_risk": "Low on copyright if every asset is generated by original code with no third-party art, fonts or trademarked console button designs (PlayStation/Xbox/Nintendo glyph shapes are a trademark risk; keep prompts generic). Main policy risk is disclosure: itch.io exempts self-contained procedural algorithms from the generative-AI definition but does not address generators written by an LLM; undisclosed AI use on asset pages can be delisted, so the honest route is to tick AI-assisted (code), which reduces reach. Fab requires 'Created With AI' tagging; Unity Asset Store requires an AI description and may reject mass-produced AI submissions.",
+  "buildable_and_testable_here": "Mostly yes. A Node or Python generator can produce the SVG/PNG sheets, metadata, licence file, preview images and zip tonight, and Playwright/Chromium can render every sheet for visual checks and a static demo page. Not testable: import into Unity (no Editor), the itch.io upload and store page themselves, payment flow, and whether the art is good enough that anyone prefers it to free Kenney packs. Godot import could only be tested if a headless Godot binary is downloaded; I did not try. A sound pack would be generatable but cannot be judged by ear here.",
+  "time_to_first_revenue": "Page can be reachable by direct link the same day, but browse/search indexing for a first paid page is reported at one to three weeks or longer, and first payout needs the tax interview plus a 7-14 day review. Realistically first sale in weeks to months, and quite possibly never.",
+  "failure_mode": "Nobody sees it and nobody needs it: a generic code-generated UI kit from a zero-follower account competes with Kenney's free CC0 UI pack and over 100,000 other asset pages, is held back from indexing as a first paid page, and carries an AI-assisted label that many asset buyers filter out.",
+  "unknowns": "Sales numbers for any competitor (itch.io does not show them). Whether itch.io staff would classify assets from LLM-written generator code as 'AI Assisted' or exempt procedural content. Current first-paid-page indexing delay for asset pages specifically (reports are from forum threads about games). Fab's listing review time and exact identity/tax requirements for a German individual. Whether the Godot Asset Store has opened paid assets by December 2026 (reports up to mid-2026 said not yet) and its revenue share. Unity Asset Store 2D/audio sales data was not researched. German trade-registration and tax obligations were not researched.",
+  "scores": {
+   "revenue_potential": 2,
+   "low_initial_investment": 9,
+   "automation_potential": 9,
+   "low_maintenance": 8,
+   "short_time_to_revenue": 3,
+   "scalability": 4,
+   "low_operational_complexity": 7,
+   "feasibility_in_this_environment": 7
+  },
+  "score_reasoning": "People do pay $4-$8 for UI and icon packs, but the visible winners are hand-made, styled and backed by existing audiences, the direct free substitute (Kenney, CC0) is excellent, and the only earnings figures I found for ordinary sellers are around $100 per year, so revenue is 2. No upfront cost (9; the $3 tax verification fee comes at payout). itch.io delivers files and can act as merchant of record (automation 9, complexity 7 because of the tax interview and manual payouts). Static files need almost no upkeep (8). New-seller indexing review and zero audience make quick revenue unlikely (3). Growth means more packs, and itch.io's spam rule on mass-generated pages caps that (4). The pack itself can be built and visually verified tonight, but store upload, engine import and actual appeal cannot be tested (7)."
+ },
+ "E1": {
+  "id": "E1",
+  "name": "Digital downloads on Etsy/Gumroad (spreadsheets, planners, printables)",
+  "concrete_product": "German-language \"EÜR-/Einnahmen-Ausgaben-Tracker für Kleinunternehmer (§19 UStG)\" as an Excel + Google Sheets workbook (monthly income/expense log, category totals, yearly overview mapped to Anlage EÜR lines, invoice-number list), sold as an instant download for about EUR 12 on Etsy.de, with a free mirror listing on Gumroad. Audience: German freelancers and side-business owners who do not want a bookkeeping subscription. This is the best variant I could find because German-language listings are a far smaller pool than the English budget-planner market and carry higher prices (EUR 4-18) than English budget sheets (USD 0.99-1.95). It is still a weak opportunity.",
+  "demand_evidence": [
+   {
+    "claim": "German EÜR/Kleinunternehmer Excel templates are actively listed on Etsy.de (for example a listing titled 'EÜR Vorlage Kleinunternehmer Excel | Einnahmen Ausgaben §19 UStG ... digitale Vorlage Deutsch'); search snippets put this group at roughly EUR 4-18, one tracker at about EUR 13-15. Etsy blocked direct page fetches, so prices come from search-engine snippets.",
+    "source_url": "https://www.etsy.com/de/listing/4525552253"
+   },
+   {
+    "claim": "German-language digital template shops show modest lifetime sales in search snippets: AcDigitaleProdukte 546 sales, UseThisSheet 192 sales (whole shop, all products, lifetime).",
+    "source_url": "https://www.etsy.com/be/shop/AcDigitaleProdukte"
+   },
+   {
+    "claim": "The English budget-spreadsheet category has proven large-volume sellers: Haye Creatives shows 90,701 sales since 2022 and NiftyPlannerDesign 29,125 since 2020 in search snippets. These are established shops, not a benchmark for a new one, and their listings sell at USD 0.99-1.95 sale prices.",
+    "source_url": "https://www.etsy.com/shop/hayeameri"
+   },
+   {
+    "claim": "Gumroad's own marketplace gives a new seller no traffic at first: Discover requires a balance of at least USD 100 from genuine sales, then a risk review that 'can take on average 3 weeks', and each product needs at least one sale before it is listed.",
+    "source_url": "https://gumroad.com/help/article/79-gumroad-discover"
+   },
+   {
+    "claim": "Free substitutes from established German brands exist for the exact product: Lexware and sevDesk both give away EÜR Excel templates, and both state that an Excel template is only a working document (not GoBD-compliant, not a valid format for the tax office; the Anlage EÜR goes through ELSTER).",
+    "source_url": "https://www.lexware.de/tools/vorlage-euer/"
+   },
+   {
+    "claim": "Etsy tightened its AI rules on 22 October 2026: fully automated listings without individual human input are prohibited and AI use must be disclosed, which matters for a product built by an AI agent overnight.",
+    "source_url": "https://www.digitalcommerce360.com/2026/10/26/etsy-ai-policy/"
+   }
+  ],
+  "competitors": [
+   {
+    "name": "Etsy.de EÜR / Kleinunternehmer Excel tracker listings (several sellers)",
+    "pricing": "about EUR 4-18; one §19 tracker about EUR 13-15 (search snippets)",
+    "url": "https://www.etsy.com/de/listing/4525552253",
+    "weakness": "Small shops with few visible sales; mostly Excel-only, generic design. Sales per listing could not be read because Etsy blocks scraping."
+   },
+   {
+    "name": "Lexware EÜR-Vorlage",
+    "pricing": "Free (lead magnet for paid bookkeeping software)",
+    "url": "https://www.lexware.de/tools/vorlage-euer/",
+    "weakness": "Plain template designed to upsell software; requires giving contact details. But it is free and from a trusted brand, which caps what a paid template can charge."
+   },
+   {
+    "name": "sevDesk EÜR-Vorlage",
+    "pricing": "Free",
+    "url": "https://sevdesk.de/eur-vorlage/",
+    "weakness": "Same as Lexware: a funnel into a subscription, not a finished tool."
+   },
+   {
+    "name": "Haye Creatives (Etsy, English budget and small-business Google Sheets)",
+    "pricing": "Budget sheets seen at USD 0.99-1.95 sale price; bookkeeping sheets about USD 8-15",
+    "url": "https://www.etsy.com/shop/hayeameri",
+    "weakness": "English/US-focused, no German tax logic. Its 90k sales and review history make the English niche unwinnable for a new shop."
+   },
+   {
+    "name": "German 'Haushaltsbuch Excel Vorlage 2026' listings on Etsy",
+    "pricing": "about CAD 6.94 (search snippet)",
+    "weakness": "Low price, yearly-dated product, many near-identical listings."
+   }
+  ],
+  "price_points": "German EÜR/bookkeeping templates EUR 4-18; German household budget about EUR 4-7; English budget sheets USD 0.99-1.95 on sale; English rental/Airbnb trackers mostly USD 2-25. Etsy takes USD 0.20 per listing per 4 months, 6.5% transaction fee and about 4% + EUR 0.30 processing (plus 15% on Offsite Ads sales), so a EUR 12 sale nets roughly EUR 10. Gumroad takes 10% + USD 0.50 plus card processing on direct sales and 30% on Discover sales.",
+  "distribution": "Etsy search is the only channel here with real buyer traffic that does not depend on the owner. A new shop with one to three listings and no reviews ranks poorly; vendor guides recommend 10-20 listings and regular additions, and give 1-8 weeks to months for a first sale (no hard data found). Gumroad provides essentially zero traffic to a new seller because Discover is gated behind USD 100 of prior sales and a roughly three-week risk review. Realistic expectation with zero marketing: a handful of Etsy views per day, occasional sales, or none.",
+  "owner_launch_steps": "Etsy: create seller account; pay the one-time, variable shop set-up fee (USD 15, with some sellers charged USD 28.50-30) plus USD 0.20 per listing; pass photo-ID plus selfie verification; connect a bank account for Etsy Payments; enter tax details (German sources say a Gewerbe registration and tax number/VAT ID are expected for a for-profit shop; DAC7 reporting applies). Then create each listing by hand with 5-10 mock-up images, tags and description. This is well over 15 minutes and costs money, so it breaks two of the owner's constraints. Gumroad alternative: free account plus payout details, about 15 minutes, but no traffic.",
+  "owner_ongoing_work": "Answer buyer messages (Excel version problems, 'how do I copy this to Google Sheets', refund requests) because Etsy penalises slow replies; update the workbook each year for changed thresholds and form lines; renew listings; keep bookkeeping for the Gewerbe and declare the income. Low but not zero, and the product is tax-adjacent so errors generate complaints.",
+  "operating_costs": "Etsy: one-time set-up fee about USD 15-30, USD 0.20 per listing every four months (and per sale on auto-renew), fees per sale. Gumroad: nothing fixed. No servers.",
+  "legal_risk": "Moderate. A tax worksheet that is wrong can cause real harm, so it needs a clear 'no tax advice, working document only' disclaimer; German law restricts unlicensed tax advice (Steuerberatungsgesetz), so the product must stay a generic calculator. Selling regularly for profit in Germany normally requires a Gewerbe registration and an imprint. Etsy's October 2026 policy requires AI disclosure and bans fully automated listings. No copyright risk if built from scratch.",
+  "buildable_and_testable_here": "The workbook can be built tonight with openpyxl and its formulas recalculated and checked with the LibreOffice that is installed in the container; mock-up listing images can be rendered with Chromium. Not testable here: behaviour in real Microsoft Excel and in Google Sheets (formula and formatting differences), the Etsy listing flow, Etsy search ranking, and the purchase/download flow, since no store account exists.",
+  "time_to_first_revenue": "Weeks to months on Etsy after the owner has paid the fee and passed verification; plausibly never on Gumroad without external traffic.",
+  "failure_mode": "The owner never opens the Etsy shop because it needs a paid set-up fee, ID verification and a business registration, and the free fallback (Gumroad) has no marketplace traffic for a seller with no prior sales, so nobody ever sees the product.",
+  "unknowns": "Could not read actual per-listing sales, review counts or search volume on Etsy (pages blocked; no paid keyword tool). Could not confirm the exact set-up fee Etsy charges German sellers today, nor Etsy's current fee page directly (fees come from third-party 2026 guides). No reliable statistic on what share of new Etsy digital shops ever get a sale. Search snippets showed brand-new English spreadsheet shops with 0 and 3 sales, but I could not tie those counts to specific shop URLs. Whether German tax-registration rules apply at very low revenue needs a tax adviser. A third-party source says Gumroad raised its minimum payout to USD 100 in March 2026; not verified on Gumroad's site.",
+  "scores": {
+   "revenue_potential": 2,
+   "low_initial_investment": 5,
+   "automation_potential": 8,
+   "low_maintenance": 6,
+   "short_time_to_revenue": 3,
+   "scalability": 4,
+   "low_operational_complexity": 4,
+   "feasibility_in_this_environment": 7
+  },
+  "score_reasoning": "Revenue 2: proven demand belongs to shops with tens of thousands of sales and years of reviews; German niche shops I saw have a few hundred lifetime sales across all products, and free templates from Lexware and sevDesk undercut the chosen product. Investment 5: Gumroad is free but has no traffic; the only channel with traffic, Etsy, charges a set-up fee of about USD 15-30 plus listing fees. Automation 8: delivery and payment are fully handled by the marketplace. Maintenance 6: yearly tax updates and buyer messages. Time to revenue 3: fee, ID check, then weeks of ranking. Scalability 4: more revenue means more listings made by hand. Complexity 4: seller account, ID check, bank link, Gewerbe and DAC7 in Germany. Feasibility 7: the file itself is easy to build and partly verify here, but Excel/Google Sheets behaviour and the whole store side cannot be tested."
+ },
+ "E2": {
+  "id": "E2",
+  "name": "Developer starter kits and templates sold as one-time licenses",
+  "concrete_product": "A code-heavy, art-light Godot 4 game template sold on itch.io for USD 9.99: a roguelike deckbuilder starter kit (card and effect engine driven by data files, turn/combat loop, branching map, relics, save/load, menus, a playable web demo on the product page), with original placeholder art. Chosen because: itch.io has no listing fee and no review queue, itch.io can act as merchant of record; Godot can be downloaded and run headless in the container while Unity cannot; and logic-heavy templates can be unit-tested without a GPU. SaaS boilerplates were rejected because that market has collapsed for even the category leader, and Unity Asset Store templates were rejected because they need the Unity Editor and a roughly ten-business-day review.",
+  "demand_evidence": [
+   {
+    "claim": "itch.io lists Godot templates as paid products at USD 1-75; under 'top sellers' for tools tagged godot+template there are only 23 results, e.g. PRO FPS & Enemy AI Template USD 25, Top Down Shooter Template USD 15, Platformer Template USD 10, Idle Economy Kit USD 4.99, Desktop Pet Framework USD 12.99, SELODEV Complete USD 75. itch.io does not publish sales counts, so this proves supply and price levels, not volume.",
+    "source_url": "https://itch.io/tools/top-sellers/tag-godot/tag-template"
+   },
+   {
+    "claim": "The game-assets 'template' tag on itch.io has 818 results; code templates in it include Ultimate Retro Shooter Template for Godot 4 (USD 18), Top-Down RPG Starter Kit for Godot 4 (USD 3.99), Game Menu Kit PRO (USD 5) and an all-packs Godot bundle at USD 10.49, showing strong downward price pressure.",
+    "source_url": "https://itch.io/game-assets/top-sellers/tag-template"
+   },
+   {
+    "claim": "The current best-selling paid Godot tools on itch.io are utilities rather than templates (Godot MCP Pro USD 15, Unibuilder USD 24.99, Yarn Spinner+ USD 37.50); 550 results in the tag.",
+    "source_url": "https://itch.io/tools/top-sellers/tag-godot"
+   },
+   {
+    "claim": "The category leader in SaaS boilerplates, ShipFast (USD 199-299 one-time), reports about USD 1.27M lifetime revenue but fell from about USD 126k per month in 2024 to about USD 2k per month in 2026; its maker attributes the drop mainly to AI coding tools, and free open-source boilerplates are named as competitors.",
+    "source_url": "https://aiidelist.com/blog/shipfast-revenue-collapse-marc-lou-2026"
+   },
+   {
+    "claim": "An unknown seller's starter kit (Typevera, React Native + Expo, EUR 79) got 276 visitors and 0 sales in its first month in 2026 despite posting on Reddit; the author's conclusion: 'The product isn't wrong. The distribution is.'",
+    "source_url": "https://dev.to/salgueirodev/1-month-276-visitors-0-sales-sales-what-i-learned-building-a-react-native-starter-kit-nobody-4dc8"
+   },
+   {
+    "claim": "An itch.io asset seller reports lifetime earnings of 'nearly $50' from 'a little over 20 sales' of asset packs for game developers (undated forum post).",
+    "source_url": "https://itch.io/post/1501549"
+   },
+   {
+    "claim": "An itch.io forum poster who lives from asset sales claims Unity Asset Store income is about 7-8 times itch.io income for the same assets (single unverified claim), which implies the store the owner can use tonight is the low-volume one.",
+    "source_url": "https://itch.io/post/1390486"
+   }
+  ],
+  "competitors": [
+   {
+    "name": "RNB Games (itch.io, about ten Godot templates: FPS, racing, platformer, top-down shooter, tanks)",
+    "pricing": "USD 1-25 each (PRO FPS & Enemy AI USD 25, Top Down Shooter USD 15, Platformer + FSM USD 10)",
+    "url": "https://rnb-games.itch.io/pro-fps-template-godot",
+    "weakness": "Many small genre clones of uneven depth; no deckbuilder in the list I saw. But the catalogue breadth gives this seller the itch.io search surface a single new product lacks."
+   },
+   {
+    "name": "Juliusschmidt 'Godot Complete' bundle (itch.io)",
+    "pricing": "USD 10.49 for 18 packs plus all future packs",
+    "url": "https://itch.io/game-assets/top-sellers/tag-template",
+    "weakness": "Breadth over depth; but an all-you-can-eat bundle at USD 10.49 anchors buyers against paying USD 9.99 for one template."
+   },
+   {
+    "name": "SELODEV Complete: 20 Godot 4 Systems + Game Kit",
+    "pricing": "USD 75",
+    "url": "https://itch.io/tools/top-sellers/tag-godot/tag-template",
+    "weakness": "High price for itch.io; generic systems rather than a finished genre loop."
+   },
+   {
+    "name": "Free templates (Godot Skeleton by Brett Chalupa, Godot 4 Game Jam Starter Template, Godot game template by baconandgames)",
+    "pricing": "Free or name-your-price",
+    "url": "https://kylelynn.itch.io/jam-starter-template",
+    "weakness": "Project scaffolding only, no genre gameplay. They still satisfy most buyers who only want a starting structure."
+   },
+   {
+    "name": "ShipFast (SaaS boilerplate, for reference)",
+    "pricing": "USD 199-299 one-time",
+    "url": "https://aiidelist.com/blog/shipfast-revenue-collapse-marc-lou-2026",
+    "weakness": "Revenue down about 98% from 2024 to 2026 despite a large audience; shows the web-boilerplate segment is being replaced by AI code generation."
+   }
+  ],
+  "price_points": "Godot templates on itch.io: USD 1-25 typical, a few at USD 70-79; frequent 20-50% sales and cheap bundles. itch.io keeps a seller-chosen share (default 10%) and the payment processor takes about 2.9% + USD 0.30, so a USD 9.99 sale nets about USD 8.40. SaaS boilerplates: USD 79-299 one-time, but require an audience.",
+  "distribution": "itch.io browse and tag pages (tools and game-assets, tags godot/template/deckbuilder, 'new and popular'), plus Google hits on the itch.io page. This is real but thin: forum reports describe months with around 50 views and no sales, and about 20 sales in total for a small asset seller. Sellers who do well either have a catalogue of many products, a social audience, or a tool tied to a current trend. The official Godot Asset Store went live in May 2026 but paid assets were still on the roadmap, to be rolled out first to selected creators, so it is not a sales channel yet. The owner will do no outreach, so the product depends entirely on itch.io internal discovery.",
+  "owner_launch_steps": "Create an itch.io account (free, no listing fee, no review queue before the page is public); complete the tax interview with a tax identification number; choose the 'Collected by itch.io' payout mode so itch.io handles EU VAT, and add a PayPal or Payoneer payout method; create the project page, upload the zip and screenshots, set the price, embed the web demo. Realistically 30-45 minutes rather than 15. Payout needs a USD 5 minimum balance, a 7-day wait per transaction and validated tax information.",
+  "owner_ongoing_work": "Buyer comments and bug reports ('does not open in Godot 4.x', 'how do I add X'), and compatibility updates as Godot moves (4.7 and 4.8 were the current transition targets in mid-2026). A template that is not updated collects negative comments on its public page. Expect a few hours per engine release plus occasional support replies.",
+  "operating_costs": "None fixed. itch.io revenue share (default 10%, adjustable) plus about 2.9% + USD 0.30 per transaction.",
+  "legal_risk": "Low to moderate. All art, audio and fonts must be original or CC0 with licences documented; the mechanics of existing deckbuilders may be imitated but not their names, card text or art. A clear licence file is needed (use in commercial games allowed, resale of the template forbidden). German income/Gewerbe rules apply once it earns. itch.io requires disclosure of generative-AI use on project pages as far as I know, but I did not verify the current wording.",
+  "buildable_and_testable_here": "Partly. The Godot 4 Linux binary is downloadable (verified: 50 MB zip reachable from the container) and runs headless, so game logic, data loading, save/load and scene loading can be scripted and tested; a web export could be loaded in Chromium via Playwright using software WebGL, but that is unproven here and may be slow or fail without a GPU. Not testable: real GPU rendering and feel, Windows and macOS behaviour, controller input, the itch.io upload and purchase flow, and above all whether the template is pleasant to extend, which is what buyers pay for. Building a template that is good enough to compete in one night with placeholder art is the bigger risk than the tooling.",
+  "time_to_first_revenue": "The page can be live the same day; first sale plausibly weeks to months, possibly never. Money reaches the owner only after a payout request (7-day hold, tax validation).",
+  "failure_mode": "No distribution: a single USD 9.99 template from a seller with no followers, no reviews and no other products sits on itch.io next to free templates and USD 10 bundles, gets a few dozen page views a month, and converts none of them.",
+  "unknowns": "itch.io publishes no sales figures, so I could not verify how many copies any template sells; 'top sellers' order is the only signal. I found no demand evidence specific to deckbuilder templates (no forum threads asking for one were checked). I did not verify itch.io's current rules on new-account indexing delays or on AI-generated content disclosure. Whether software-rendered Godot (xvfb or WebGL in headless Chromium) works in this container is untested. The Unity 7-8x claim is one forum post. Whether paid listings have opened on the Godot Asset Store since June 2026 is unconfirmed. An Indie Hackers post reporting USD 0 after three months for a web toolkit appeared in search results but the page returned 403, so I do not rely on it.",
+  "scores": {
+   "revenue_potential": 2,
+   "low_initial_investment": 9,
+   "automation_potential": 8,
+   "low_maintenance": 4,
+   "short_time_to_revenue": 3,
+   "scalability": 4,
+   "low_operational_complexity": 7,
+   "feasibility_in_this_environment": 5
+  },
+  "score_reasoning": "Revenue 2: the only earnings data found for small itch.io sellers is about USD 50 from 20 sales and zero-sale months; prices are USD 1-25 with bundles at USD 10; the high-priced boilerplate segment depends on an audience and has fallen about 98% for its leader. Investment 9: itch.io is free with no store fee; only a payout account and tax ID are needed. Automation 8: hosting, checkout, VAT and delivery are handled by itch.io. Maintenance 4: engine version churn and buyer support are inherent to code templates. Time to revenue 3: instant listing, but no traffic source beyond itch.io browse pages. Scalability 4: revenue scales with catalogue size, which means more templates and more maintenance. Complexity 7: one account, merchant-of-record payouts, no server. Feasibility 5: Godot runs headless here so logic can be tested, but rendering, cross-platform behaviour and the store flow cannot, and the owner's own engine (Unity) is unavailable."
+ },
+ "F1": {
+  "id": "F1",
+  "name": "Programmatic-SEO utility site (ads + affiliate)",
+  "concrete_product": "German-language \"Balkonkraftwerk-Ertragsrechner\": a static site with an interactive yield and payback calculator plus about 2,000 pre-computed city pages (\"Balkonkraftwerk Ertrag in {Stadt}\" with orientation/tilt tables built from the EU PVGIS API at build time). Audience: German renters and owners deciding whether to buy an 800 W plug-in solar kit. Monetised by Amazon PartnerNet links to kits (3% standard rate on \"all other categories\", roughly 9 to 18 EUR on a 300 to 600 EUR kit); display ads only later, because ad networks effectively need a custom domain. I picked this over generic calculators and converters because it has purchase intent, real per-page data, and does not depend on ad-network approval.",
+  "demand_evidence": [
+   {
+    "claim": "Bundesnetzagentur register counted 1,553,745 plug-in solar units at end of October 2026, with more than 353,000 added in the first ten months of 2026 (reported by a seller's magazine citing the register).",
+    "source_url": "https://kleineskraftwerk.de/blogs/magazin/solarstromrekord-balkonkraftwerke-2026"
+   },
+   {
+    "claim": "Strom-Report lists 1,311,919 plug-in solar systems installed in Germany as of 15 April 2026.",
+    "source_url": "https://strom-report.com/balkonkraftwerk/"
+   },
+   {
+    "claim": "Sellers and publishers already run free yield calculators (location, module power, orientation, tilt) tied to product recommendations, which shows the keyword is commercially valuable and already contested.",
+    "source_url": "https://kleineskraftwerk.de/blogs/magazin/balkonkraftwerk-ertragsrechner"
+   },
+   {
+    "claim": "Counter-evidence: Ahrefs found only 1.74% of newly published pages reach Google's top 10 within a year (6.11% under a kinder filter), down from 5.7% in 2017.",
+    "source_url": "https://ahrefs.com/blog/how-long-does-it-take-to-rank/"
+   },
+   {
+    "claim": "Counter-evidence: Pew tracked about 900 US adults; searches with an AI summary had an 8% click rate on results versus 15% without.",
+    "source_url": "https://www.searchenginejournal.com/pew-research-confirms-google-ai-overviews-is-eroding-web-ecosystem/551825/"
+   },
+   {
+    "claim": "Counter-evidence: a developer had three programmatic sites on platform subdomains rejected by AdSense (\"site not yet ready\") and reports the same pattern for *.github.io; says Mediavine, Ezoic, Media.net and Raptive need a custom domain. Anecdotal, not a Google statement.",
+    "source_url": "https://dev.to/morinaga/why-google-adsense-will-not-approve-a-vercelapp-site-110b"
+   },
+   {
+    "claim": "Ad-network thresholds: Journey by Mediavine needs 1,000 sessions in 30 days from tier-1 countries (US, CA, UK, AU), which a German-language site would not meet; Raptive lowered its minimum to 25,000 monthly pageviews.",
+    "source_url": "https://www.searchenginejournal.com/raptive-drops-traffic-requirement-by-75-to-25000-views/558780/"
+   },
+   {
+    "claim": "Counter-evidence on new calculator sites: one builder reports 570 indexed pages after about three months with traffic described only as \"still early\"; no revenue figure given.",
+    "source_url": "https://dev.to/miccho27/from-zero-to-570-seo-pages-how-i-built-a-calculator-tool-empire-5fej"
+   },
+   {
+    "claim": "Amazon.de PartnerNet standard commission is 3.0% for all categories not listed separately (5% home/tools, 2.5% large appliances and mobile electronics).",
+    "source_url": "https://partnernet.amazon.de/help/node/topic/GRXPHT8U84RAYDXZ"
+   }
+  ],
+  "competitors": [
+   {
+    "name": "Kleines Kraftwerk Ertragsrechner",
+    "pricing": "Free (seller's lead-gen tool)",
+    "url": "https://kleineskraftwerk.de/blogs/magazin/balkonkraftwerk-ertragsrechner",
+    "weakness": "Pushes its own products; single calculator page rather than city-level pages. But it sits on an established shop domain."
+   },
+   {
+    "name": "Solakon Ertragsrechner",
+    "pricing": "Free (seller's lead-gen tool)",
+    "url": "https://www.solakon.de/nl/pages/ertragsrechner",
+    "weakness": "Vendor-biased; no neutral comparison."
+   },
+   {
+    "name": "homeandsmart Balkonkraftwerk-Ertragsrechner",
+    "pricing": "Free (publisher, curated product list)",
+    "url": "https://www.homeandsmart.de/gratis-balkonkraftwerk-ertragsrechner-188728",
+    "weakness": "Uses regional DWD factors rather than per-location simulation; however it already has dozens of URL variants indexed, so the programmatic angle is not new."
+   },
+   {
+    "name": "AI-generated calculator clones on free subdomains",
+    "pricing": "Free",
+    "url": "https://aawaish583-png.github.io/adsense-rpm-calculator",
+    "weakness": "Thin and interchangeable, but they flood the same long tail; my search for calculator RPM data returned mostly such sites on github.io, pages.dev and vercel.app."
+   }
+  ],
+  "price_points": "No price to the user. Revenue per event: Amazon PartnerNet 3% standard (about 9 to 18 EUR per kit sold, assuming 300 to 600 EUR kits; kit prices not verified today). Display-ad RPM for calculator sites: I found no independent figure, only vendor estimates such as $250 to $1,000 per month at 50,000 pageviews.",
+  "distribution": "Google organic search only. That is unrealistic in the short term: the site would live in a subfolder of a github.io subdomain with no backlinks, against shop and publisher domains. AI Overviews can answer \"how much does an 800 W Balkonkraftwerk yield\" directly. December to February is also off-season for solar purchases. With no outreach and no content, expect little or no traffic for months.",
+  "owner_launch_steps": "Merge the branch (site goes live). Create an Amazon PartnerNet account (free; needs address, tax and payout details) and paste the partner tag. Add an Impressum with real name and postal address plus an affiliate disclosure: IHK and law-firm sources say affiliate links make a site \"geschäftsmäßig\" under § 5 DDG. Optionally submit the sitemap in Google Search Console. Roughly 15 to 25 minutes. Ads would additionally need a custom domain (about $9 per year) and an AdSense review.",
+  "owner_ongoing_work": "Low but not zero: check a few times a year that affiliate links and kit prices are current, and update texts when the rules change (power limit, registration). Yield data itself does not age.",
+  "operating_costs": "0 EUR on GitHub Pages. About $9 per year if a custom domain is later bought to qualify for ad networks.",
+  "legal_risk": "Low to moderate. Impressum and affiliate disclosure are mandatory in Germany; missing them invites Abmahnungen. Payback claims must be labelled as estimates. PVGIS data needs attribution (licence terms not checked). Commercial income may require a Gewerbeanmeldung and tax registration (not verified today).",
+  "buildable_and_testable_here": "Yes for the product: I called the PVGIS API from this container and got 832.63 kWh per year for 0.8 kWp in Berlin at 30 degrees south, so city pages can be pre-computed and the calculator tested with Playwright. PVGIS sent no CORS header, so data must be baked in at build time. Not testable: affiliate tracking (no account), indexing, ranking, and any ad integration.",
+  "time_to_first_revenue": "Realistically 3 to 9 months for a first affiliate commission, and quite possibly never.",
+  "failure_mode": "The pages never rank: a new github.io subfolder with templated city pages gets little indexing and no top-10 positions against shop and publisher domains, so there are no clicks to convert.",
+  "unknowns": "Search volumes for \"Balkonkraftwerk Ertrag {Stadt}\" (no keyword tool used). Any independent RPM figure for calculator sites. Whether AdSense currently approves *.github.io (one 2021 approval anecdote, several 2026 rejection anecdotes). Amazon PartnerNet's 3-sales-in-180-days rule and which commission category solar kits fall into (official page I read did not state either). A vendor claim that Google's March 2026 scaled-content enforcement cut 50 to 80% of traffic from thin programmatic sites (no primary source). The HTW Berlin Stecker-Solar-Simulator as a competitor (did not appear in today's results). PVGIS rate limits and licence. Ahrefs' 2026 re-run of its AI Overview click-through study.",
+  "scores": {
+   "revenue_potential": 2,
+   "low_initial_investment": 8,
+   "automation_potential": 9,
+   "low_maintenance": 6,
+   "short_time_to_revenue": 2,
+   "scalability": 6,
+   "low_operational_complexity": 7,
+   "feasibility_in_this_environment": 9
+  },
+  "score_reasoning": "Revenue 2: 1.74% of new pages reach the top 10 in a year, AI summaries roughly halve clicks, and at about 9 to 18 EUR per sale it takes real traffic to matter. Investment 8: free to launch, but the realistic route to ad revenue needs a paid domain. Automation 9: affiliate payouts need no owner action. Maintenance 6: links and regulatory text rot. Time to revenue 2: months to rank, launched in the solar off-season. Scalability 6: grows without work if it ranks, capped by zero-click search. Complexity 7: one affiliate account plus Impressum, no servers. Feasibility 9: fully buildable and browser-testable tonight; only monetisation and ranking cannot be tested."
+ },
+ "F2": {
+  "id": "F2",
+  "name": "Privacy-first in-browser utility with one-time license",
+  "concrete_product": "Local bank-statement converter for German freelancers and bookkeepers: drop a Kontoauszug PDF, get CSV, Excel or DATEV-style CSV, parsed entirely in the browser with pdf.js, with an opening/closing balance reconciliation check. Free preview of the first page; 29 EUR one-time license key for full export, sold through Gumroad (or Polar) and validated client-side. I chose this niche because it is the one where incumbents are clearly subscription-plus-upload and one-time prices already exist. Runner-up was true PDF redaction (InkedOut and WipePrivacy at $29 lifetime), rejected because free no-upload redactors are already common in German search results.",
+  "demand_evidence": [
+   {
+    "claim": "The cloud incumbent bankstatementconverter.com is reported as a one-person business at $16,000 MRR (founder interview); other third-party reports range from about $3,000 to $40,000 per month, so the exact figure is unreliable but paying demand is real.",
+    "source_url": "https://founderreports.com/interview/bank-statement-converter/"
+   },
+   {
+    "claim": "bankstatementconverter.com sells a subscription on top of limited free tiers and says it has served \"thousands of reputable financial, accounting and legal firms\" (vendor claim).",
+    "source_url": "https://bankstatementconverter.com/"
+   },
+   {
+    "claim": "One-time pricing exists in this niche: Offline Bank Statement Converter (Windows desktop) is $129 one-time for 2 computers.",
+    "source_url": "https://alternativeto.net/software/offline-bank-statement-converter/about/"
+   },
+   {
+    "claim": "A browser-local competitor charges $19 per batch of up to 12 statements with no subscription, but had only 3 Product Hunt points and no reviews about five months after launch.",
+    "source_url": "https://www.producthunt.com/products/statementsheet-2"
+   },
+   {
+    "claim": "Counter-evidence: a clone at bankstatementconverter.online ($9 and $29 per month) shows verified $5 MRR and $70 all-time revenue on TrustMRR.",
+    "source_url": "https://trustmrr.com/startup/bank-statement-converter"
+   },
+   {
+    "claim": "German market: a browser-local Rust/WebAssembly tool already exports Excel, DATEV CSV and CAMT.053 for 20+ German banks (Sparkasse, DKB, N26); it had 1 upvote and no reviews about ten months after launch.",
+    "source_url": "https://www.producthunt.com/products/kontoauszug-app/reviews"
+   },
+   {
+    "claim": "Smallpdf runs a German article targeting \"Kontoauszug PDF in CSV umwandeln\", indicating the keyword has search demand; its tool requires upload.",
+    "source_url": "https://smallpdf.com/de/blog/kontoauszug-pdf-in-csv-umwandeln"
+   },
+   {
+    "claim": "Payment premise changed: Lemon Squeezy's own site states it \"is no longer accepting new sign-ups and will shut down on March 31, 2027\" and points to Stripe Managed Payments.",
+    "source_url": "https://www.lemonsqueezy.com/blog/2026-update"
+   }
+  ],
+  "competitors": [
+   {
+    "name": "bankstatementconverter.com",
+    "pricing": "Free limited tiers plus subscription; price not shown on the homepage and the /pricing URL returned 404",
+    "url": "https://bankstatementconverter.com/",
+    "weakness": "Cloud service and subscription; privacy pitch is \"strict standards\", not local processing."
+   },
+   {
+    "name": "DocuClipper",
+    "pricing": "Subscription; aggregators disagree, entry tier roughly $20 to $39 per month, no free plan",
+    "url": "https://www.docuclipper.com/pricing",
+    "weakness": "Cloud, subscription, priced per page for firms rather than occasional users."
+   },
+   {
+    "name": "Offline Bank Statement Converter",
+    "pricing": "$129 one-time, 2 computers",
+    "url": "https://alternativeto.net/software/offline-bank-statement-converter/about/",
+    "weakness": "Windows install only, expensive; 0 likes on AlternativeTo since October 2026."
+   },
+   {
+    "name": "StatementSheet",
+    "pricing": "$19 per batch of up to 12 statements",
+    "url": "https://www.producthunt.com/products/statementsheet-2",
+    "weakness": "Digital PDFs only, no QBO; almost no visible traction. Open source, so its approach is freely copyable."
+   },
+   {
+    "name": "Kontoauszug (kontoauszug.app)",
+    "pricing": "Not stated on the listing",
+    "url": "https://www.producthunt.com/products/kontoauszug-app/reviews",
+    "weakness": "Direct German-market overlap with DATEV and CAMT export; almost no visible traction, which says more about distribution than about the product."
+   },
+   {
+    "name": "WaveSpeed free bank statement converter",
+    "pricing": "Free, no account, no page limit (vendor claim)",
+    "url": "https://wavespeed.ai/de/free-tools/bank-statement-converter",
+    "weakness": "Generic lead-gen tool with no German bank-specific parsers or DATEV export claimed; but it is free and in German."
+   },
+   {
+    "name": "KontoCSV",
+    "pricing": "Not found",
+    "url": "https://www.g2.com/sellers/kontocsv",
+    "weakness": "Cloud-based extraction for German banks, so files are uploaded."
+   }
+  ],
+  "price_points": "Proposed 29 EUR one-time. Reference points seen today: $19 per 12 statements (StatementSheet), $59.99 lifetime (an iPad app), $129 one-time (Windows desktop), $9 to $39 per month for cloud subscriptions. Gumroad's fee is reported by third parties as 10% plus $0.50 per sale.",
+  "distribution": "Organic search for \"{Bank} Kontoauszug PDF in CSV/Excel\" landing pages, plus directory listings (AlternativeTo, Product Hunt) if the owner submits once. Realistically weak: comparable local-only entrants show 0 to 3 upvotes or likes months after launch, and a github.io subdomain has no authority. No built-in marketplace traffic exists for a static web app.",
+  "owner_launch_steps": "Merge the branch. Create a Gumroad account, create one product with license keys enabled, paste the product ID into the app config (about 15 to 20 minutes). Payouts later require bank or PayPal details and identity verification via Stripe. Lemon Squeezy is not an option: it is closed to new sign-ups. Polar is an alternative but reviews the account and verifies identity before first payout (a docs mirror mentions 7 to 14 extra days). Add an Impressum with name and postal address and a privacy notice.",
+  "owner_ongoing_work": "Support mail and refunds when a bank layout does not parse, and parser fixes when banks change their PDF layout. This is the main conflict with the zero-involvement goal. Payment, key delivery and tax are handled by the merchant of record.",
+  "operating_costs": "0 EUR fixed. Per sale: merchant-of-record fee (Gumroad reported at 10% plus $0.50; Polar's fee not verified today).",
+  "legal_risk": "Moderate. Wrong amounts in a bookkeeping export are a liability and refund risk; needs a clear \"verify against your statement\" disclaimer. Do not use bank names or logos in a way that implies endorsement. \"Nothing is uploaded\" must be literally true, including no third-party scripts. Impressum is mandatory; Gewerbeanmeldung likely needed for sales (not verified today).",
+  "buildable_and_testable_here": "Partly. The app (pdf.js parsing, table reconstruction, balance check, CSV/XLSX export) can be built and tested in headless Chromium with Playwright. I confirmed both Gumroad's and Polar's license-validation endpoints answer cross-origin with access-control-allow-origin: *, so a static page can validate keys. Not testable tonight: accuracy on real bank statements (none available; only synthetic PDFs can be generated), scanned statements (OCR), and a real purchase-to-key flow (no payment account).",
+  "time_to_first_revenue": "Weeks to months after launch if a search or directory visitor happens to convert; a first sale within days is unlikely without any distribution.",
+  "failure_mode": "Nobody finds it: free and paid local-only clones already exist in German and English, and the comparable new entrants I found show almost no traction.",
+  "unknowns": "Current prices of bankstatementconverter.com, DocuClipper, kontoauszug.app and KontoCSV. Whether the conflicting revenue reports for bankstatementconverter.com are accurate. Any forum threads of users asking for a no-upload converter (my search found only vendor listings, no Reddit threads). Search volumes for German bank-specific keywords. Gumroad's current official fee and payout minimum (third-party blogs report a $100 minimum before identity verification since March 2026). Whether Stripe Managed Payments offers license keys or open sign-up for an individual in Germany. Real-world parse accuracy. Client-side license checks are trivially bypassable; the size of that leak is unknown.",
+  "scores": {
+   "revenue_potential": 3,
+   "low_initial_investment": 9,
+   "automation_potential": 8,
+   "low_maintenance": 4,
+   "short_time_to_revenue": 3,
+   "scalability": 6,
+   "low_operational_complexity": 7,
+   "feasibility_in_this_environment": 6
+  },
+  "score_reasoning": "Revenue 3: people do pay in this niche, but an unknown entrant's realistic comparison is the clone with $70 all-time revenue, not the $16k MRR leader. Investment 9: no upfront cost, only per-sale fees. Automation 8: checkout and key delivery run unattended; refunds and parse failures do not. Maintenance 4: bank layouts vary and change, and every failure becomes a support mail. Time to revenue 3: no built-in traffic source. Scalability 6: zero marginal cost, but each new bank format is manual work. Complexity 7: one payment account and no server, offset by Impressum and the Lemon Squeezy closure. Feasibility 6: buildable and browser-testable, but real statements and a live checkout cannot be tested tonight."
+ },
+ "G1": {
+  "id": "G1",
+  "name": "AI-wrapper micro-SaaS with backend (one vertical)",
+  "concrete_product": "\"Nebenkosten-Check\" for German tenants: upload a PDF/photo of the annual Betriebskostenabrechnung, a serverless proxy (e.g. Cloudflare Worker on the free plan) sends it to a multimodal LLM, which extracts the line items; deterministic rules then flag non-apportionable items, arithmetic errors, missed deadlines and odd allocation keys. Free preview shows the number of anomalies; one-time 9.90 EUR unlocks the full report plus a draft letter to the landlord (license key from a merchant-of-record checkout). Chosen over Arbeitszeugnis decoders (free tools and a 0.99 EUR app already exist) and English listing/reply generators (commodity) because it is the only vertical I found where unknown small AI tools visibly charge 12.90-29.90 EUR per document and a consumer magazine recommends one.",
+  "demand_evidence": [
+   {
+    "claim": "Finanztip (30 Oct 2026) tested AI checks for Nebenkostenabrechnungen and recommends NebenkostenPro at 14.90 EUR as a cheap quick check; cites tenant associations that more than every second statement contains errors and Mineko's (non-representative) figure of 86% faulty statements, average 565 EUR overpaid.",
+    "source_url": "https://www.finanztip.de/daily/web/nebenkosten-pruefen-was-kann-der-ki-check/"
+   },
+   {
+    "claim": "Mineko (human-expert check) claims 164,878+ checked statements / 170,000+ customers, price 'ab 49 EUR' one-time without legal insurance, 1,305 Trustpilot reviews: people do pay for this job.",
+    "source_url": "https://www.mineko.de/"
+   },
+   {
+    "claim": "NebenkostenPro (AI tool) sells one-time tenant packages at 12.90 / 19.90 / 29.90 EUR with a free preview and claims '3.900+ Nutzer' (self-reported, unverified).",
+    "source_url": "https://www.nebenkostenpro.de/preise"
+   },
+   {
+    "claim": "Price anchors for adjacent document checks: AI/online checks 'often free or from about 15 EUR', expert checks 30-100 EUR, Arbeitszeugnisportal 29.95-89.95 EUR; but the Zeugnisfairness AI decoder is free, showing downward price pressure on AI document analysis.",
+    "source_url": "https://karrierebibel.de/arbeitszeugnis-pruefen-lassen/"
+   },
+   {
+    "claim": "COUNTER-EVIDENCE: free step-by-step guides exist for doing the same check with a free ChatGPT account, i.e. the substitute costs 0 EUR.",
+    "source_url": "https://www.ki-syndikat.de/ki-privat/alltag/chatgpt-nebenkostenabrechnung-pruefen/"
+   },
+   {
+    "claim": "COUNTER-EVIDENCE: Freemius survey reports 58% of SaaS products with AI features at or above breakeven vs 59% without, i.e. no profitability advantage from AI features (seen in search summary only, page not opened).",
+    "source_url": "https://freemius.com/blog/state-of-micro-saas-2025/"
+   },
+   {
+    "claim": "Payment-platform risk is real and current: Lemon Squeezy closed new store sign-ups on 16 Nov 2026 and stops processing payments on 31 Mar 2027, so the harness's example checkout is not available to a new seller.",
+    "source_url": "https://checkoutpage.com/blog/lemon-squeezy-shutting-down"
+   }
+  ],
+  "competitors": [
+   {
+    "name": "NebenkostenPro",
+    "url": "https://www.nebenkostenpro.de/preise",
+    "pricing": "Free preview; 12.90 EUR Schnell-Check, 19.90 EUR Premium-Report, 29.90 EUR Durchsetzen-Paket (one-time); landlord single statement 14.90 EUR",
+    "weakness": "Young brand, self-reported user count, operator not named on the landing page; but it already holds the Finanztip recommendation a new entrant would need."
+   },
+   {
+    "name": "Mineko",
+    "url": "https://www.mineko.de/",
+    "pricing": "From 49 EUR one-time; free with legal-expenses insurance",
+    "weakness": "Expensive and slow (report 'mostly within 48h') compared with an instant AI check; however it has the brand, reviews and insurer partnerships."
+   },
+   {
+    "name": "Mietchecker.app",
+    "url": "https://www.ki-syndikat.de/tools/mietchecker-app/",
+    "pricing": "Free result, 14.99 EUR for the letter (per third-party listing, not checked on vendor site)",
+    "weakness": "Described as a young product without public track record; gives the analysis away for free, which removes the paywall a new entrant would rely on."
+   },
+   {
+    "name": "ChatGPT / Gemini free accounts with a published prompt",
+    "url": "https://www.ki-syndikat.de/ki-privat/alltag/chatgpt-nebenkostenabrechnung-pruefen/",
+    "pricing": "0 EUR (ChatGPT Plus about 20 EUR/month cited by a third party)",
+    "weakness": "May hallucinate case citations and needs the user to do the prompting; still the default free substitute for exactly the audience that would find a no-name tool."
+   },
+   {
+    "name": "Mieterverein / Fachanwalt",
+    "url": "https://karrierebibel.de/arbeitszeugnis-pruefen-lassen/",
+    "pricing": "Membership fee (not verified); lawyers often 120-160 EUR/hour, first consultation capped at 190 EUR plus VAT",
+    "weakness": "Slow and costly, but legally allowed to give individual advice and trusted."
+   }
+  ],
+  "price_points": "Observed market: 0 EUR preview, 12.90-29.90 EUR one-time for AI checks, from 49 EUR for human checks. A no-name entrant would have to undercut: realistic 4.90-9.90 EUR one-time. No subscription potential (one statement per tenant per year), so no recurring revenue and strong seasonality.",
+  "distribution": "Essentially none without owner effort. The buying query ('Nebenkostenabrechnung prüfen') is occupied by Finanztip, Stiftung Warentest (test.de), ADAC, ING, ImmoScout24, Mineko and the tenant associations, all visible in the search results I ran. A new page on a github.io subdomain with no backlinks, no reviews and no press will not rank for a money/legal query. Comparison sites and Finanztip pick tools they test themselves; there is no store or marketplace that would list this for free. Realistic organic traffic in the first months: close to zero.",
+  "owner_launch_steps": "More than 15 minutes and not free of risk: (1) create an LLM API account with billing/credit card (paid tier is mandatory: Gemini API terms require Paid Services when serving users in the EEA; other providers need prepaid credit); (2) create a Cloudflare (or similar) account, deploy the worker and store the API key as a secret; (3) create a merchant-of-record account. Lemon Squeezy no longer accepts new stores; Gumroad or another provider needs identity/payout verification, and reported approval times for such checkouts range from 1-3 business days up to weeks for AI products; (4) publish a German Impressum with a real postal address and a privacy policy, because tenants upload documents containing personal data that are then sent to a US AI provider (processor agreement needed); (5) merge the static front end.",
+  "owner_ongoing_work": "Monitor API spend and abuse of the free preview (each preview costs tokens), handle refund and 'the result was wrong' mails, update prompts/rules when the model is deprecated or prices change (Gemini 3.8 Flash list price doubles on 1 Jan 2027 per Google's pricing page), keep the legal rules current, answer data-protection requests. This is not zero-touch.",
+  "operating_costs": "Hosting can be 0 EUR (Cloudflare Workers free plan: 100,000 requests/day). LLM cost is variable: Gemini 3.8 Flash paid tier is 0.75 USD input / 3.75 USD output per 1M tokens until 31 Dec 2026, then 1.50 / 7.50 USD; my estimate is a few cents per analysed statement, but free previews are paid by the owner before any revenue and an abuse loop can run up a bill. Checkout fees: Gumroad about 10% + 0.50 USD per sale plus processing (third-party figures), minimum payout reportedly 100 USD.",
+  "legal_risk": "High for a solo hobby project. (a) Rechtsdienstleistungsgesetz: beck-aktuell's analysis (seen in search summary) is that a tailored AI answer about a concrete personal case is individual legal advice, and commentators say the BGH Smartlaw ruling for rule-based generators cannot simply be transferred to LLMs; competitors rely on 'no legal advice' disclaimers, and a private individual is an easy target for a cease-and-desist letter. (b) GDPR: processing other people's rental documents via a US LLM. (c) Liability for wrong results that lead a tenant to withhold payment. (d) EU AI Act Art. 50 transparency obligations from Aug 2026. (e) Impressum duty exposes the owner's home address.",
+  "buildable_and_testable_here": "Partly. The static front end, the worker code, the deterministic rule engine and a mocked LLM can be built and browser-tested tonight. NOT testable: real LLM extraction quality on scanned German statements (no paid API key, and free tiers may not be used for EEA end users), the deployed worker (no hosting account), the real checkout and license validation (no payment account). The core value, extraction accuracy on messy scans, would ship untested.",
+  "time_to_first_revenue": "Months, if ever. Even with launch on day 1, there is no traffic source; SEO for this query is dominated by high-authority publishers. The season (statements for 2025 typically arrive toward year end) will be over before a new page could rank.",
+  "failure_mode": "Nobody finds it: zero organic distribution against Finanztip/test.de/Mineko, while the people who do search can use free ChatGPT or an already recommended 12.90 EUR tool; meanwhile the owner carries API billing and legal exposure.",
+  "unknowns": "Actual revenue of NebenkostenPro or Mietchecker (only self-reported user counts). Real token cost per scanned statement and extraction accuracy (not tested). Whether any court has ruled specifically on LLM-based bill checks under the RDG (none found). Gumroad's current onboarding/verification time, whether it is fully merchant of record for EU VAT (sources conflict) and license-API terms. Cloudflare Workers free-plan CPU limits in practice for file uploads. The statutory 12-month delivery deadline for statements was not source-checked in this session. Search volume for the keyword was not measured (no keyword tool).",
+  "scores": {
+   "revenue_potential": 2,
+   "low_initial_investment": 4,
+   "automation_potential": 6,
+   "low_maintenance": 3,
+   "short_time_to_revenue": 2,
+   "scalability": 5,
+   "low_operational_complexity": 2,
+   "feasibility_in_this_environment": 3
+  },
+  "score_reasoning": "Revenue 2: real willingness to pay exists (12.90-49 EUR), but it accrues to brands with reviews and press; an unknown github.io page gets no traffic and competes with free ChatGPT. Investment 4: no fixed fee, but a billed API account and owner-funded free previews violate the spirit of 'nothing up front'. Automation 6: delivery and payment can run unattended once keys are set. Maintenance 3: model deprecations, announced price doubling, legal rule changes, support for wrong results. Time to revenue 2: no distribution channel. Scalability 5: marginal cost is cents, but revenue is one-off and seasonal. Complexity 2: backend + API billing + payment account + Impressum/GDPR + RDG risk is the opposite of the static-site model the owner already has. Feasibility 3: only a mocked version can be tested tonight; the paid API, the hosting and the checkout are all unavailable."
+ },
+ "G2": {
+  "id": "G2",
+  "name": "Automated faceless AI content channel (YouTube / TikTok / Instagram)",
+  "concrete_product": "One German-language niche explainer channel on YouTube (long-form 8-10 minute videos, because Shorts pay far less and need 10M views), produced by a scripted pipeline: template-driven script from public data, open-source text-to-speech, programmatically rendered charts/animations (headless Chromium + ffmpeg), scheduled upload through the YouTube Data API from a CI cron job. Revenue via YouTube Partner Program ads. This is the least-bad variant; a pure AI-video Shorts farm or TikTok/Instagram clone scores worse on every policy and payout point below.",
+  "demand_evidence": [
+   {
+    "claim": "Viewer demand is not the problem, policy is: YouTube's monetization policy excludes content that is 'mass-produced, generic, repetitive', explicitly including 'AI-generated content made with generic or unoriginal templates giving the impression of mass production' and 'image slideshows, templated storylines, or scrolling text'; the rule was renamed 'inauthentic content' on 15 July 2025 and applies to the channel as a whole.",
+    "source_url": "https://support.google.com/youtube/answer/1311392?hl=en"
+   },
+   {
+    "claim": "Monetisation thresholds: 1,000 subscribers plus 4,000 public watch hours in 12 months, or 1,000 subscribers plus 10 million Shorts views in 90 days; 2-step verification and an AdSense for YouTube account required; application review 'typically in about 1 month'.",
+    "source_url": "https://support.google.com/youtube/answer/72851?hl=en"
+   },
+   {
+    "claim": "Enforcement is active: in January 2026 YouTube terminated/wiped 16 channels (35M subscribers, 4.7B views) under the inauthentic-content policy; since then ranking favours on-camera hosts, a viewer 'AI slop' rating pop-up is being tested, AI content is auto-labelled via SynthID/C2PA, enforcement looks at the pattern of a channel's last 30 uploads, and a 1.7M-subscriber creator says most faceless creators are being demonetized.",
+    "source_url": "https://thenextweb.com/news/youtube-ai-slop-crackdown-faceless-creators-collateral-damage"
+   },
+   {
+    "claim": "Payout levels are tiny for the easiest format: Shorts RPM estimates range around 0.03-0.10 USD per 1,000 views (third-party benchmarks), long-form 1-30 USD.",
+    "source_url": "https://vidiq.com/blog/post/youtube-shorts-monetization/"
+   },
+   {
+    "claim": "Payment setup is slow: the AdSense address PIN is sent by post and usually takes about three weeks; identity verification may be required before the PIN is even sent.",
+    "source_url": "https://support.google.com/youtube/answer/14727844?hl=en"
+   },
+   {
+    "claim": "Technical automation is possible: Google's docs now state that videos uploaded with videos.insert from unverified API projects are not restricted to private viewing, with a default of 100 uploads per day per project (verified by reading the page text directly).",
+    "source_url": "https://developers.google.com/youtube/v3/guides/quota_and_compliance_audits"
+   },
+   {
+    "claim": "Supply glut: one AI video vendor alone (Higgsfield) is reported to generate 4.5 million videos per day; a Kapwing study found about 21% of the first 500 videos recommended to a new account were AI slop.",
+    "source_url": "https://thenextweb.com/news/youtube-ai-slop-crackdown-faceless-creators-collateral-damage"
+   },
+   {
+    "claim": "TikTok Creator Rewards needs 10,000 followers, 100,000 views in 30 days and original videos of at least one minute; blogs report fully AI-generated content is excluded (third-party sources only, official TikTok page not found).",
+    "source_url": "https://storrito.com/resources/what-tiktoks-ai-monetization-restrictions-signal-for-creator-income/"
+   }
+  ],
+  "competitors": [
+   {
+    "name": "AutoShorts.ai (tooling that lets anyone run the same channel)",
+    "url": "https://fluxnote.io/guides/autoshorts-pricing-guide-2026",
+    "pricing": "Reported 19-69 USD/month depending on source (third-party and competitor pages disagree; vendor page not opened)",
+    "weakness": "Output is exactly the templated mass production YouTube's policy names; but it means thousands of operators can flood any niche at once."
+   },
+   {
+    "name": "Faceless.video",
+    "url": "https://reelforgeai.io/compare/faceless-video-generators",
+    "pricing": "About 20 USD/month starter (15 videos), Studio 149 USD/month (third-party comparison, checked Oct 2026)",
+    "weakness": "Same policy exposure; paid subscription the owner has ruled out."
+   },
+   {
+    "name": "Higgsfield AI and similar generators",
+    "url": "https://thenextweb.com/news/youtube-ai-slop-crackdown-faceless-creators-collateral-damage",
+    "pricing": "Not verified",
+    "weakness": "Needs paid credits/GPU; content is auto-labelled as AI. Its scale (4.5M videos/day reported) is the competition."
+   },
+   {
+    "name": "Established faceless channels with human editing, some now hiring on-camera hosts",
+    "url": "https://thenextweb.com/news/youtube-ai-slop-crackdown-faceless-creators-collateral-damage",
+    "pricing": "Free to viewers; ad-funded",
+    "weakness": "Under the same demonetisation pressure, but they have subscribers, watch history and human editorial input that a new automated channel lacks."
+   }
+  ],
+  "price_points": "No price the owner sets. Income is ad revenue share only after admission to the partner programme: Shorts roughly 0.03-0.10 USD per 1,000 views, long-form 1-30 USD per 1,000 views (third-party ranges); TikTok reportedly 0.40-1.00 USD per 1,000 qualified views after 10,000 followers. Before the thresholds: 0.",
+  "distribution": "The platform's recommendation system is the only channel, which is the attraction of the idea, but in 2026 that system and the monetisation review are explicitly tuned against exactly this kind of entrant: channel-level inauthentic-content enforcement, automatic AI labels, viewer slop ratings and a ranking preference for on-camera humans. A new channel with templated automated uploads has to win 1,000 subscribers and 4,000 watch hours against that, without the owner appearing on camera or doing any promotion. Realistic outcome: a few hundred views per video and no path to the threshold.",
+  "owner_launch_steps": "Google account with 2-step verification, create the channel, obtain 'advanced features' access (phone/ID/video verification or channel history), create a Google Cloud project and OAuth client and authorise it once for uploads, store the refresh token as a CI secret. Later, only after reaching thresholds: apply to the partner programme (review about 1 month), create AdSense for YouTube, submit tax information, pass identity verification, wait about three weeks for the postal PIN. No money needed, but the paperwork is the kind the brief says counts against an idea, and none of it can happen in 15 minutes.",
+  "owner_ongoing_work": "Substantial if monetisation is the goal: YouTube's policy requires the creator's 'original, authentic insights or perspective' in the videos, so fully hands-off output is by definition ineligible; someone has to choose topics, check facts, vary formats and thumbnails, respond to policy changes and re-authorise the uploader when tokens expire. The brief's exclusions (no daily content, no appearing in videos) remove precisely the levers that still work.",
+  "operating_costs": "0 EUR if restricted to open-source speech synthesis, programmatic visuals and free CI minutes; commercial faceless-video tools cost roughly 20-150 USD/month, AI video generation needs paid credits or a GPU, neither of which is allowed here.",
+  "legal_risk": "Medium. Channel termination or demonetisation at the platform's discretion (no recourse in practice); copyright claims for any third-party footage, music or scraped text; mandatory disclosure of realistic synthetic content; German Impressum duty for a commercially run channel; ad income is paid to the owner directly (no merchant of record), so income tax and VAT registration questions are the owner's own.",
+  "buildable_and_testable_here": "The pipeline code (script, speech, rendering, upload client) can be written tonight, and a sample video can probably be rendered if ffmpeg and an offline TTS model can be installed. NOT testable: the actual upload (no Google account or OAuth token), whether the channel passes monetisation review, and above all whether anyone watches, which is the whole business. No GPU, so no generative video. What can be tested is only that files come out, not that the product works.",
+  "time_to_first_revenue": "Realistically 6-12+ months or never: thresholds first (most new channels never reach them), then about 1 month review, then about 3 weeks PIN post, then the payout threshold. First revenue 'within days' is impossible by construction.",
+  "failure_mode": "The channel never reaches 1,000 subscribers and 4,000 watch hours, or reaches them and is refused or demonetised under the inauthentic-content policy because the videos are templated and automated, which is exactly what the policy names.",
+  "unknowns": "TikTok's and Instagram's official 2026 wording on AI content and current country lists (only third-party blogs found; Germany appears on some lists and not others); Instagram has no ad-revenue-share programme I could verify for this use. How many new faceless channels reach the partner programme in 2026 (no base-rate data found). Actual German-language CPMs for any specific niche. Whether OAuth refresh tokens for an unverified/testing-mode app expire weekly, which would force regular manual re-authorisation. Whether ffmpeg and an offline TTS voice of acceptable German quality install cleanly in the container. Vendor tool prices are from third-party pages, not vendor sites.",
+  "scores": {
+   "revenue_potential": 2,
+   "low_initial_investment": 7,
+   "automation_potential": 3,
+   "low_maintenance": 3,
+   "short_time_to_revenue": 1,
+   "scalability": 4,
+   "low_operational_complexity": 3,
+   "feasibility_in_this_environment": 3
+  },
+  "score_reasoning": "Revenue 2: income is zero until thresholds that the platform's 2026 ranking and policy changes make harder precisely for automated faceless channels, and Shorts pay cents per thousand views. Investment 7: can be done with free tools and no fees, though quality tooling is paid. Automation 3: upload automation works technically (verified in Google's docs), but the monetisation policy demands human creative input, so the automated version is the non-monetisable version. Maintenance 3: continuous content, policy drift, token renewal. Time to revenue 1: thresholds + about 1 month review + about 3 weeks postal PIN. Scalability 4: views can compound if a channel takes off, but enforcement is channel-wide and one strike of the policy removes everything. Complexity 3: Google/AdSense identity and tax paperwork, no merchant of record, platform termination risk. Feasibility 3: code can be written, but nothing that matters (upload, audience, review) can be tested tonight and there is no GPU for generative video."
+ },
+ "H1": {
+  "id": "H1",
+  "name": "Regulation-driven micro-tool (pick: BFSG / EAA accessibility-statement generator for German online shops)",
+  "concrete_product": "Candidate scan result: (1) UK MTD for Income Tax bridging has the strongest forced demand and real paid price points, but cannot be done here: HMRC grants production credentials only after sandbox testing, a Production Approvals Checklist, verified fraud-prevention headers and a list of minimum functionality (business IDs, quarterly updates, losses, finalisation), and free incumbents already exist. (2) E-invoicing in Belgium, France and Poland needs a Peppol access point / accredited platform / KSeF authentication, is in foreign languages, and incumbents give it away (Accountable: unlimited e-invoices on free plan; Sage: free up to 60 invoices/year). (3) The only candidate that is purely client-side and in the owner's language is the pick: a German-language static web app 'Erklaerung zur Barrierefreiheit nach Anlage 3 BFSG' for online shops and service websites: step 1 free Kleinstunternehmen-exemption check (<10 staff AND <=2M EUR), step 2 guided self-assessment checklist (WCAG 2.1 AA / EN 301 549 points), step 3 generated statement with pre-filled market surveillance authority, shown as preview; paid unlock (one-time 19 EUR via Gumroad/Lemon Squeezy license key) for copyable accessible HTML + PDF export and the yearly re-assessment record. It is the best of a weak field, not a good opportunity.",
+  "demand_evidence": [
+   {
+    "claim": "eRecht24's free accessibility-statement generator is explicitly only for public bodies; for online shops/commercial sites (Anlage 3 BFSG) it sends users to the paid eRecht24 Premium generator - i.e. an incumbent paywalls exactly this document.",
+    "source_url": "https://e-recht24.de/barrierefreiheitserklaerung.html"
+   },
+   {
+    "claim": "Haendlerbund sells a BFSG check for 79 EUR per domain and a Barrierefreiheit package from 34.90 EUR/month per domain that includes a sample accessibility statement - shops do pay for BFSG paperwork.",
+    "source_url": "https://www.haendlerbund.de/de/leistungen/rechtssicherheit/barrierefreiheit-bfsg"
+   },
+   {
+    "claim": "eRecht24 Premium tiers are listed at 15 / 40 / 90 / 800 EUR per month; entry tier lists 'Tools fuer Barrierefreiheit'.",
+    "source_url": "https://www.e-recht24.de/mitglieder/tarife-fuer-webseitenbetreiber/"
+   },
+   {
+    "claim": "COUNTER-EVIDENCE: micro-enterprises (<10 employees and <=2M EUR turnover/balance sheet) providing services, including online shops, are exempt from BFSG - this removes most of the small-shop audience that would buy a 19 EUR tool.",
+    "source_url": "https://ohn.haendlerbund.de/recht/rechtsfragen/kleinstunternehmen-bfsg-ausnahme"
+   },
+   {
+    "claim": "COUNTER-EVIDENCE: a free WordPress plugin with an Anlage-3-BFSG statement generator (DE/EN/ES, authority pre-filled) exists and shows only 10+ active installations and no reviews - a direct sign that a new unknown entrant in this exact niche gets almost no uptake.",
+    "source_url": "https://wordpress.org/plugins/?p=340610"
+   },
+   {
+    "claim": "EAA enforcement has started but is uneven (France formal notices to large retailers, Sweden market surveillance); first year described as notice-and-remediation rather than fines - weak fear pressure on small firms.",
+    "source_url": "https://www.levelaccess.com/blog/european-accessibility-act/"
+   },
+   {
+    "claim": "Context for the rejected MTD candidate: HMRC said about 864,000 sole traders/landlords had to start in April 2026 and about 1,077,000 more from April 2027; 436,000+ have sent a first quarterly update - large forced demand, but served by HMRC-recognised vendors.",
+    "source_url": "https://www.gov.uk/government/news/436000-sole-traders-and-landlords-make-their-tax-digital"
+   },
+   {
+    "claim": "Why MTD is not buildable: HMRC production access requires sandbox testing, a Production Approvals Checklist, legally required fraud-prevention headers reviewed by HMRC, and minimum functionality across the whole customer journey.",
+    "source_url": "https://developer.service.hmrc.gov.uk/guides/income-tax-mtd-end-to-end-service-guide/documentation/how-to-integrate.html"
+   },
+   {
+    "claim": "Why Belgian e-invoicing is not a gap: mandate in force since 1 Jan 2026 but vendors offer sending/receiving free (Accountable: unlimited e-invoices even on free plan).",
+    "source_url": "https://www.accountable.eu/en-be/blog/e-invoicing/"
+   }
+  ],
+  "competitors": [
+   {
+    "name": "Termly accessibility statement generator (German version)",
+    "pricing": "Free",
+    "url": "https://termly.io/de/products/accessibility-statement-generator/",
+    "weakness": "Generic international statement, not built around Anlage 3 BFSG mandatory content; requires account/funnel into Termly products."
+   },
+   {
+    "name": "TermsFeed Barrierefreiheitserklaerung-Generator",
+    "pricing": "Free",
+    "url": "https://www.termsfeed.com/de/barrierefreiheitserklaerung-generator/",
+    "weakness": "WCAG-oriented generic text; Anlage 3 BFSG not explicitly covered in what I saw."
+   },
+   {
+    "name": "eRecht24 Premium (BFSG statement generator)",
+    "pricing": "Listed 15 EUR/month entry tier (40/90/800 higher tiers), subscription",
+    "url": "https://www.e-recht24.de/mitglieder/tarife-fuer-webseitenbetreiber/",
+    "weakness": "Subscription for a document needed once a year; but it is a law-firm brand with Abmahnschutz-style trust that an anonymous tool cannot match."
+   },
+   {
+    "name": "Haendlerbund Barrierefreiheit-Paket / BFSG-Check",
+    "pricing": "From 34.90 EUR/month per domain; BFSG check 79 EUR per domain",
+    "url": "https://www.haendlerbund.de/de/leistungen/rechtssicherheit/barrierefreiheit-bfsg",
+    "weakness": "Expensive for a small shop; includes lawyer advice, which is what worried buyers actually want."
+   },
+   {
+    "name": "StudioMeyer Barrierefrei-Check (WordPress plugin)",
+    "pricing": "Free (no pro tier stated)",
+    "url": "https://wordpress.org/plugins/?p=340610",
+    "weakness": "WordPress only; 10+ installs - but it gives away the same generator for free."
+   },
+   {
+    "name": "Siteimprove accessibility statement generator",
+    "pricing": "Free tool (lead magnet for enterprise suite; suite price not seen)",
+    "url": "https://siteimprove.com/de/toolkit/accessibility-statement-generator/",
+    "weakness": "Generic, enterprise lead funnel, not BFSG Anlage 3 specific."
+   }
+  ],
+  "price_points": "Observed: free generic generators (Termly, TermsFeed, Siteimprove, WP plugin); subscription legal suites 15-40 EUR/month (eRecht24), 34.90 EUR/month or 79 EUR one-off check (Haendlerbund). Plausible slot for an unknown tool: 9-19 EUR one-time. For the rejected MTD candidate: bridging 49.99 GBP/year (Coconut) and a quoted general range of 20-60 GBP/year, with free tiers from MyTaxDigital, MTDsorted, QuickFile, Pandle.",
+  "distribution": "Only organic search on a github.io subpath for queries like 'Barrierefreiheitserklaerung Generator BFSG'. Page one for those queries is held by eRecht24, Termly, TermsFeed, Haendlerbund, IT-Recht Kanzlei, IHK pages and datenschutz-generator.de (all seen in my searches). A new github.io page with no backlinks and no owner outreach realistically gets near-zero impressions for months; general SEO guidance I found says 3-6+ months before first movement even with active work. Gumroad Discover is not a place where German shop owners look for legal texts. Realistic expectation: a handful of visits per month, conversions close to zero.",
+  "owner_launch_steps": "1) Merge branch (GitHub Pages deploy). 2) Create one payment account and paste product ID: Gumroad (no approval queue that I could confirm, payout details needed, 10% + $0.50 per sale, reported $100 minimum payout) or Lemon Squeezy (store activation questionnaire + government ID upload; officially 1-3 business days, third-party reports of 1-6 weeks). 3) As a German seller of a paid product the owner needs an Impressum with real name/address on the page and, strictly, a Gewerbeanmeldung/tax registration for the income - not a 15-minute item if not already in place. No store fee.",
+  "owner_ongoing_work": "Yearly or ad-hoc review of the legal template (new EN 301 549 version published Sept 2026; changes to the market surveillance authority's contact data; case law on Anlage 3 content). Occasional support mail of the type 'is this legally sufficient for my shop?' which the owner cannot answer without giving legal advice. Otherwise none.",
+  "operating_costs": "0 EUR fixed. Per sale: Gumroad about 10% + $0.50 plus processing, or Lemon Squeezy about 5% + $0.50 (third-party figures, not verified on the official pricing pages).",
+  "legal_risk": "Medium. The product is a legal-text template sold to businesses: must carry a clear 'keine Rechtsberatung' notice and must not promise 'rechtssicher' or 'abmahnsicher'. A wrong or outdated template could expose the owner to claims or to a UWG complaint from the established legal-tech players. Selling legal document generators is generally practised in Germany (eRecht24, Termly), but I did not verify the RDG boundary. Commercial site needs Impressum and privacy notice; the tool itself must be accessible or it is an embarrassment. No copyrighted third-party statement texts may be copied.",
+  "buildable_and_testable_here": "Yes for the app: pure HTML/JS form -> text/HTML/PDF generator, exemption logic and checklist can be built and Playwright-tested tonight, including an axe-style accessibility test of the tool itself. License gating can be coded against the public endpoints; I confirmed both api.gumroad.com/v2/licenses/verify and api.lemonsqueezy.com/v1/licenses/validate answer with Access-Control-Allow-Origin: * (dummy key returned 404). NOT testable: a real purchase and a valid-key round trip (no payment account), and above all the legal correctness/completeness of the generated statement - no lawyer review is possible tonight, and that is the core of the product.",
+  "time_to_first_revenue": "Unlikely within the first 3-6 months; plausibly never. Payment account setup itself: same day (Gumroad) to days/weeks (Lemon Squeezy ID review).",
+  "failure_mode": "Nobody finds it: the search results are owned by law-firm brands and free generators, the main deadline (28 June 2025) is 17 months past, and most small shops are exempt as micro-enterprises - so no traffic and no one who needs to pay.",
+  "unknowns": "Actual search volume for 'Barrierefreiheitserklaerung Generator' (no keyword tool available); whether Termly/TermsFeed output actually satisfies Anlage 3 BFSG; number of German shops above the micro-enterprise threshold without a legal-suite subscription; whether BFSG Abmahnungen are occurring at a scale that drives purchases (my searches returned warnings about the possibility, no verified cases); exact RDG limits for paid statement generators; whether Gumroad currently lets a brand-new German account sell immediately without review; HMRC approval duration for MTD (page gave no timeframe); whether a free standalone KSeF/UBL viewer niche exists in Poland/Belgium (not found, not confirmed absent).",
+  "scores": {
+   "revenue_potential": 2,
+   "low_initial_investment": 10,
+   "automation_potential": 9,
+   "low_maintenance": 5,
+   "short_time_to_revenue": 2,
+   "scalability": 3,
+   "low_operational_complexity": 7,
+   "feasibility_in_this_environment": 8
+  },
+  "score_reasoning": "Revenue 2: forced demand exists in the category, but every buildable slice is either given away free (Termly, TermsFeed, a WP plugin with 10+ installs) or sold with law-firm trust; the micro-enterprise exemption shrinks the small-buyer pool; the high-demand candidates (MTD bridging, e-invoicing) are closed to a client-side tool by HMRC approval and network/platform requirements. Investment 10: nothing to pay. Automation 9: checkout and key delivery are automatic; only 'is this legal?' mails leak through. Maintenance 5: legal templates age (new EN 301 549 in 2026) and the owner is not a lawyer. Time-to-revenue 2: depends entirely on SEO for a new github.io page against entrenched brands. Scalability 3: German-only niche past its deadline peak. Complexity 7: no server, one checkout, but Impressum/Gewerbe and legal-text liability. Feasibility 8: fully buildable and browser-testable tonight; the legal correctness and a real paid checkout cannot be verified."
+ },
+ "H2": {
+  "id": "H2",
+  "name": "One-time-license browser tool for tradespeople (pick: handyman / small-contractor flat-rate price book + estimate PDF builder)",
+  "concrete_product": "English-language offline-capable static web app for solo handymen and small contractors: an editable flat-rate price book (about 100 common jobs with labour hours and material allowance the user adjusts to own hourly rate, overhead and profit margin) plus an estimate builder that turns selected jobs into a branded PDF quote and, with one click, an invoice. Data stays in the browser (localStorage + JSON export/import). Free: 3 saved estimates with watermark; one-time license $19 via Gumroad/Lemon Squeezy key removes limits. This mirrors the one thing in this category I saw people pay for as a simple one-off: Etsy price-book/estimate spreadsheets ($3.47-$25.21). Rejected alternatives: plain invoice/quote generators (free everywhere, incl. German trade-specific free generators), timesheets (free templates), German Fahrtenbuch (tamper-proof requirement cannot honestly be met in a browser-only app), contract/letter generators (legal-advice risk).",
+  "demand_evidence": [
+   {
+    "claim": "Etsy carries many paid contractor spreadsheets; e.g. a 'Handyman Price List Excel, 118 Jobs Flat Rate Price Book & Estimate Calculator' was shown at $25.21 and a 'Handyman Pricing Calculator' at $3.47 (listing prices from search results; sales counts not visible, Etsy returned 403 to direct reads).",
+    "source_url": "https://www.etsy.com/listing/4540604148"
+   },
+   {
+    "claim": "A 17-template 'Contractor Business Bundle' (estimate, invoice, proposal, bookkeeping, lien waiver) is sold on Etsy as a one-off download.",
+    "source_url": "https://www.etsy.com/listing/4582251962"
+   },
+   {
+    "claim": "A paid App Store app 'Contractor Estimate & Invoice' costs $7.99 plus one-off in-app purchases ($4.99 estimates module, $24.99 Craftsman cost book, $19.99 Mac licence) - one-time pricing exists in this niche; but it has only 17 ratings (3.1 stars), i.e. weak volume.",
+    "source_url": "https://apps.apple.com/us/app/id955265977?l=en-us"
+   },
+   {
+    "claim": "Subscription suites are priced far above a simple tool: Jobber starting price listed at $29 per user per month on its own page; competitor pages cite $25-$39/month.",
+    "source_url": "https://getjobber.com/academy/handyman/best-apps-for-handyman-business/"
+   },
+   {
+    "claim": "COUNTER-EVIDENCE: free substitutes are everywhere - Housecall Pro gives away a Google Sheets handyman estimate template; Jotform offers free handyman/contractor estimate templates.",
+    "source_url": "https://www.housecallpro.com/handyman/templates-calculators/estimate-template/"
+   },
+   {
+    "claim": "COUNTER-EVIDENCE (German variant): Clean Invoice offers a free, no-signup, in-browser Angebot generator with 26 trade-specific versions (painters, SHK, roofers, tilers...) as a lead magnet for its paid product - the 'static browser quote tool' is already given away.",
+    "source_url": "https://www.clean-invoice.com/vorlagen/angebot-vorlage"
+   },
+   {
+    "claim": "COUNTER-EVIDENCE: sevdesk gives away an Angebotsgenerator (also a Kleinunternehmer version) and kostenlose-erechnung.de gives away ZUGFeRD/XRechnung creation for Handwerker.",
+    "source_url": "https://sevdesk.de/angebotsgenerator/"
+   },
+   {
+    "claim": "A one-time-licence invoicing/proposal app for freelancers (Cakedesk) was listed at 69 EUR one-time; its founder wrote on Indie Hackers that finding more users was hard even with active weekly marketing, and cakedesk.com now redirects to a domain reseller (checked today).",
+    "source_url": "https://www.capterra.com/p/10018986/Cakedesk/"
+   },
+   {
+    "claim": "Cleaning-business quote/bid calculators sell as cheap one-offs on several marketplaces ($2.49-$15 on Etsy, $9 and $39 on Payhip, $97 commercial bid tool on Stan Store), many with 'be the first to leave a review' - lots of sellers, thin sales per listing.",
+    "source_url": "https://payhip.com/b/Fyjwp"
+   }
+  ],
+  "competitors": [
+   {
+    "name": "Etsy spreadsheet sellers (handyman price book / estimate calculators, contractor bundles)",
+    "pricing": "$3.47 to $25.21 one-time per listing seen",
+    "url": "https://www.etsy.com/listing/4540604148",
+    "weakness": "Spreadsheets, clumsy on a phone, no polished PDF; but they sit inside Etsy's search traffic, which a github.io app does not."
+   },
+   {
+    "name": "Joist",
+    "pricing": "Free tier plus paid subscription (exact current price not readable - pricing page returned 403)",
+    "url": "https://www.joist.com/workshop/compare/joist-vs-jobber-contractor-software/",
+    "weakness": "Account required, upsell to subscription and payments; reviewers complain about paying a subscription to get paid."
+   },
+   {
+    "name": "Jobber",
+    "pricing": "From about $29 per user/month (own page); $25-$39/month cited elsewhere",
+    "url": "https://getjobber.com/academy/handyman/best-apps-for-handyman-business/",
+    "weakness": "Overkill and expensive for a solo handyman who only needs quotes."
+   },
+   {
+    "name": "Contractor Estimate & Invoice (JZ Mobile, iOS)",
+    "pricing": "$7.99 + one-off in-app purchases $3.99-$24.99",
+    "url": "https://apps.apple.com/us/app/id955265977?l=en-us",
+    "weakness": "Nickel-and-dime modules, 3.1 stars from 17 ratings."
+   },
+   {
+    "name": "Housecall Pro / Jotform free estimate templates",
+    "pricing": "Free",
+    "url": "https://www.housecallpro.com/handyman/templates-calculators/estimate-template/",
+    "weakness": "Lead magnets without a built-in price book; but free and on high-authority domains."
+   },
+   {
+    "name": "Clean Invoice free Angebot generator (German market)",
+    "pricing": "Free generator; paid product with 14-day trial, price not shown",
+    "url": "https://www.clean-invoice.com/vorlagen/angebot-vorlage",
+    "weakness": "No saved price book in the free tool; but it already occupies the German trade-specific long-tail pages."
+   },
+   {
+    "name": "EasyFirma (German desktop, one-time)",
+    "pricing": "195 EUR net one-time (per third-party comparison)",
+    "url": "https://meetergo.com/blog/rechnungsprogramm-handwerk",
+    "weakness": "Windows desktop, pricey; shows one-time licences exist but at established vendors."
+   }
+  ],
+  "price_points": "One-time simple tools seen: $3.47-$25.21 (Etsy spreadsheets), $7.99 + $4.99-$24.99 modules (iOS app), $89.99 lifetime unlock on another iOS invoice app, 69 EUR (Cakedesk), 195 EUR (EasyFirma). Subscriptions: $25-$39/month (Jobber), 9.90-12.90 EUR/month (sevdesk/Lexware class, per comparison sites). Free tier is the norm for plain quote/invoice generation. Realistic price for an unknown web app: $15-$25 one-time.",
+  "distribution": "The buyers of one-off contractor tools are on Etsy and the app stores - both closed to this owner tonight (Etsy seller account with fees and identity/bank verification; app stores need developer accounts, fees and review). What remains without owner effort: (a) organic search for a new github.io page against Jobber, Housecall Pro, Joist, Jotform, Invoice Simple and many AI-generated 'free estimate generator' pages - near-zero visibility for months; (b) Gumroad Discover (reported 30% fee), where tradespeople do not shop. Realistic zero-marketing traffic: a trickle at best.",
+  "owner_launch_steps": "1) Merge branch to deploy. 2) Create Gumroad account, create the product with licence keys enabled, paste product ID into config (about 15 minutes; payout details required; reported $100 minimum payout) - or Lemon Squeezy with ID upload and a 1-3 business day (reportedly sometimes weeks) activation review. 3) Impressum on the page and, as a German seller, business/tax registration for the income if not already present. No store fee. An optional Etsy listing would add real distribution but needs seller onboarding, fees and verification - outside the constraints.",
+  "owner_ongoing_work": "Close to none: no regulation to track if tax fields are user-configurable. Occasional support mail (lost licence key, 'my data disappeared after clearing the browser', refund requests). Refunds and VAT are handled by the merchant of record.",
+  "operating_costs": "0 fixed. Per sale roughly 10% + $0.50 on Gumroad (30% if sold via Discover) or about 5% + $0.50 on Lemon Squeezy, per third-party fee summaries.",
+  "legal_risk": "Low to medium. Price-book figures must be the owner's own illustrative defaults, clearly labelled as editable starting values, and must not be copied from commercial cost books (e.g. Craftsman NCE) or from Etsy sellers' sheets. No claim of tax/invoice compliance for any jurisdiction (US sales tax, UK VAT, German UStG/E-Rechnung/GoBD) - a browser-only tool with localStorage is not an archival-safe invoicing system and must say so. Client-side licence check is trivially bypassable (revenue leak, not legal risk). German seller obligations: Impressum, business registration.",
+  "buildable_and_testable_here": "Yes: static HTML/JS app with price book, estimate builder, PDF export (client-side PDF library or print CSS), localStorage persistence and import/export can be fully built and Playwright-tested tonight on desktop and mobile viewports. Licence validation can be wired to the public Gumroad/Lemon Squeezy endpoints (both returned Access-Control-Allow-Origin: * to a browser-style request today). NOT testable: a real purchase and valid-key activation (no account), real phones (emulated viewports only), and whether the default job prices are credible to actual US/UK tradespeople.",
+  "time_to_first_revenue": "Weeks to months if ever on github.io alone; the product could plausibly earn within days only if listed on Etsy, which the constraints rule out.",
+  "failure_mode": "No distribution: the people who pay $5-$25 for such a tool search on Etsy or the app stores, not on Google for a github.io page, and on Google the query space is filled with free generators from funded SaaS companies.",
+  "unknowns": "Actual sales counts of the Etsy listings (Etsy blocked direct page reads; only titles and prices seen); search volumes for 'handyman price list' / 'contractor estimate template'; whether tradespeople will trust and pay for a browser app with local-only storage versus a spreadsheet they own; Joist's current paid price; whether Cakedesk shut down or merely moved (only confirmed that cakedesk.com redirects to a domain reseller); Gumroad's current onboarding checks and payout minimum for a new German seller (third-party sources only); conversion rate of Gumroad Discover for this category; whether a German-language variant would face less competition (the free Clean Invoice and sevdesk generators suggest not).",
+  "scores": {
+   "revenue_potential": 2,
+   "low_initial_investment": 10,
+   "automation_potential": 9,
+   "low_maintenance": 8,
+   "short_time_to_revenue": 2,
+   "scalability": 4,
+   "low_operational_complexity": 8,
+   "feasibility_in_this_environment": 9
+  },
+  "score_reasoning": "Revenue 2: willingness to pay small one-off amounts is real (Etsy listings at $3-$25, a $7.99 iOS app) but the visible volume per seller is thin (17 ratings; many listings with no reviews), free substitutes come from high-authority SaaS domains, and the one known indie one-time invoicing app reported difficulty finding users despite active marketing. An unknown github.io page without Etsy or app-store placement has essentially no buyers passing by. Investment 10: zero cost. Automation 9: merchant-of-record checkout plus key validation run unattended. Maintenance 8: no regulatory content if kept jurisdiction-neutral; only occasional key/data-loss mails. Time-to-revenue 2: depends on slow SEO; the fast channel (Etsy) is excluded by the constraints. Scalability 4: software scales, but demand reach does not without a marketplace. Complexity 8: static site plus one checkout; German seller formalities remain. Feasibility 9: entirely buildable and browser-testable tonight; only the live purchase path and real-device behaviour stay unverified."
+ }
+}

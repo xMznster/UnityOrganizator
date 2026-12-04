@@ -1,0 +1,1515 @@
+{
+ "scraped_on": "2026-12-03",
+ "source": "https://itch.io/tools/top-sellers (pages 1 to 3, fetched logged out)",
+ "how_to_read": [
+  "rank is the position in the list after removing empty layout cells (each page returned 108 cells, 36 of them real entries).",
+  "itch.io publishes no sales figures. Position in this list, rating counts and comment counts are proxies only.",
+  "price is the listed minimum price on the day of the scrape; 'free' means no minimum price.",
+  "Comment figures were recounted from the saved pages. An earlier summary of this research had counted every post twice (PixZels 220, Puck's Pixelizer 166, Miso Editor 62, Pixor 40); the figures here are the corrected ones."
+ ],
+ "top_selling_tools": [
+  {
+   "rank": 1,
+   "title": "AC Content Manager",
+   "author": "x4fab",
+   "price": "$2",
+   "platforms": [
+    "Windows"
+   ],
+   "runs_in_browser": false,
+   "url": "https://x4fab.itch.io/ac-content-manager",
+   "tagline": "Custom launcher and more for Assetto Corsa"
+  },
+  {
+   "rank": 2,
+   "title": "VoxTube",
+   "author": "SleepyCodec",
+   "price": "$4.99",
+   "platforms": [
+    "Windows"
+   ],
+   "runs_in_browser": false,
+   "url": "https://sleepycodec.itch.io/voxtube",
+   "tagline": "A live 3D Minecraft-skin VTuber for OBS, with face and hand tracking, expressions, ears, tails, and capes."
+  },
+  {
+   "rank": 3,
+   "title": "Quest Games Optimizer (QGO)",
+   "author": "Anagan79",
+   "price": "$9.99",
+   "platforms": [],
+   "runs_in_browser": false,
+   "url": "https://anagan79.itch.io/quest-games-optimizer",
+   "tagline": "Make all your VR games better & unlock the full potential of your headset."
+  },
+  {
+   "rank": 4,
+   "title": "MiniMeters",
+   "author": "Direct",
+   "price": "$20",
+   "platforms": [
+    "Windows",
+    "Linux",
+    "macOS"
+   ],
+   "runs_in_browser": false,
+   "url": "https://directmusic.itch.io/minimeters",
+   "tagline": "A persistent audio metering app."
+  },
+  {
+   "rank": 5,
+   "title": "Beta Blocker Android",
+   "author": "Isla2D",
+   "price": "$12.99",
+   "platforms": [
+    "Android"
+   ],
+   "runs_in_browser": false,
+   "url": "https://isla2d.itch.io/beta-blocker-mobile",
+   "tagline": "The most popular and powerful censoring tool comes to Android..."
+  },
+  {
+   "rank": 6,
+   "title": "Beta Blocker",
+   "author": "Isla2D",
+   "price": "$19.99",
+   "platforms": [
+    "Windows"
+   ],
+   "runs_in_browser": false,
+   "url": "https://isla2d.itch.io/beta-blocker",
+   "tagline": "The most popular real-time censoring tool for Windows."
+  },
+  {
+   "rank": 7,
+   "title": "DeArrow",
+   "author": "Ajay",
+   "price": "$1",
+   "platforms": [],
+   "runs_in_browser": false,
+   "url": "https://theajayyy.itch.io/dearrow",
+   "tagline": "A browser extension for crowdsourcing better titles and thumbnails on YouTube"
+  },
+  {
+   "rank": 8,
+   "title": "PICO-8",
+   "author": "lexaloffle",
+   "price": "$14.99",
+   "platforms": [
+    "Windows",
+    "Linux",
+    "macOS"
+   ],
+   "runs_in_browser": false,
+   "url": "https://lexaloffle.itch.io/pico-8",
+   "tagline": "A fantasy console for making, playing and sharing cute 32k cartridges."
+  },
+  {
+   "rank": 9,
+   "title": "Puck's Seamlessifier + Ripper!",
+   "author": "Puck",
+   "price": "$14.99",
+   "platforms": [
+    "Windows",
+    "Linux",
+    "macOS"
+   ],
+   "runs_in_browser": false,
+   "url": "https://puszke.itch.io/pucks-texture-ripper",
+   "tagline": "All in one tool that let's you rip the textures out of photos from any perspective and make them seamless!"
+  },
+  {
+   "rank": 10,
+   "title": "picoCAD 2",
+   "author": "Johan Peitz",
+   "price": "$14.95",
+   "platforms": [
+    "Windows",
+    "macOS"
+   ],
+   "runs_in_browser": false,
+   "url": "https://johanpeitz.itch.io/picocad2",
+   "tagline": "Low-poly modelling, texturing, and animation."
+  },
+  {
+   "rank": 11,
+   "title": "ArmorPaint",
+   "author": "armory",
+   "price": "$19",
+   "platforms": [
+    "Windows",
+    "Linux",
+    "macOS"
+   ],
+   "runs_in_browser": false,
+   "url": "https://armory.itch.io/armorpaint",
+   "tagline": "3D Painting Software"
+  },
+  {
+   "rank": 12,
+   "title": "Porting Kit",
+   "author": "paulthetall",
+   "price": "free",
+   "platforms": [
+    "macOS"
+   ],
+   "runs_in_browser": false,
+   "url": "https://paulthetall.itch.io/porting-kit",
+   "tagline": "Porting Kit"
+  },
+  {
+   "rank": 13,
+   "title": "psxify",
+   "author": "Ethan Dev",
+   "price": "$12",
+   "platforms": [
+    "Windows",
+    "Linux",
+    "macOS"
+   ],
+   "runs_in_browser": false,
+   "url": "https://lil-qk.itch.io/psxify",
+   "tagline": "turn any detailed model into retro style"
+  },
+  {
+   "rank": 14,
+   "title": "3DS Maker - All in one tool for making 3D and 2D Games fot the 3DS",
+   "author": "ArturDuleba",
+   "price": "$8",
+   "platforms": [
+    "Windows",
+    "Linux"
+   ],
+   "runs_in_browser": false,
+   "url": "https://arturduleba.itch.io/3ds-maker",
+   "tagline": "All in one tool for making 3D and 2D Games fot the 3DS"
+  },
+  {
+   "rank": 15,
+   "title": "Crocotile 3D",
+   "author": "Alex",
+   "price": "$24",
+   "platforms": [
+    "Windows",
+    "Linux",
+    "macOS"
+   ],
+   "runs_in_browser": false,
+   "url": "https://prominent.itch.io/crocotile3d",
+   "tagline": "Use 2d tiles to create 3d models!"
+  },
+  {
+   "rank": 16,
+   "title": "Godot MCP Pro",
+   "author": "y1uda",
+   "price": "$15",
+   "platforms": [
+    "Windows",
+    "Linux",
+    "macOS"
+   ],
+   "runs_in_browser": false,
+   "url": "https://y1uda.itch.io/godot-mcp-pro",
+   "tagline": "190-tool MCP server: Claude Code, Cursor & Cline build, run and playtest your Godot 4 game"
+  },
+  {
+   "rank": 17,
+   "title": "Bonebase",
+   "author": "IceMaan",
+   "price": "9.99€",
+   "platforms": [
+    "Windows",
+    "Linux",
+    "macOS"
+   ],
+   "runs_in_browser": false,
+   "url": "https://icemaan.itch.io/bonebase",
+   "tagline": "Build a 2D skeleton with a skin in Aseprite, pose and animate it with IK, to draw your character over."
+  },
+  {
+   "rank": 18,
+   "title": "Twitch Integrated Throwing System",
+   "author": "Remasuri3",
+   "price": "$19.99",
+   "platforms": [
+    "Windows",
+    "Linux",
+    "macOS"
+   ],
+   "runs_in_browser": false,
+   "url": "https://remasuri3.itch.io/tits",
+   "tagline": "Let your chat bully you!"
+  },
+  {
+   "rank": 19,
+   "title": "klattsch",
+   "author": "Crash United",
+   "price": "$9.99",
+   "platforms": [
+    "Windows",
+    "Linux",
+    "macOS",
+    "Android"
+   ],
+   "runs_in_browser": false,
+   "url": "https://crashunited.itch.io/klattsch",
+   "tagline": "fun retro speech synth that sings"
+  },
+  {
+   "rank": 20,
+   "title": "veadotube mini",
+   "author": "olmewe",
+   "price": "free",
+   "platforms": [
+    "Windows",
+    "Linux",
+    "macOS"
+   ],
+   "runs_in_browser": false,
+   "url": "https://olmewe.itch.io/veadotube-mini",
+   "tagline": "the lightweight, easy-to-use pngtuber app"
+  },
+  {
+   "rank": 21,
+   "title": "Manabit - Pixel art studio",
+   "author": "Coldfox",
+   "price": "$9.99",
+   "platforms": [
+    "Windows"
+   ],
+   "runs_in_browser": false,
+   "url": "https://coldfox-co.itch.io/manabit",
+   "tagline": "Sprite editing, animation, map building, hue shifting, stages & much more! Available on all devices."
+  },
+  {
+   "rank": 22,
+   "title": "VTS P.O.G.",
+   "author": "Eruben Thillior",
+   "price": "$15",
+   "platforms": [
+    "Windows"
+   ],
+   "runs_in_browser": false,
+   "url": "https://eruben.itch.io/vts-pog",
+   "tagline": "Your all-in-one solution for text to speak pets for streamers"
+  },
+  {
+   "rank": 23,
+   "title": "PNGTuber Plus",
+   "author": "kaiakairos",
+   "price": "free",
+   "platforms": [
+    "Windows",
+    "Linux",
+    "macOS"
+   ],
+   "runs_in_browser": false,
+   "url": "https://kaiakairos.itch.io/pngtuber-plus",
+   "tagline": "Get more out of your png tubing experience."
+  },
+  {
+   "rank": 24,
+   "title": "Voice Calendar by Jinnya Saki",
+   "author": "Jinnya Saki",
+   "price": "free",
+   "platforms": [
+    "Windows"
+   ],
+   "runs_in_browser": false,
+   "url": "https://jinnyasaki.itch.io/voice-calendar",
+   "tagline": "An offline voice training app that helps you stay consistent >:3"
+  },
+  {
+   "rank": 25,
+   "title": "Rea Tools Ultimate V2.49.2",
+   "author": "SoundKajiya",
+   "price": "$4",
+   "platforms": [
+    "Windows",
+    "macOS"
+   ],
+   "runs_in_browser": false,
+   "url": "https://sound-kajiya.itch.io/reatools",
+   "tagline": ""
+  },
+  {
+   "rank": 26,
+   "title": "Aseprite MCP Pro",
+   "author": "y1uda",
+   "price": "$10",
+   "platforms": [
+    "Windows",
+    "Linux",
+    "macOS"
+   ],
+   "runs_in_browser": false,
+   "url": "https://y1uda.itch.io/aseprite-mcp-pro",
+   "tagline": "Claude Code & Cursor draw, animate and export pixel art in Aseprite: 129 tools, Godot auto-sync"
+  },
+  {
+   "rank": 27,
+   "title": "Aseprite",
+   "author": "David Capello",
+   "price": "$19.99",
+   "platforms": [
+    "Windows",
+    "Linux",
+    "macOS"
+   ],
+   "runs_in_browser": false,
+   "url": "https://dacap.itch.io/aseprite",
+   "tagline": "Animated sprite editor & pixel art tool"
+  },
+  {
+   "rank": 28,
+   "title": "Cider",
+   "author": "Cider Collective",
+   "price": "$8.49",
+   "platforms": [
+    "Windows",
+    "Linux",
+    "macOS",
+    "Android"
+   ],
+   "runs_in_browser": false,
+   "url": "https://cidercollective.itch.io/cider",
+   "tagline": "Prepare for a fresh, reimagined experience with Cider – your favorite Apple Music client!"
+  },
+  {
+   "rank": 29,
+   "title": "Asetile",
+   "author": "Skullbrow",
+   "price": "$2.01",
+   "platforms": [
+    "Windows",
+    "Linux",
+    "macOS"
+   ],
+   "runs_in_browser": false,
+   "url": "https://skullbrow.itch.io/asetile",
+   "tagline": "Organize your tiles in Aseprite and duplicate, rotate, or flip them without creating new tileset entries."
+  },
+  {
+   "rank": 30,
+   "title": "PixZels (3D Pixel Art & Sprite Creator)",
+   "author": "@pixel_Salvaje",
+   "price": "$15",
+   "platforms": [
+    "Windows",
+    "Linux",
+    "macOS"
+   ],
+   "runs_in_browser": true,
+   "url": "https://pixel-salvaje.itch.io/pixzels",
+   "tagline": "Transform 2D pixelart into 3D models & multi-angle sprite sheets in seconds (8/16 directions, isometric & top-"
+  },
+  {
+   "rank": 31,
+   "title": "Beta Blocker Mac",
+   "author": "Isla2D",
+   "price": "$19.99",
+   "platforms": [
+    "macOS"
+   ],
+   "runs_in_browser": false,
+   "url": "https://isla2d.itch.io/beta-blocker-mac",
+   "tagline": "The most popular real-time censoring tool is now on Mac!"
+  },
+  {
+   "rank": 32,
+   "title": "Pyxel Edit",
+   "author": "Pyxel Labs",
+   "price": "$9",
+   "platforms": [
+    "Windows",
+    "macOS"
+   ],
+   "runs_in_browser": false,
+   "url": "https://pyxel-labs.itch.io/pyxel-edit",
+   "tagline": "Pixel art editor for tiles, levels and animations"
+  },
+  {
+   "rank": 33,
+   "title": "Amiga Dev Machine",
+   "author": "polytricity",
+   "price": "$12",
+   "platforms": [
+    "Windows",
+    "Linux",
+    "macOS"
+   ],
+   "runs_in_browser": false,
+   "url": "https://polytricity.itch.io/amiga-dev-machine",
+   "tagline": "Write real 68000 programs for the Amiga by stacking nodes. Press F5 and it boots."
+  },
+  {
+   "rank": 34,
+   "title": "Bourbon 26",
+   "author": "PyroSoft Productions",
+   "price": "$29.99",
+   "platforms": [
+    "macOS"
+   ],
+   "runs_in_browser": false,
+   "url": "https://mikethetech.itch.io/bourbon26",
+   "tagline": "Play Windows games, Steam & Android apps on Apple Silicon Macs"
+  },
+  {
+   "rank": 35,
+   "title": "Mount Maker",
+   "author": "NateHarms.FPV",
+   "price": "$13.99",
+   "platforms": [
+    "Windows",
+    "Linux",
+    "macOS"
+   ],
+   "runs_in_browser": false,
+   "url": "https://nateharmsfpv.itch.io/mount-maker",
+   "tagline": "The program for designing FPV parts without CAD"
+  },
+  {
+   "rank": 36,
+   "title": "Top Down Sprite Maker – Pixel Art Character Creator",
+   "author": "Jordan Bunke",
+   "price": "$10",
+   "platforms": [
+    "Windows",
+    "Linux",
+    "macOS"
+   ],
+   "runs_in_browser": false,
+   "url": "https://flinkerflitzer.itch.io/tdsm",
+   "tagline": "Flexible pixel art character creation tool with configurable sprite sheets"
+  },
+  {
+   "rank": 37,
+   "title": "FMS",
+   "author": "Lo-Bit Club",
+   "price": "$10",
+   "platforms": [
+    "Windows",
+    "Linux",
+    "macOS"
+   ],
+   "runs_in_browser": false,
+   "url": "https://lobit-club.itch.io/fms",
+   "tagline": "FM groovebox for Game Boy Advance"
+  },
+  {
+   "rank": 38,
+   "title": "YumeLayer Plus - 9 uses",
+   "author": "yumeLayer",
+   "price": "$3",
+   "platforms": [
+    "Windows"
+   ],
+   "runs_in_browser": false,
+   "url": "https://yumelayer.itch.io/yumelayer-plus",
+   "tagline": "Take control of your digital assets."
+  },
+  {
+   "rank": 39,
+   "title": "DefleMask for Windows",
+   "author": "pareidolabs",
+   "price": "$9.99",
+   "platforms": [],
+   "runs_in_browser": false,
+   "url": "https://pareidolabs.itch.io/windows-deflemask",
+   "tagline": "Chiptune Music Tracker"
+  },
+  {
+   "rank": 40,
+   "title": "PixelOver",
+   "author": "Deakcor",
+   "price": "$19.99",
+   "platforms": [
+    "Windows",
+    "Linux",
+    "macOS"
+   ],
+   "runs_in_browser": false,
+   "url": "https://deakcor.itch.io/pixelover",
+   "tagline": "Art to Pixel Art"
+  },
+  {
+   "rank": 41,
+   "title": "Pixor 🧊 3D to Pixel Art Sprite Sheet Generator 👾",
+   "author": "Frakassets",
+   "price": "$19.99",
+   "platforms": [
+    "Windows",
+    "Linux"
+   ],
+   "runs_in_browser": true,
+   "url": "https://frakassets.itch.io/pixor",
+   "tagline": "Render 3D models into crisp pixel-art sprite sheets. Every side, every frame. Deterministic."
+  },
+  {
+   "rank": 42,
+   "title": "TESTHMD",
+   "author": "knob2001",
+   "price": "$3.99",
+   "platforms": [
+    "Windows"
+   ],
+   "runs_in_browser": false,
+   "url": "https://knob2001.itch.io/testhmd",
+   "tagline": "Test your VR headset with these tools"
+  },
+  {
+   "rank": 43,
+   "title": "Headliner",
+   "author": "Josh",
+   "price": "$6.99",
+   "platforms": [
+    "Windows",
+    "macOS"
+   ],
+   "runs_in_browser": false,
+   "url": "https://jrt-studios.itch.io/headliner",
+   "tagline": "A 3D virtual festival that reacts to your DJ set, live."
+  },
+  {
+   "rank": 44,
+   "title": "Prospero",
+   "author": "Christopher Wellons",
+   "price": "$25",
+   "platforms": [
+    "Windows",
+    "Linux",
+    "macOS"
+   ],
+   "runs_in_browser": false,
+   "url": "https://skeeto.itch.io/prospero",
+   "tagline": "A bloat-free coding harness with ImGui"
+  },
+  {
+   "rank": 45,
+   "title": "Unibuilder",
+   "author": "Calin Leafshade",
+   "price": "$24.99",
+   "platforms": [],
+   "runs_in_browser": false,
+   "url": "https://calinleafshade.itch.io/unibuilder",
+   "tagline": "Level modeling inside Godot 4: draw, edit, UV and paint level geometry without leaving the viewport"
+  },
+  {
+   "rank": 46,
+   "title": "Material Maker",
+   "author": "RodZilla",
+   "price": "free",
+   "platforms": [
+    "Windows",
+    "Linux",
+    "macOS"
+   ],
+   "runs_in_browser": false,
+   "url": "https://rodzilla.itch.io/material-maker",
+   "tagline": "Procedural textures authoring tool"
+  },
+  {
+   "rank": 47,
+   "title": "Picotron Fantasy Workstation",
+   "author": "lexaloffle",
+   "price": "$19.99",
+   "platforms": [
+    "Windows",
+    "Linux",
+    "macOS"
+   ],
+   "runs_in_browser": false,
+   "url": "https://lexaloffle.itch.io/picotron",
+   "tagline": "Your Personal Fantasy Workstation"
+  },
+  {
+   "rank": 48,
+   "title": "Atari Game Engine",
+   "author": "polytricity",
+   "price": "$5",
+   "platforms": [
+    "Windows",
+    "Linux",
+    "macOS"
+   ],
+   "runs_in_browser": true,
+   "url": "https://polytricity.itch.io/the-atari-game-engine",
+   "tagline": "Make real Atari 2600, 7800 and 400/800 games without code. Windows, macOS and Linux (beta), plus a free browse"
+  },
+  {
+   "rank": 49,
+   "title": "Nimble Kick",
+   "author": "Nimble Tools",
+   "price": "$29.99",
+   "platforms": [
+    "Windows",
+    "macOS"
+   ],
+   "runs_in_browser": false,
+   "url": "https://nimble.itch.io/kick",
+   "tagline": "Kick sampler plugin typically used for Hardstyle."
+  },
+  {
+   "rank": 50,
+   "title": "Graillon Full Edition",
+   "author": "Auburn Sounds",
+   "price": "$29",
+   "platforms": [
+    "Windows",
+    "Linux",
+    "macOS"
+   ],
+   "runs_in_browser": false,
+   "url": "https://auburnsounds.itch.io/graillon",
+   "tagline": "Live Voice Changer"
+  },
+  {
+   "rank": 51,
+   "title": "ORIGAMI MV",
+   "author": "SideMV",
+   "price": "$10",
+   "platforms": [
+    "Windows"
+   ],
+   "runs_in_browser": false,
+   "url": "https://sidemv.itch.io/sidemv-suite",
+   "tagline": "A 3D world editor and engine for RPG Maker MV. Place, sculpt and light your world inside Playtest."
+  },
+  {
+   "rank": 52,
+   "title": "Nexus (ZX Spectrum Next)",
+   "author": "shrek128",
+   "price": "free",
+   "platforms": [],
+   "runs_in_browser": false,
+   "url": "https://shrek128.itch.io/nexus-zx-spectrum-next",
+   "tagline": "A graphical desktop for the ZX Spectrum Next."
+  },
+  {
+   "rank": 53,
+   "title": "picoSYNTH",
+   "author": "Johan Peitz",
+   "price": "$4.95",
+   "platforms": [
+    "Windows",
+    "Linux",
+    "macOS"
+   ],
+   "runs_in_browser": false,
+   "url": "https://johanpeitz.itch.io/picosynth",
+   "tagline": "A playful tool to make short beats and loops"
+  },
+  {
+   "rank": 54,
+   "title": "Pixel Art Studio",
+   "author": "Alfred Baudisch (Pardall)",
+   "price": "$19.90",
+   "platforms": [],
+   "runs_in_browser": false,
+   "url": "https://alfredbaudisch.itch.io/pixel-art-studio",
+   "tagline": "Blender add-on for pixel perfect pixel art drawing and texture painting in 3D and 2D"
+  },
+  {
+   "rank": 55,
+   "title": "[Bundle] Full Collection - RPG Maker MV Plugins",
+   "author": "Yanfly Engine Plugins",
+   "price": "$30",
+   "platforms": [],
+   "runs_in_browser": false,
+   "url": "https://yanflyengineplugins.itch.io/yanfly-engine-plugins-full-collection",
+   "tagline": ""
+  },
+  {
+   "rank": 56,
+   "title": "picoCAD",
+   "author": "Johan Peitz",
+   "price": "$5.95",
+   "platforms": [
+    "Windows",
+    "Linux",
+    "macOS"
+   ],
+   "runs_in_browser": false,
+   "url": "https://johanpeitz.itch.io/picocad",
+   "tagline": "A tiny modeller for tiny models"
+  },
+  {
+   "rank": 57,
+   "title": "Tiled Map Editor",
+   "author": "Thorbjørn Lindeijer",
+   "price": "free",
+   "platforms": [
+    "Windows",
+    "Linux",
+    "macOS"
+   ],
+   "runs_in_browser": false,
+   "url": "https://thorbjorn.itch.io/tiled",
+   "tagline": "Free, easy to use and flexible level editor."
+  },
+  {
+   "rank": 58,
+   "title": "Memao Sprite Sheet Creator",
+   "author": "Sleeping Robot Games",
+   "price": "$19.99",
+   "platforms": [
+    "Windows",
+    "Linux",
+    "macOS"
+   ],
+   "runs_in_browser": true,
+   "url": "https://sleeping-robot-games.itch.io/sprite-sheet-creator",
+   "tagline": "Build your own pixel characters using ready-made art. Customize and export in seconds for any project."
+  },
+  {
+   "rank": 59,
+   "title": "Puck's Music Painter + Vocalizer",
+   "author": "Puck",
+   "price": "$14.99",
+   "platforms": [
+    "Windows",
+    "Linux",
+    "macOS"
+   ],
+   "runs_in_browser": false,
+   "url": "https://puszke.itch.io/pucks-music-painter",
+   "tagline": "An all in one tool for the beginner and non-musician game devs out there, where you draw instead of using a pi"
+  },
+  {
+   "rank": 60,
+   "title": "Yarn Spinner+ for Godot (GDScript)",
+   "author": "Yarn Spinner",
+   "price": "$37.50",
+   "platforms": [],
+   "runs_in_browser": false,
+   "url": "https://yarnspinner.itch.io/yarn-spinner-for-godot-gdscript",
+   "tagline": "The friendly dialogue tool for your Godot (GDScript) games."
+  },
+  {
+   "rank": 61,
+   "title": "Fantasy Name Forge",
+   "author": "MarkKerr66",
+   "price": "$1.99",
+   "platforms": [],
+   "runs_in_browser": false,
+   "url": "https://markkerr66.itch.io/fantasy-name-forge",
+   "tagline": "Offline fantasy name generator for RPGs, writers, and game developers."
+  },
+  {
+   "rank": 62,
+   "title": "Panagement Full Edition",
+   "author": "Auburn Sounds",
+   "price": "$14.69",
+   "platforms": [
+    "Windows",
+    "Linux",
+    "macOS"
+   ],
+   "runs_in_browser": false,
+   "url": "https://auburnsounds.itch.io/panagement",
+   "tagline": "Powerful Binaural Placement"
+  },
+  {
+   "rank": 63,
+   "title": "Puck's Pixelizer",
+   "author": "Puck",
+   "price": "$19.99",
+   "platforms": [
+    "Windows",
+    "Linux",
+    "macOS"
+   ],
+   "runs_in_browser": false,
+   "url": "https://puszke.itch.io/pucks-pixelizer",
+   "tagline": "An all in one tool that helps you pixelate and see real time changes on your models."
+  },
+  {
+   "rank": 64,
+   "title": "AzraielLox PC",
+   "author": "Princess Azraiel",
+   "price": "free",
+   "platforms": [
+    "Windows"
+   ],
+   "runs_in_browser": false,
+   "url": "https://princessazraiel.itch.io/azraiellox-pc",
+   "tagline": "A Princess-controlled desktop companion for Windows, where control stays in Princess’s hands."
+  },
+  {
+   "rank": 65,
+   "title": "BetterPlayer",
+   "author": "KinkyRaven",
+   "price": "$14.99",
+   "platforms": [
+    "Windows",
+    "Linux",
+    "macOS"
+   ],
+   "runs_in_browser": false,
+   "url": "https://kinkyraven.itch.io/betterplayer",
+   "tagline": "A better video player & toy controller for erotic content"
+  },
+  {
+   "rank": 66,
+   "title": "Piano VFX Liquid",
+   "author": "Piano VFX",
+   "price": "$9.99",
+   "platforms": [
+    "Windows"
+   ],
+   "runs_in_browser": false,
+   "url": "https://piano-vfx.itch.io/piano-vfx-liquid",
+   "tagline": "MIDI piano visualizer with fluid simulation, for YouTube and TikTok videos."
+  },
+  {
+   "rank": 67,
+   "title": "Clockwork PicoCalc Emulator",
+   "author": "Scalar Soft",
+   "price": "4.99€",
+   "platforms": [],
+   "runs_in_browser": false,
+   "url": "https://scalarcalc.itch.io/picocalc-emulator",
+   "tagline": "The ClockworkPi PicoCalc on your Windows or Linux PC: run, debug and test .uf2 firmware without the hardware."
+  },
+  {
+   "rank": 68,
+   "title": "8-bit and 16-bit Music Generator",
+   "author": "DougVeira",
+   "price": "$3.99",
+   "platforms": [
+    "Windows",
+    "Linux",
+    "macOS"
+   ],
+   "runs_in_browser": false,
+   "url": "https://dougveiradev.itch.io/8-bit-and-16-bit-music-generator",
+   "tagline": "It allows you to quickly create music tracks for your projects using a procedural and random number generation"
+  },
+  {
+   "rank": 69,
+   "title": "funkloch",
+   "author": "Crash United",
+   "price": "free",
+   "platforms": [
+    "Windows",
+    "Linux",
+    "macOS"
+   ],
+   "runs_in_browser": false,
+   "url": "https://crashunited.itch.io/funkloch",
+   "tagline": "digital telephony processor VST"
+  },
+  {
+   "rank": 70,
+   "title": "Asset Forge Deluxe",
+   "author": "Kenney",
+   "price": "$39.95",
+   "platforms": [
+    "Windows",
+    "Linux",
+    "macOS"
+   ],
+   "runs_in_browser": false,
+   "url": "https://kenney.itch.io/assetforge-deluxe",
+   "tagline": "Easily create 3D models and 2D sprites"
+  },
+  {
+   "rank": 71,
+   "title": "Synfig Studio (stable version)",
+   "author": "Synfig",
+   "price": "$2",
+   "platforms": [
+    "Windows",
+    "Linux",
+    "macOS"
+   ],
+   "runs_in_browser": false,
+   "url": "https://synfig.itch.io/synfig-studio",
+   "tagline": "Open-Source 2D Animation Software"
+  },
+  {
+   "rank": 72,
+   "title": "Miso Editor",
+   "author": "Robe of Fire",
+   "price": "$14.81",
+   "platforms": [
+    "Windows"
+   ],
+   "runs_in_browser": false,
+   "url": "https://robe-of-fire.itch.io/miso-editor",
+   "tagline": "From a single image to a rigged 3D model and animated 1–64 direction sprite sheets. Beginner-friendly."
+  },
+  {
+   "rank": 73,
+   "title": "Quest APK Installer",
+   "author": "Anagan79",
+   "price": "$2.99",
+   "platforms": [],
+   "runs_in_browser": false,
+   "url": "https://anagan79.itch.io/quest-apk-installer",
+   "tagline": "Install any apk on your Meta Quest"
+  },
+  {
+   "rank": 74,
+   "title": "FastFX Full Particle System For Aseprite",
+   "author": "IceMaan",
+   "price": "11.99€",
+   "platforms": [
+    "Windows",
+    "Linux",
+    "macOS"
+   ],
+   "runs_in_browser": false,
+   "url": "https://icemaan.itch.io/fastfx-full-particle-system-for-aseprite",
+   "tagline": "Build looping particle animations with a live preview and bake them straight into your sprite's frames."
+  },
+  {
+   "rank": 75,
+   "title": "Isometric Character Generator - Pixel Character Creator",
+   "author": "Antahonist",
+   "price": "$11.37",
+   "platforms": [
+    "Windows",
+    "Linux",
+    "macOS"
+   ],
+   "runs_in_browser": false,
+   "url": "https://antahonist.itch.io/isometric-character-generator",
+   "tagline": "Isometric character creator: 656 items, 110 classes, 87 monsters, mounts. 8-direction sprite sheets for any en"
+  },
+  {
+   "rank": 76,
+   "title": "#CSpect",
+   "author": "Mike Dailly",
+   "price": "free",
+   "platforms": [
+    "Windows",
+    "Linux",
+    "macOS"
+   ],
+   "runs_in_browser": false,
+   "url": "https://mdf200.itch.io/cspect",
+   "tagline": "ZX Spectrum Next Emulator, Assembler and Debugger"
+  },
+  {
+   "rank": 77,
+   "title": "[Access Key] 8 Waves Bundle Collection",
+   "author": "VisuStellaMZ",
+   "price": "$100",
+   "platforms": [],
+   "runs_in_browser": false,
+   "url": "https://visustellamz.itch.io/waves-access-key-visustella-mz",
+   "tagline": "Bundled together with 70+ plugins from Waves 1 through 8!"
+  },
+  {
+   "rank": 78,
+   "title": "PixelPrep",
+   "author": "pj88",
+   "price": "free",
+   "platforms": [
+    "Windows"
+   ],
+   "runs_in_browser": false,
+   "url": "https://pj88.itch.io/pixelprep",
+   "tagline": "Turn images into pixel art, swap palettes, cut sprite sheets, upscale without blur, batch whole folders."
+  },
+  {
+   "rank": 79,
+   "title": "Quest Game Tuner",
+   "author": "Ethan M.",
+   "price": "$9.99",
+   "platforms": [],
+   "runs_in_browser": false,
+   "url": "https://threethan.itch.io/quest-game-tuner",
+   "tagline": "Unlock the full power of your Quest!"
+  },
+  {
+   "rank": 80,
+   "title": "Lancer RPG Template",
+   "author": "Valkyrion",
+   "price": "$4.99",
+   "platforms": [],
+   "runs_in_browser": false,
+   "url": "https://valkyrion.itch.io/lancer-rpg-template",
+   "tagline": "A Microsoft Word & Google Docs template for creating Lancer RPG content."
+  },
+  {
+   "rank": 81,
+   "title": "Polydoodle (Godot 4 3D modeler plugin)",
+   "author": "Choco Ted",
+   "price": "$4.99",
+   "platforms": [],
+   "runs_in_browser": false,
+   "url": "https://choco-ted.itch.io/polydoodle",
+   "tagline": "A picocad-style low-poly modeler and texture painter, built entirely inside the Godot 4 editor."
+  },
+  {
+   "rank": 82,
+   "title": "GB Studio",
+   "author": "Chris Maltby",
+   "price": "free",
+   "platforms": [
+    "Windows",
+    "Linux",
+    "macOS"
+   ],
+   "runs_in_browser": false,
+   "url": "https://chrismaltby.itch.io/gb-studio",
+   "tagline": "A quick and easy to use drag and drop retro game creator for your favourite handheld video game system"
+  },
+  {
+   "rank": 83,
+   "title": "RPG Maker Action Combat - RPG Maker MZ Plugin",
+   "author": "Sang Hendrix",
+   "price": "$39.99",
+   "platforms": [
+    "Windows",
+    "Linux",
+    "macOS",
+    "Android"
+   ],
+   "runs_in_browser": false,
+   "url": "https://sanghendrix.itch.io/rpg-maker-action-combat-rpg-maker-mz-plugin",
+   "tagline": "Create high quality ABS, action games right inside RPG Maker"
+  },
+  {
+   "rank": 84,
+   "title": "YumeLayer Basic - 2 uses",
+   "author": "yumeLayer",
+   "price": "$1",
+   "platforms": [
+    "Windows"
+   ],
+   "runs_in_browser": false,
+   "url": "https://yumelayer.itch.io/yumelayer-basic",
+   "tagline": "Take control of your digital assets."
+  },
+  {
+   "rank": 85,
+   "title": "Lancer Map Creation Tool",
+   "author": "Interpoint Station",
+   "price": "$25",
+   "platforms": [
+    "Windows"
+   ],
+   "runs_in_browser": false,
+   "url": "https://interpoint-station.itch.io/lancer-map-creation-tool",
+   "tagline": ""
+  },
+  {
+   "rank": 86,
+   "title": "OZMA",
+   "author": "ORUMET",
+   "price": "free",
+   "platforms": [
+    "Linux"
+   ],
+   "runs_in_browser": false,
+   "url": "https://orumet.itch.io/ozma",
+   "tagline": "Turn your handheld into a groovebox. Chop a sample, play a bassline and launch clips with the buttons you use "
+  },
+  {
+   "rank": 87,
+   "title": "Stove 3D",
+   "author": "Uniday Studio",
+   "price": "$9.89",
+   "platforms": [
+    "Windows",
+    "Linux",
+    "macOS"
+   ],
+   "runs_in_browser": false,
+   "url": "https://unidaystudio.itch.io/stove",
+   "tagline": "Stove is a lightweight 3D tool for quickly modeling and painting low-poly, stylized, and retro game assets."
+  },
+  {
+   "rank": 88,
+   "title": "Nicoware 2.0",
+   "author": "NicoDaLegend",
+   "price": "£7.99",
+   "platforms": [],
+   "runs_in_browser": false,
+   "url": "https://nicodalegend.itch.io/nicoware",
+   "tagline": ""
+  },
+  {
+   "rank": 89,
+   "title": "Card Game Combat - RPG Maker MV/MZ Plugin",
+   "author": "MythAtelier",
+   "price": "$17.50",
+   "platforms": [],
+   "runs_in_browser": false,
+   "url": "https://mythatelier.itch.io/card-game-combat",
+   "tagline": "Deckbuilder Combat System for your games"
+  },
+  {
+   "rank": 90,
+   "title": "Blender MCP Pro",
+   "author": "y1uda",
+   "price": "$15",
+   "platforms": [
+    "Windows",
+    "Linux",
+    "macOS"
+   ],
+   "runs_in_browser": false,
+   "url": "https://y1uda.itch.io/blender-mcp-pro",
+   "tagline": "Claude Code and Cursor model, light, animate and render Blender scenes with 127 MCP tools."
+  },
+  {
+   "rank": 91,
+   "title": "Hendrix 3D Light and Shadow - RPG Maker MZ Plugin",
+   "author": "Sang Hendrix",
+   "price": "$15.99",
+   "platforms": [
+    "Windows",
+    "Linux",
+    "macOS"
+   ],
+   "runs_in_browser": false,
+   "url": "https://sanghendrix.itch.io/hendrix-3d-light-and-shadow-rpg-maker-mz-plugin",
+   "tagline": "A realistic Light and Shadow system to completely transform your flat 2D game."
+  },
+  {
+   "rank": 92,
+   "title": "pixtube",
+   "author": "komm64",
+   "price": "$7.99",
+   "platforms": [
+    "Windows",
+    "Linux"
+   ],
+   "runs_in_browser": false,
+   "url": "https://komm64.itch.io/pixtube",
+   "tagline": "Draw pixel art and watch it come alive through CRT and retro signal effects. Includes pixtube-player."
+  },
+  {
+   "rank": 93,
+   "title": "DelveInk",
+   "author": "pj88",
+   "price": "free",
+   "platforms": [],
+   "runs_in_browser": true,
+   "url": "https://pj88.itch.io/delveink",
+   "tagline": "One-click dungeons and caves with a stocked room key. Export to your VTT or Tiled, or print on A4."
+  },
+  {
+   "rank": 94,
+   "title": "GoZen - Video editor",
+   "author": "Voylin",
+   "price": "$13.60",
+   "platforms": [
+    "Windows",
+    "Linux",
+    "macOS"
+   ],
+   "runs_in_browser": false,
+   "url": "https://voylin.itch.io/gozen",
+   "tagline": "A video editor made with Godot and FFmpeg by Voylin's Gamedev Journey!"
+  },
+  {
+   "rank": 95,
+   "title": "Minilop Power Desk Pro for MPAGD",
+   "author": "Minilop",
+   "price": "$12",
+   "platforms": [],
+   "runs_in_browser": false,
+   "url": "https://minilop.itch.io/minilop-power-desk-pro",
+   "tagline": "More room and more power for your ZX Spectrum games made with MPAGD"
+  },
+  {
+   "rank": 96,
+   "title": "Godot MCP - Beckett",
+   "author": "beckettlabs",
+   "price": "free",
+   "platforms": [
+    "Windows",
+    "Linux",
+    "macOS"
+   ],
+   "runs_in_browser": false,
+   "url": "https://beckettlabs.itch.io/beckett-godot-mcp",
+   "tagline": "Stop waiting for Godot. Your AI assistant drives the editor — zero sidecar, no Node.js."
+  },
+  {
+   "rank": 97,
+   "title": "Laigter",
+   "author": "azagaya",
+   "price": "$4.99",
+   "platforms": [
+    "Windows",
+    "Linux",
+    "macOS"
+   ],
+   "runs_in_browser": false,
+   "url": "https://azagaya.itch.io/laigter",
+   "tagline": "Simple normal map generator for 2D sprites!"
+  },
+  {
+   "rank": 98,
+   "title": "MCP Pro for Painter",
+   "author": "y1uda",
+   "price": "$15",
+   "platforms": [
+    "Windows",
+    "Linux",
+    "macOS"
+   ],
+   "runs_in_browser": false,
+   "url": "https://y1uda.itch.io/painter-mcp-pro",
+   "tagline": "Claude Code & Cursor texture, bake & export in Substance 3D Painter: 215 tools, Unreal/Unity/Godot"
+  },
+  {
+   "rank": 99,
+   "title": "Beta Safe App [Android]",
+   "author": "Mr.Ger",
+   "price": "$9.99",
+   "platforms": [
+    "Android"
+   ],
+   "runs_in_browser": false,
+   "url": "https://gerection.itch.io/beta-safe-app-android",
+   "tagline": "android app for censor in real time! (demo available)"
+  },
+  {
+   "rank": 100,
+   "title": "C64-ENGINE V1.5.0",
+   "author": "polytricity",
+   "price": "$7.50",
+   "platforms": [
+    "Windows",
+    "macOS"
+   ],
+   "runs_in_browser": false,
+   "url": "https://polytricity.itch.io/c64-engine",
+   "tagline": "Make real Commodore 64 games. No code needed."
+  },
+  {
+   "rank": 101,
+   "title": "Pixel Composer",
+   "author": "MakhamDev",
+   "price": "$15",
+   "platforms": [
+    "Windows",
+    "Linux",
+    "macOS"
+   ],
+   "runs_in_browser": false,
+   "url": "https://makham.itch.io/pixel-composer",
+   "tagline": "Node based VFX compositor for pixel art."
+  },
+  {
+   "rank": 102,
+   "title": "Lush Texture Tools",
+   "author": "OlaHaldor",
+   "price": "$10",
+   "platforms": [
+    "Windows"
+   ],
+   "runs_in_browser": false,
+   "url": "https://olahaldor.itch.io/lushtexturetools",
+   "tagline": ""
+  },
+  {
+   "rank": 103,
+   "title": "Stacko",
+   "author": "MrNibo",
+   "price": "$15",
+   "platforms": [
+    "Windows"
+   ],
+   "runs_in_browser": false,
+   "url": "https://nibstudio.itch.io/stacko",
+   "tagline": "Stack blocks. Paint them. Drop them in your game."
+  },
+  {
+   "rank": 104,
+   "title": "Pandory500 v3 for THEA500",
+   "author": "teampandory",
+   "price": "5€",
+   "platforms": [],
+   "runs_in_browser": false,
+   "url": "https://teampandory.itch.io/pandory500",
+   "tagline": "A soft-mod to power up your THEA500 Mini with new emulators and features"
+  },
+  {
+   "rank": 105,
+   "title": "TIC-80",
+   "author": "Nesbox",
+   "price": "$10",
+   "platforms": [
+    "Windows",
+    "Linux",
+    "macOS",
+    "Android"
+   ],
+   "runs_in_browser": true,
+   "url": "https://nesbox.itch.io/tic80",
+   "tagline": "Fantasy computer for making, playing and sharing tiny games."
+  },
+  {
+   "rank": 106,
+   "title": "Pixamator",
+   "author": "polytricity",
+   "price": "$9.99",
+   "platforms": [
+    "Windows",
+    "Linux",
+    "macOS"
+   ],
+   "runs_in_browser": true,
+   "url": "https://polytricity.itch.io/pixamator",
+   "tagline": "Pixel art and animation for retro computers and consoles."
+  },
+  {
+   "rank": 107,
+   "title": "Asset Forge",
+   "author": "Kenney",
+   "price": "$19.95",
+   "platforms": [
+    "Windows",
+    "Linux",
+    "macOS"
+   ],
+   "runs_in_browser": false,
+   "url": "https://kenney.itch.io/assetforge",
+   "tagline": "Create your own 3D models and 2D sprites!"
+  },
+  {
+   "rank": 108,
+   "title": "Ultimate Asset Placer (Godot 4+)",
+   "author": "Choco Ted",
+   "price": "$9.99",
+   "platforms": [],
+   "runs_in_browser": false,
+   "url": "https://choco-ted.itch.io/ultimate-asset-placer-godot-45-gd-script",
+   "tagline": "The all-in-one 3D asset placement plugin for Godot 4."
+  }
+ ],
+ "sprite_tool_pages": [
+  {
+   "title": "Pixor",
+   "url": "https://frakassets.itch.io/pixor",
+   "rank_in_top_selling_tools": 41,
+   "price": "USD 19.99",
+   "rating": "5.0",
+   "rating_count": 8,
+   "platforms": [
+    "HTML5",
+    "Windows",
+    "Linux"
+   ],
+   "ai_disclosure": "AI Assisted, Code",
+   "what_it_does": "3D model (.glb, .gltf, .fbx, .obj, .vox) to pixel-art sprite sheet; 4, 8, 16 or 32 sides; normal and depth maps; Aseprite, Godot, Unity and GameMaker export; node graph and a command line; can be run in the browser on the store page.",
+   "macos": "Page text: 'Windows and Linux; macOS early 2027, free.'",
+   "comments": {
+    "posts_visible_on_page": 20,
+    "posts_by_seller": 10,
+    "more_pages": false
+   },
+   "devlog_oldest_visible": "Pixor 2.0.1: Performance, 59 days before the scrape; eight entries in 59 days",
+   "notes": "Seller writes that version 1 dates from 2022 and that AI helped with version 2. Page also announces a Steam release."
+  },
+  {
+   "title": "PixZels (3D Pixel Art & Sprite Creator)",
+   "url": "https://pixel-salvaje.itch.io/pixzels",
+   "rank_in_top_selling_tools": 30,
+   "price": "USD 15.00",
+   "rating": "4.9",
+   "rating_count": 85,
+   "platforms": [
+    "HTML5",
+    "Windows",
+    "macOS",
+    "Linux"
+   ],
+   "ai_disclosure": "AI Assisted, Code ('created using AI-Gen code and later was revised and rewrited by an actual Human Code Team')",
+   "what_it_does": "Turns 1 to 3 orthographic 2D pixel-art views into a 3D pixel model, then exports 8- or 16-direction top-down or isometric sprites. Input is 2D pixel art, not a 3D model file. Can be run in the browser on the store page; full export is in the paid stand-alone version.",
+   "comments": {
+    "comment_threads_total": 105,
+    "posts_visible_on_page": 110,
+    "posts_by_seller": 47,
+    "more_pages": true
+   },
+   "devlog_oldest_visible": "PixZels v0.03, 24 Mar 2026"
+  },
+  {
+   "title": "PixelOver",
+   "url": "https://deakcor.itch.io/pixelover",
+   "rank_in_top_selling_tools": 40,
+   "price": "USD 19.99",
+   "rating": "4.9",
+   "rating_count": 102,
+   "platforms": [
+    "Windows",
+    "macOS",
+    "Linux"
+   ],
+   "ai_disclosure": "No generative AI was used",
+   "what_it_does": "Pixel-art filters (dithering, indexation), keyframe animation and bone rigging for 2D art and 3D models. Also sold on Steam. Free demo without export.",
+   "comments": {
+    "note": "uses a community forum, no comment list on the page"
+   }
+  },
+  {
+   "title": "Puck's Pixelizer",
+   "url": "https://puszke.itch.io/pucks-pixelizer",
+   "rank_in_top_selling_tools": 63,
+   "price": "USD 19.99",
+   "rating": "4.9",
+   "rating_count": 45,
+   "platforms": [
+    "Windows",
+    "macOS",
+    "Linux"
+   ],
+   "ai_disclosure": "No generative AI was used",
+   "what_it_does": "Pixelates the textures of existing 3D models (PSX / N64 look). It does not render sprite sheets.",
+   "comments": {
+    "comment_threads_total": 79,
+    "posts_visible_on_page": 83,
+    "posts_by_seller": 29,
+    "more_pages": true
+   },
+   "devlog_oldest_visible": "Batch Image Import, 14 May 2026",
+   "notes": "Seller note on the page: 'I've issued a request for over 100 keys to valve' for people who bought on itch.io."
+  },
+  {
+   "title": "Miso Editor",
+   "url": "https://robe-of-fire.itch.io/miso-editor",
+   "rank_in_top_selling_tools": 72,
+   "price": "USD 14.81 (on sale from USD 18.99)",
+   "rating": "5.0",
+   "rating_count": 1,
+   "platforms": [
+    "Windows"
+   ],
+   "ai_disclosure": "AI Assisted, Code, Graphics",
+   "what_it_does": "Character image or imported 3D model to rigged model to sprite sheets in 1 to 64 directions. About 7.9 GB download. Optional paid third-party APIs. Has its own MCP mode.",
+   "comments": {
+    "posts_visible_on_page": 31,
+    "posts_by_seller": 19,
+    "deleted_posts": 5,
+    "more_pages": false
+   },
+   "notes": "A devlog title on the page claims '#1 on itch: top-selling paid Windows tools (last 30 days)'."
+  },
+  {
+   "title": "Stacko",
+   "url": "https://nibstudio.itch.io/stacko",
+   "rank_in_top_selling_tools": 103,
+   "price": "USD 15.00 (on sale from USD 20.00)",
+   "rating": null,
+   "rating_count": 0,
+   "platforms": [
+    "Windows"
+   ],
+   "ai_disclosure": "No generative AI was used",
+   "what_it_does": "Low-poly 3D modelling from ready-made blocks; can also render a model as a sprite sheet in 1 to 16 directions.",
+   "comments": {
+    "posts_visible_on_page": 0
+   },
+   "notes": "Published 3 days before the scrape."
+  }
+ ]
+}

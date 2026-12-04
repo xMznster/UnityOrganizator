@@ -1,0 +1,930 @@
+[
+ {
+  "candidate": "Procedural low-poly 3D model generator for AI coding agents (local Node.js CLI + MCP server, recipe-based parametric parts, software-rendered PNG previews, GLB/OBJ export with vertex colours, no Blender/GPU/API key)",
+  "existing_products": [
+   {
+    "name": "Kiln (instruktlabs/kiln, npm @instruktlabs/kiln)",
+    "url": "https://github.com/instruktlabs/kiln",
+    "price": "Free, MIT, account-free (a hosted version exists as a free invite-only service)",
+    "traction": "360 GitHub stars (GitHub search API, 2026-12-03); 2,704 npm downloads in the last month (api.npmjs.org); has a Discord, a docs site, a gallery, and is used in three live games by its author. Ranked 14th of 25 in the awesome-3d-skills benchmark with 4/5, 5.3 min, $1.39 agent cost.",
+    "what_it_does": "Almost exactly the candidate: the agent writes JavaScript with geometry/material helpers, Kiln runs it locally, returns multi-view renders plus structural QA, exports GLB (also STL/3MF), keeps editable source with declared parameters. Local MCP server, CLI and TS SDK, Node 22/24. README states CPU rendering works without a GPU and no separate model API key is needed. Setup command supports claude, codex, opencode, copilot, cursor-agent.",
+    "gaps": "Agent must write JS programs rather than fill a small recipe; install is a multi-step workspace setup; no ready-made catalogue of game-prop archetypes that I saw; not listed on itch.io (itch search for 'kiln' returned nothing relevant); nothing Unity-specific seen in the README."
+   },
+   {
+    "name": "Chisel (EYamanS/chisel)",
+    "url": "https://github.com/EYamanS/chisel",
+    "price": "Free (buy-me-a-coffee link)",
+    "traction": "7 GitHub stars",
+    "what_it_does": "MCP server in Node/TypeScript: add_box/sphere/cylinder/cone, transform, union/subtract/intersect CSG, mirror, set_color, a 2x2 multi-view PNG from a pure-CPU software rasterizer, export .glb/.obj. Explicitly 'No diffusion, no GPU, no browser'. Runs with npx from GitHub.",
+    "gaps": "Only four primitives plus CSG, no parametric game-asset parts (trees, roofs, wheels), session state only in memory, tiny adoption. Shows that the candidate's exact technical design already exists for free and got almost no attention."
+   },
+   {
+    "name": "forge3d (chaudharyvivek1/forge3d)",
+    "url": "https://github.com/chaudharyvivek1/forge3d",
+    "price": "Free",
+    "traction": "5 GitHub stars (from the awesome-3d-skills list)",
+    "what_it_does": "Python MCP server + agent skill with six geometry engines (procedural, image, OpenSCAD, Blender, CadQuery, hosted), validation for print/web/game, own CPU renderer, HTML viewer. README says the demo needs no Blender, no OpenSCAD, no API key and no network.",
+    "gaps": "Python, CAD/print oriented, not a low-poly game-asset kit; negligible adoption."
+   },
+   {
+    "name": "img2threejs",
+    "url": "https://github.com/img2threejs/img2threejs",
+    "price": "Free (Ko-fi and sponsor links)",
+    "traction": "22.5k GitHub stars as listed in awesome-3d-skills (not checked on the repo page itself)",
+    "what_it_does": "Agent skill that rebuilds the object in a reference image as a code-only procedural three.js model, quality-gated and animation-ready, with a live demo gallery.",
+    "gaps": "Output is three.js code, not a general GLB pipeline for Unity/Godot (I did not read far enough to confirm export options); needs a reference image. But it proves the 'model as code by agent' idea is already mainstream and free."
+   },
+   {
+    "name": "Procedura (SpatiaOS/Procedura)",
+    "url": "https://github.com/SpatiaOS/Procedura",
+    "price": "Free",
+    "traction": "498 GitHub stars (awesome-3d-skills list)",
+    "what_it_does": "Text or image to an editable parametric 3D program, part by part, with checks and materials; runs inside Codex or Claude Code through MCP using the session model, no separate API key.",
+    "gaps": "Setup script installs Bun, OpenSCAD, Blender and Python packages, Linux x86_64 only; heavy, not self-contained."
+   },
+   {
+    "name": "treegen (andreglegg/treegen) and glb-buildings-skill (hec-ovi)",
+    "url": "https://github.com/andreglegg/treegen",
+    "price": "Free",
+    "traction": "treegen: 23 npm downloads last month for the name 'treegen' (may be a different package; the README installs from GitHub); glb-buildings-skill: 8 GitHub stars (https://github.com/hec-ovi/glb-buildings-skill)",
+    "what_it_does": "Single-category recipe generators for agents: treegen is a deterministic stylized low-poly tree generator with MCP server, GLB/OBJ export, only three as runtime dependency; glb-buildings-skill turns a JSON document of floor bands into validated low-poly glTF buildings via a CLI and skill.",
+    "gaps": "One category each. Their near-zero traction shows that recipe-style low-poly generators for agents do not attract users by themselves."
+   },
+   {
+    "name": "Blender route: blender-mcp (ahujasid), blender-kiln, Blender MCP Pro (y1uda), Obssidian Blender MCP",
+    "url": "https://y1uda.itch.io/blender-mcp-pro",
+    "price": "blender-mcp free; blender-kiln free; Blender MCP Pro $15.00; Obssidian Blender MCP $14.99",
+    "traction": "blender-mcp about 34,405 stars per a third-party snapshot (enterprisedna.co, not the repo page); blender-kiln 258 stars; Blender MCP Pro: 1 rating on its itch page; Obssidian: no ratings shown. For comparison y1uda's Godot MCP Pro shows 14 ratings.",
+    "what_it_does": "Agent drives a real Blender install to model, light, render and export.",
+    "gaps": "All need Blender installed and running. This is the only part of the space that sells on itch.io, and even there the Blender product has a single rating."
+   },
+   {
+    "name": "Text-to-3D API MCPs (Meshy, Tripo, Hunyuan)",
+    "url": "https://github.com/meshy-dev/meshy-mcp-server",
+    "price": "MCP servers free; the generation services are paid or need a local GPU (prices not checked)",
+    "traction": "meshy-mcp-server 99 GitHub stars; @meshy-ai/meshy-mcp-server 108,556 monthly npm downloads (npm search API); tripo-studio-mcp 4 stars; mcpbytes-image-to-3d (Hunyuan3D on own GPU) 4 stars",
+    "what_it_does": "Agent requests a textured mesh from a generative service or a local GPU model and gets a GLB.",
+    "gaps": "Needs an API key/credits or a GPU; output is a non-parametric mesh. This is where the bulk of real agent 3D-asset usage visibly goes."
+   },
+   {
+    "name": "CC0 asset download servers for agents (3dassets-mcp, threenative-asset-mcp)",
+    "url": "https://github.com/3dassets-dev/3dassets",
+    "price": "Free",
+    "traction": "3dassets: 9 GitHub stars, 287 npm downloads last month; threenative-asset-mcp: 9,568 monthly npm downloads (npm search API)",
+    "what_it_does": "Agent searches and downloads free CC0 GLB models and packs (hosted MCP, skill, REST API) for three.js, Godot, Unity, Blender; threenative covers curated public 3D and audio sources.",
+    "gaps": "Only what exists in the catalogue; no custom or parametric shapes; style consistency across sources not guaranteed. For common props (trees, rocks, crates, houses, cars) this already removes most of the need."
+   },
+   {
+    "name": "OpenSCAD / CadQuery MCP servers (jhacksman/OpenSCAD-MCP-Server, RobertCoop/openscad-mcp, jdilla1277/agentcad, npm scad-gltf)",
+    "url": "https://github.com/jdilla1277/agentcad",
+    "price": "Free",
+    "traction": "OpenSCAD-MCP-Server 220 stars, openscad-mcp 181 stars, agentcad 233 stars, scad-gltf 1,206 monthly npm downloads",
+    "what_it_does": "Agent writes CAD code, gets rendered previews and STL/STEP; scad-gltf is a WASM OpenSCAD fork that compiles .scad directly to glTF/GLB.",
+    "gaps": "Aimed at CAD and 3D printing, mostly Python and need OpenSCAD/CadQuery installed; no vertex-colour game look."
+   },
+   {
+    "name": "Human low-poly modelling tools on itch.io (Asset Forge, picoCAD, Crocotile 3D, Stove 3D, psxify, Polydoodle, Stacko)",
+    "url": "https://kenney.itch.io/assetforge",
+    "price": "Asset Forge $19.95; picoCAD $5.95; Crocotile 3D $24.00 shown with a 20% sale; Stove 3D $9.89 shown with a 67% sale; psxify $12.00; Polydoodle $4.99 shown with a 67% sale; Stacko $15.00 shown with a 25% sale",
+    "traction": "Rating counts read from the pages: picoCAD 400, Crocotile 3D 203, Asset Forge 132, psxify 14, Stove 3D 11, Polydoodle 2, Stacko none (published 3 days ago)",
+    "what_it_does": "GUI tools for people to kitbash or model low-poly assets by hand.",
+    "gaps": "None is agent-driven or headless. They show paid demand for easy low-poly creation, but the winners are long-established names with their own audiences; newer entrants sit at 2 to 14 ratings."
+   }
+  ],
+  "demand_signals": [
+   {
+    "claim": "A free tool with the candidate's exact concept (local MCP + CLI, agent builds procedural assets, rendered review, GLB export) has 360 stars; several more of the same kind exist.",
+    "source_url": "https://api.github.com/search/repositories?q=text-to-3d+mcp&sort=stars&per_page=8"
+   },
+   {
+    "claim": "That tool (@instruktlabs/kiln) had 2,704 npm downloads in the last month: real but modest usage for the category leader.",
+    "source_url": "https://api.npmjs.org/downloads/point/last-month/@instruktlabs/kiln"
+   },
+   {
+    "claim": "A curated list counts 212 open-source MCP servers and skills for agents working in 3D, 40 of them for three.js; img2threejs (code-only procedural models) is listed at 22.5k stars. Interest in agent-made 3D is high, and it is served by free projects.",
+    "source_url": "https://github.com/zhuyansen/awesome-3d-skills"
+   },
+   {
+    "claim": "Agent usage of generative text-to-3D is far larger than procedural: @meshy-ai/meshy-mcp-server shows 108,556 monthly npm downloads; threenative-asset-mcp (download free assets) shows 9,568.",
+    "source_url": "https://registry.npmjs.org/-/v1/search?text=mcp+3d+model+glb+procedural&size=10"
+   },
+   {
+    "claim": "People pay for easy low-poly asset creation on itch.io: picoCAD ($5.95) has 400 ratings.",
+    "source_url": "https://johanpeitz.itch.io/picocad"
+   },
+   {
+    "claim": "Asset Forge ($19.95), a kitbashing tool from the well-known Kenney brand, has 132 ratings.",
+    "source_url": "https://kenney.itch.io/assetforge"
+   },
+   {
+    "claim": "Crocotile 3D ($24.00 listed) has 203 ratings.",
+    "source_url": "https://prominent.itch.io/crocotile3d"
+   },
+   {
+    "claim": "Newer low-poly tools without a known name get few ratings: Stove 3D 11, psxify 14, Polydoodle 2.",
+    "source_url": "https://unidaystudio.itch.io/stove"
+   },
+   {
+    "claim": "The paid Blender MCP on itch.io ($15) shows 1 rating, while the same seller's Godot MCP Pro shows 14. Buyers pay for engine control more than for model creation.",
+    "source_url": "https://y1uda.itch.io/blender-mcp-pro"
+   },
+   {
+    "claim": "A solo developer built 7 three.js games with no model files, everything from primitives and merged geometry in code. This is the current workaround, and it needs no tool; the post had 348 views and 0 likes.",
+    "source_url": "https://discourse.threejs.org/t/7-small-3d-browser-games-with-zero-model-texture-or-audio-files-900-kb-each/95438"
+   },
+   {
+    "claim": "An existing free Claude Code skill is described as replacing primitive three.js shapes with real GLB models via Meshy or free libraries (seen in the search result snippet only; page not opened).",
+    "source_url": "https://claudemarketplaces.com/skills/opusgamelabs/game-creator/add-3d-assets"
+   },
+   {
+    "claim": "On itch.io itself I found no paid host-free 3D model generator for agents: searches for '3d generator mcp', 'procedural 3d mcp', 'glb generator ai agent', 'text to 3d mcp' and 'kiln' returned no matching products; the closest were a free MCP-controlled asset browser and free text-to-3D pages.",
+    "source_url": "https://itch.io/search?q=mcp+3d+asset+generator"
+   }
+  ],
+  "is_there_a_real_gap": "Partly, and only as a sales-channel gap. Functionally the idea is already free: Kiln (360 stars, MIT) and Chisel (headless Node MCP, CPU rasterizer, GLB/OBJ) do the same thing, and CC0 download servers plus Meshy cover the rest. What I did not find is a paid, zip-and-go, recipe-based low-poly asset kit for agents on itch.io.",
+  "strongest_differentiation": "A high-level, style-consistent parts catalogue instead of raw geometry. The agent fills a 10-line recipe (\"pine tree, 3 tiers, autumn palette\") and gets a good-looking, game-ready asset on the first try, where Kiln needs a JS program and Chisel needs dozens of primitive/CSG calls. The paid tier would have to add what no free tool showed: large curated archetype and palette libraries, batch generation of whole consistent sets (a 40-prop forest or village pack from one manifest), LOD and collision-mesh output, and engine-ready import for Unity and Godot. Without clearly better first-try output than Kiln, there is no reason to pay.",
+  "must_have_features": [
+   "One-command install from the zip with a ready .mcp.json for Claude Code, Cursor and Codex; no workspace setup ritual",
+   "Recipe (JSON) schema with a discoverable catalogue of parametric parts and complete archetypes: trees, rocks, plants, crates, barrels, fences, houses, vehicles, blocky characters",
+   "Multi-angle PNG contact sheet from a CPU renderer after every build, plus numeric checks (bounds, triangle count, floating or intersecting parts) so the agent can self-correct",
+   "Deterministic seeds and variation sweeps: one recipe yields N variants",
+   "Shared palettes and style presets so a whole asset set looks consistent",
+   "GLB export with vertex colours, validated against the Khronos glTF validator; OBJ as a fallback; correct scale, Y-up, pivot at base",
+   "Batch mode: build a full pack from one manifest with a preview gallery HTML",
+   "Engine notes and tested import paths for three.js, Godot and Unity, including how vertex colours display in each",
+   "A gallery of screenshots on the itch page showing output that is visibly better than primitives; this is the only sales argument that matters",
+   "Free open-source core on npm (few archetypes) with the paid zip adding the large catalogue, batch packs, LOD and collision output"
+  ],
+  "realistic_price": "$9 to $12, with a free core. $15 or more is hard to justify while Kiln is free and MIT, and while the $15 Blender MCP Pro, from a seller with a top-100 catalogue, shows a single rating.",
+  "risks": [
+   "Direct free competitor: Kiln is MIT, actively pushed (last push 2026-12-01), has docs, gallery, Discord and live games; it can add a recipe layer or presets at any time",
+   "The exact architecture (Node MCP, CPU rasterizer, GLB/OBJ) already exists as Chisel with 7 stars, and single-category recipe generators (treegen, glb-buildings-skill) sit at 0 to 8 stars: evidence that this kind of tool gets little attention without marketing",
+   "Substitutes cover the common cases at zero cost: agents already write three.js primitives in code, download CC0 packs through MCP servers, or call Meshy",
+   "Output quality is the whole product. Parametric low-poly parts built in one night are likely to look like programmer art, worse than free Kenney or Quaternius packs, and cannot be judged well in a headless container",
+   "itch.io MCP buyers so far buy bridges to host applications they already use and search for by name (Godot MCP, Blender MCP). A host-free generator has no such search term, and the seller does no marketing",
+   "Unity import is a weak spot: I did not verify how Unity handles GLB and vertex colours out of the box, and the build environment cannot test it",
+   "Scope: trees, rocks, props, buildings, vehicles and characters is six generators; doing all of them shallowly in one night produces a weak catalogue",
+   "A free core on npm competes with the paid zip unless the paid content (catalogue size, batch packs) is clearly separated"
+  ],
+  "verdict_score_1_to_10": 3,
+  "verdict_reasoning": "The space is taken on function. Kiln is a free, MIT, local MCP + CLI that lets an agent build procedural assets, see multi-view CPU renders and export GLB, with 360 stars and 2,704 monthly npm downloads. Chisel is the candidate's exact technical design and has 7 stars. forge3d, Procedura, img2threejs (listed at 22.5k stars), treegen and glb-buildings-skill fill the surrounding niches, all free. For ordinary props, free CC0 download servers and Meshy's MCP (108,556 monthly npm downloads) are what agents actually use.\n\nThe evidence in favour is thin. I found no paid, host-free model generator for agents on itch.io, so the shelf is empty there. Human low-poly tools do sell (picoCAD 400 ratings, Crocotile 203, Asset Forge 132), but those are established names; newer ones have 2 to 14 ratings. The nearest paid agent product, Blender MCP Pro at $15, shows 1 rating against 14 for the same seller's Godot MCP.\n\nAn unknown seller with no marketing would be selling a weaker-looking version of something free, without a host-application keyword for itch search to match. A few sales are plausible if the itch page shows attractive output and a large archetype catalogue, but that depends on art quality that is hard to reach or verify in one headless night. I score it 3: not zero, because the itch channel is unoccupied and the price is impulse-level, but well below candidates where no strong free equivalent exists.",
+  "unknowns": "- Sales figures for any itch.io product: only rating counts and listed prices were visible. For items on sale (Crocotile 3D, Stove 3D, Polydoodle, Stacko) I could not tell whether the price I read is before or after the discount.\n- Kiln's actual output quality for low-poly game props versus a recipe approach: I read its README and one third-party benchmark line (4/5), and did not run it. Whether it already ships presets or a parts catalogue is not confirmed.\n- Star counts for img2threejs (22.5k), Procedura (498), blender-kiln and forge3d come from the awesome-3d-skills list, not from the repo pages. The blender-mcp figure (about 34,405) is from a third-party snapshot. Direct GitHub repo API calls were blocked in this session, so creation dates and exact live counts are missing.\n- Whether img2threejs exports GLB for Unity/Godot or only three.js code.\n- Whether the npm package named 'treegen' (23 downloads) is the same project as andreglegg/treegen.\n- I found no Reddit or forum threads where people building games with agents complain about missing 3D models; two searches returned vendor articles and skill listings instead. The pain is inferred from the number of tools built for it, not from user posts.\n- The opusgamelabs 'add-3d-assets' skill was seen only as a search snippet.\n- Whether Kenney, Quaternius or poly.pizza have official agent skills or MCP servers: not checked; only third-party CC0 servers (3dassets-mcp, threenative-asset-mcp) were seen, and threenative's sources and licence terms (package marked UNLICENSED) were not examined.\n- Several itch.io searches returned no parsed results; I take that as no matching products, but itch search is fuzzy and a product with different wording could exist.\n- How Unity handles GLB and vertex colours on import was not researched."
+ },
+ {
+  "candidate": "Editor-free Unity project toolkit for AI coding agents (local Node.js CLI + MCP server: scene/prefab/ScriptableObject YAML reader, missing-script and broken-GUID finder, .meta generator, safe serialized-field edits, asmdef checks, Unity-specific C# lint)",
+  "existing_products": [
+   {
+    "name": "unity-mcp-server (rachitkumarrastogi)",
+    "url": "https://registry.npmjs.org/unity-mcp-server",
+    "price": "Free, MIT",
+    "traction": "7 GitHub stars; 1,218 npm downloads in the last month (npm API, 2026-11-03 to 2026-12-02); 13 versions, latest 1.9.0, modified 2026-11-19",
+    "what_it_does": "Node MCP server advertised as 'No Unity Editor required': 156 tools and 47 skills that read the project folder. Includes get_broken_script_refs, get_broken_asset_refs, get_meta_for_asset, prefab dependencies, scene and prefab listing, build and shipping audits.",
+    "gaps": "Read-only as far as the README shows: I saw no .meta generation, no serialized-field editing and no C# lint. Otherwise it is nearly the same pitch as the candidate, already free on npm."
+   },
+   {
+    "name": "unity-ctx (Kubonsang)",
+    "url": "https://raw.githubusercontent.com/Kubonsang/unity-ctx/HEAD/README.md",
+    "price": "Free, Apache-2.0",
+    "traction": "0 GitHub stars (search API); last push 2026-07-16; versions up to v0.9.1 on pkg.go.dev",
+    "what_it_does": "Go CLI giving agents a token-bounded read/write interface to scenes, prefabs and assets. Dry-run-by-default writes, fileID graph integrity check, prefab impact scan, `meta guid` lookup, scene diff/apply. Most commands work without the Editor.",
+    "gaps": "Go binary built from source, no MCP server seen, no C# lint, no asmdef checks. It already covers the 'safe editor-free write' core."
+   },
+   {
+    "name": "unity-prefab-parser-mcp (luckynee)",
+    "url": "https://raw.githubusercontent.com/luckynee/unity-prefab-parser-mcp/HEAD/README.md",
+    "price": "Free, MIT",
+    "traction": "4 GitHub stars; last push 2026-05-13; listed on LobeHub",
+    "what_it_does": "Node MCP server that parses .prefab/.unity/.asset into compact Inspector-style hierarchy (claims up to 96% fewer tokens), builds a GUID cache from .meta files, handles prefab variants.",
+    "gaps": "Read-only. No validation, no writes, no lint."
+   },
+   {
+    "name": "unity-asset-reference-mcp (JVinceW)",
+    "url": "https://registry.npmjs.org/unity-asset-reference-mcp",
+    "price": "Free, MIT",
+    "traction": "5 GitHub stars; npm search reported 6,299 monthly downloads; 6 versions since 2026-07-08",
+    "what_it_does": "CLI + MCP server + web viewer. Indexes .meta GUIDs and YAML references into SQLite for impact analysis, unused assets, dependency tracing and broken-reference detection, with no Editor.",
+    "gaps": "No editing, no .meta generation, no script lint. Needs the native better-sqlite3 module."
+   },
+   {
+    "name": "unity-yaml-lsp and unity-project-check (SkS-GameDev)",
+    "url": "https://registry.npmjs.org/unity-project-check",
+    "price": "Free (unity-yaml-lsp MIT; unity-project-check has no licence field)",
+    "traction": "npm search reported 597 and 576 monthly downloads; both first published 2026-11-10; star counts not seen",
+    "what_it_does": "LSP for Unity YAML (schema per class and script GUID, duplicate/missing fileID, unknown GUIDs) plus a CLI with JSON/SARIF output that checks asmdef/asmref, manifest, .meta, settings, Addressables, prefabs, animator and more. README states the Unity Editor is not required.",
+    "gaps": "Diagnostics only: no MCP server, no editing, no C# lint. It already covers the asmdef and .meta checks of the candidate."
+   },
+   {
+    "name": "Unity-Open-MCP (AlexeyPerov)",
+    "url": "https://raw.githubusercontent.com/AlexeyPerov/Unity-Open-MCP/HEAD/README.md",
+    "price": "Free, MIT",
+    "traction": "21 GitHub stars; npm search reported 1,622 monthly downloads; 23 versions",
+    "what_it_does": "270+ tool editor bridge that prefers the live Editor, falls back to a headless Editor, and reads assets and compile diagnostics from disk when Unity is closed.",
+    "gaps": "Offline mode is a read-only fallback; real work still needs Unity installed."
+   },
+   {
+    "name": "MCP for Unity (CoplayDev/unity-mcp)",
+    "url": "https://github.com/CoplayDev/unity-mcp",
+    "price": "Free, open source",
+    "traction": "16,400 GitHub stars (search API), pushed 2026-11-17",
+    "what_it_does": "The dominant editor bridge: an agent manages assets, scenes, scripts and prefabs through the running Unity Editor.",
+    "gaps": "Needs a running Editor. Open issues I saw: bridge session drops after domain reload (#1265), closing one Unity instance stops the shared server (#1299), default tool list costs about 16.7k prompt tokens (#1482)."
+   },
+   {
+    "name": "IvanMurzak/Unity-MCP and CoderGamester/mcp-unity",
+    "url": "https://github.com/IvanMurzak/Unity-MCP",
+    "price": "Free, open source",
+    "traction": "4,778 and 2,022 GitHub stars; unity-mcp-cli showed 13,894 monthly npm downloads",
+    "what_it_does": "Editor-bridge MCP servers with skills and a CLI for a full develop-and-test loop inside Unity.",
+    "gaps": "Both need the Unity Editor. I did not find an editor-free mode."
+   },
+   {
+    "name": "Unity official: Unity MCP (AI Assistant package), Unity CLI + Pipeline package, Unity plugin for Claude Code",
+    "url": "https://docs.unity3d.com/Packages/com.unity.ai.assistant@2.0/manual/unity-mcp-overview.html",
+    "price": "Unity MCP needs a Unity AI trial or subscription (per search summary of Unity's May 2026 announcement); Unity CLI price not seen",
+    "traction": "First-party; open beta announced 2026-05-11; Unity staff posted Claude Code/Codex tips for the Unity CLI on 2026-10-23",
+    "what_it_does": "Official route for agents: MCP through the running Editor, and a CLI that replaces the click-driven Editor layer with a local HTTP server for commands such as tests.",
+    "gaps": "Needs Unity 6 and an installed or running Editor, so it does not serve machines without Unity. It is however the route Unity's terms explicitly approve."
+   },
+   {
+    "name": "MCP for Unity Pro (y1uda, itch.io)",
+    "url": "https://y1uda.itch.io/unity-mcp-pro",
+    "price": "$15",
+    "traction": "1 total rating (5.0), 0 comments. Position 14 in itch.io tools top sellers tagged MCP and position 32 tagged Unity. The same seller's Godot MCP Pro has 14 ratings (4.6) and a comment thread of 42.",
+    "what_it_does": "280+ tool MCP server plus Unity Editor plugin over WebSocket, with undo/redo, including an 'Analysis' group for missing references and unused assets.",
+    "gaps": "Needs the Editor open. Sells far worse than the seller's Godot, Aseprite, Blender and Painter products."
+   },
+   {
+    "name": "Microsoft.Unity.Analyzers",
+    "url": "https://github.com/microsoft/Microsoft.Unity.Analyzers",
+    "price": "Free, MIT",
+    "traction": "823 GitHub stars, pushed 2026-11-30; NuGet 1.27.0",
+    "what_it_does": "Roslyn analyzers for Unity-specific C# problems, shipped with IDE Unity support.",
+    "gaps": "A Roslyn analyzer normally injected into Editor-generated csproj files; it needs .NET and, by my inference, the UnityEngine reference assemblies. I found no Node-only Unity C# linter."
+   },
+   {
+    "name": "Other small adjacent projects",
+    "url": "https://github.com/socialpoint-labs/unity-yaml-parser",
+    "price": "Free",
+    "traction": "socialpoint-labs/unity-yaml-parser 182 stars (Python, last push 2025-02); yulcat/unity-yaml-bridge 9; codewriter-packages/Unity-Prefab-XML 7; AlexMah123/dotasset-unity 3; taconotsandwich/unity-agentic-tools 24 (unmaintained); gadget114514/UnityCSharpLSP 0",
+    "what_it_does": "Python library to edit Unity YAML outside the Editor; a lossless token-reduced bridge format; XML-to-prefab for LLMs; an export/edit/audit CLI that runs Unity headless; a Roslyn LSP with prefab/scene/meta diagnostics.",
+    "gaps": "Each covers one slice. None combines read, validate, write and lint in one Node package. unity-agentic-tools states it stopped 'due to recent changes to Unity's Terms of Service and personal circumstances'."
+   }
+  ],
+  "demand_signals": [
+   {
+    "claim": "A Claude Code + Unity guide says scene, prefab, asset and .meta files are written by the Editor's serializer, that agent text edits can produce valid-looking YAML where a reference 'silently becomes None in the Inspector', and recommends blocking direct edits. It names no editor-free tool.",
+    "source_url": "https://thepromptshelf.dev/blog/claude-code-unity-guide-2026"
+   },
+   {
+    "claim": "Unity staff guidance (2026-10-23) for Claude Code and Codex says serialized assets are 'often better handled through Unity's Editor APIs or the Unity CLI' to reduce the risk of 'corrupting serialized project data'. The fetched page contained no user complaints.",
+    "source_url": "https://discussions.unity.com/t/tips-and-tricks-for-using-claude-code-codex-with-the-unity-cli/1740182"
+   },
+   {
+    "claim": "Several independent developers built free editor-free readers and validators for agents in 2026, so the problem is recognised. Example: unity-ctx states that editing raw YAML by hand risks corrupt serialization and a single scene can exceed an agent's token budget.",
+    "source_url": "https://raw.githubusercontent.com/Kubonsang/unity-ctx/HEAD/README.md"
+   },
+   {
+    "claim": "Those editor-free tools have almost no pull: 0, 4, 5, 7, 9 and 21 GitHub stars, against 16,400 for the CoplayDev editor bridge. This is the strongest evidence that users choose the Editor route.",
+    "source_url": "https://api.github.com/search/repositories?q=unity+mcp&sort=stars&per_page=12"
+   },
+   {
+    "claim": "An editor-free Unity MCP server on npm had 1,218 downloads in the last month, which is modest and includes mirrors and bots.",
+    "source_url": "https://api.npmjs.org/downloads/point/last-month/unity-mcp-server"
+   },
+   {
+    "claim": "Unity buyers on itch.io are weak for this category: MCP for Unity Pro has 1 total rating and no comments.",
+    "source_url": "https://y1uda.itch.io/unity-mcp-pro"
+   },
+   {
+    "claim": "The same seller's Godot product at the same price has 14 total ratings (4.6) and 42 comments.",
+    "source_url": "https://y1uda.itch.io/godot-mcp-pro"
+   },
+   {
+    "claim": "In itch.io tools top sellers tagged MCP, the Unity product ranks 14th, behind the seller's Godot, Aseprite, Blender, Painter, RPG Maker, Sampler, Tiled, Krita and Designer products.",
+    "source_url": "https://itch.io/tools/top-sellers/tag-mcp"
+   },
+   {
+    "claim": "CoplayDev users asked for editing serialized fields on prefab assets (issue #793, closed) and report bridge fragility (session drops after domain reload, #1265 open).",
+    "source_url": "https://github.com/CoplayDev/unity-mcp/issues/793"
+   },
+   {
+    "claim": "Unity's 2026-06-30 Terms of Service added clauses on AI agents, LLMs and MCP integrations requiring 'Authorized Agentic Access'. Unity said local Editor MCP use is fine, but the article reports some MCP projects removed their repositories.",
+    "source_url": "https://roboin.io/article/en/2026/07/02/unity-denies-concerns-over-ban-on-third-party-ai/"
+   }
+  ],
+  "is_there_a_real_gap": "Partly. Reading and validating a Unity project without the Editor is already covered by at least five free tools. What I did not find in one Node package is the write side (generate a .meta, wire a new script into a prefab, lossless field edits) combined with a Unity C# lint that needs no Unity DLLs. The existing editor-free tools have almost no users, so the gap is in features, not in proven demand.",
+  "strongest_differentiation": "A zero-dependency Node package that does the editor-free write path with proof of safety: create a script with its .meta, attach it to a prefab or scene object with correct fileIDs and the script GUID, set serialized fields, and guarantee a byte-identical round trip for everything untouched, with dry-run diffs and a post-edit integrity check. Add a Unity-specific C# lint that runs with no .NET or Unity DLLs (lifecycle typos, per-frame GetComponent/Find, missing FormerlySerializedAs on renamed fields), shipped as MCP server plus agent skill. unity-ctx (Go, no MCP) is the only tool I found that attempts safe writes, and nothing found does the DLL-free lint.",
+  "must_have_features": [
+   "Lossless Unity YAML block parser: untouched documents stay byte-identical, with handling of 'stripped' objects, prefab variants and m_Modifications",
+   "Compact, token-bounded hierarchy output for scenes, prefabs and ScriptableObjects, with GUIDs resolved to asset paths and script class names",
+   "Missing-script, broken-GUID, duplicate-fileID, orphan and duplicate .meta detection with JSON output and CI exit codes",
+   "Deterministic .meta generation for new scripts and folders, plus 'add MonoBehaviour to prefab/scene object' with correct fileID and m_Script GUID",
+   "Serialized-field edits that are dry-run by default, show a diff, write a backup and re-validate after writing",
+   "asmdef/asmref reference and cycle checks",
+   "Unity C# lint that needs no Unity DLLs or .NET: lifecycle method typos, per-frame GetComponent/Find/Camera.main, empty Update, renamed serialized fields without FormerlySerializedAs",
+   "MCP server with a small tool list (CoplayDev's 16.7k-token default list is a complaint), plus a CLI and a Claude Code skill file",
+   "A fixture suite of real Unity-authored YAML across 2021.3, 2022.3 and Unity 6, since the build container cannot open Unity to confirm written files load"
+  ],
+  "realistic_price": "$9 to $12 for a Pro zip on itch.io with a free read-only and validate core on npm/GitHub. $15 or more is not defensible when unity-mcp-server, unity-ctx and unity-project-check are free and the 280-tool Editor bridge is $15. With no marketing, expect roughly zero to a few sales per month.",
+  "risks": [
+   "The free tier is already taken: at least five free editor-free tools cover reading and validation, so a free core would be one more project with single-digit stars and would not act as a funnel",
+   "Demand appears to favour the Editor route: 16,400 stars for the bridge against 0 to 24 for editor-free tools",
+   "Unity buyers are weak on itch.io: an established seller's Unity MCP has 1 rating against 14 for Godot, and an unknown seller with no marketing starts lower",
+   "Correctness cannot be proven tonight: the valuable part is writing prefab and scene YAML, and a headless container without Unity cannot confirm Unity loads the result. A corrupting bug in a paid tool destroys trust",
+   "Unity's terms now regulate AI agent and MCP integrations. File-only tools look outside the cloud-platform scope Unity described, but the wording is ambiguous and one similar project cited the terms when stopping",
+   "Unity's own CLI, Pipeline package and Claude Code plugin are advancing and are the route Unity recommends, which narrows the niche to machines with no Unity installed",
+   "Cloud agents can already read Unity YAML as plain text and write a .meta with a random GUID, so many users will not see a need to pay",
+   "Unity YAML varies across versions and packages, which means ongoing maintenance for one hobby developer"
+  ],
+  "verdict_score_1_to_10": 3,
+  "verdict_reasoning": "The pain is real: Unity staff and a Claude Code guide both warn that agents corrupt serialized assets when editing them as text. But the space is already served for free. unity-mcp-server advertises 'No Unity Editor required' with broken-script and broken-reference tools, unity-ctx does dry-run writes with integrity checks, unity-project-check covers asmdef and .meta checks, and two more MCP servers parse prefabs and index references. None of them has traction (0 to 21 stars), while the Editor bridge has 16,400, so users are not looking for an editor-free tool in numbers that convert to sales. The itch.io channel is also weak for Unity: the top MCP seller's Unity product has 1 rating and ranks 14th in MCP-tagged tool sales, against 14 ratings for the Godot version. The only unclaimed ground is safe editor-free writes plus a DLL-free C# lint in one Node package. That part is the hardest to get right and cannot be verified against a real Unity Editor in tonight's container. Add the unclear Unity terms on agent tooling and a seller who will do no marketing, and realistic sales are near zero. It would work better as a free credibility project than as a paid product.",
+  "unknowns": "- No actual sales figures for any itch.io product; ratings, comment counts and top-seller positions are proxies.\n- I found no Reddit or forum thread where a user reports an agent breaking .meta files or prefabs, or asks for editor-free Unity work with cloud agents. Two targeted searches returned only guides, vendor posts and tool READMEs.\n- Unity's current Terms of Service were not read directly. A search summary said a 2026-11-16 revision names the Unity CLI as an approved interface and authorises self-operated agents; whether file-only third-party tools are covered is unconfirmed.\n- Whether Microsoft.Unity.Analyzers can run standalone without the UnityEngine assemblies is my inference, not verified.\n- Star counts for SkS-GameDev's repos and write capability of unity-mcp-server beyond its README were not checked. npm monthly download figures come from the registry search API and include automated traffic.\n- The CoplayDev issues titled 'GUID conflict' (#892, #504, #524) were seen by title only, so I did not use them as evidence.\n- The Unity Asset Store was not searched directly. A search summary mentioned paid 'GUID Fixer' and 'GUID Warden' assets, which I did not open.\n- The itch.io search for other Unity agent tools was rate-limited (HTTP 429) on one query, so smaller Unity-focused sellers may exist that I did not see.\n- The Unity forum thread 'Help me understand the value of Claude Code AI inside of Unity' (discussions.unity.com/t/1730304) was not read."
+ },
+ {
+  "candidate": "Procedural game music generator for AI coding agents (loops and adaptive stems, no AI model) - local Node.js CLI + MCP server, sold as a zip on itch.io for $9-$19 with a free open-source core",
+  "existing_products": [
+   {
+    "name": "narrastory/retro-music-toolkit",
+    "url": "https://github.com/narrastory/retro-music-toolkit",
+    "price": "Free (MIT)",
+    "traction": "2 GitHub stars, last push 2026-11-01",
+    "what_it_does": "Deterministic 8/16-bit game music workstation for agents: JSON scores, harmony and loop-seam diagnostics, patch single notes, offline WAV render (Tone.js), no model or API key. Online demo page with five cues. Node CLI.",
+    "gaps": "The agent must compose the score note by note; no seed-plus-brief generator. README states no MCP server ships. WAV only as far as I saw; no adaptive stems or stingers advertised."
+   },
+   {
+    "name": "RenasDemirbas/SoundBit",
+    "url": "https://github.com/RenasDemirbas/SoundBit",
+    "price": "Free (open source)",
+    "traction": "7 GitHub stars, last push 2026-10-26, self-described pre-alpha",
+    "what_it_does": "Chiptune workstation with tracker editor plus MCP server with 30 tools; pulse/triangle/noise/wavetable/FM voices, 32 presets, chip profiles, WAV export, per-track level feedback, bit-exact rendering.",
+    "gaps": "Desktop editor application, pre-alpha; the agent writes patterns itself; chiptune only; no one-call generation from genre/mood, no adaptive intensity layers."
+   },
+   {
+    "name": "mcpads/tunemend",
+    "url": "https://github.com/mcpads/tunemend",
+    "price": "Free (MIT)",
+    "traction": "1 GitHub star, last push 2026-10-28",
+    "what_it_does": "Agent-led retro game music via MCP: looping themes, MIDI rearrangement, short SFX, a listening page where the human marks passages and sends feedback to the agent, exports mix, separate stems, MIDI, editable project. Prebuilt binaries for macOS, Linux, Windows.",
+    "gaps": "Already covers listening page plus stems plus loops for agents, i.e. most of the candidate's pitch, and is free. Still agent-composed, retro-focused; no seed-reproducible generator or adaptive intensity sets advertised."
+   },
+   {
+    "name": "tsertic/pixel-audio (Pixel Audio Studio)",
+    "url": "https://github.com/tsertic/pixel-audio",
+    "price": "Free",
+    "traction": "1 GitHub star, last push 2026-11-01",
+    "what_it_does": "Local Node.js studio (no build step, no API key) for retro SFX and chiptune loops via MCP for Claude Code and Codex, live UI, approve/reject review loop, one-click WAV export into Unity Assets.",
+    "gaps": "Mainly SFX; loops are agent-composed; 16-bit mono WAV; no genres beyond chiptune, no stems or adaptive layers."
+   },
+   {
+    "name": "ArthurReboulSalze/ChipLoom, ehm-93/chipsmith, XblissDen/Tonequill, CommissarYarrick/chiptune-studio, ZwitterKaneda/8-bits-music-mcp",
+    "url": "https://github.com/search?q=chiptune+mcp&type=repositories",
+    "price": "Free",
+    "traction": "1, 0, 0, 0 and 3 GitHub stars respectively (GitHub search API, 2026-12-03); 24 repositories match 'chiptune mcp'",
+    "what_it_does": "Further agent music tools: ChipLoom (JSON/Python to real MOD/XM, demo listening room), chipsmith (MML-in-JSON songs, lint, loop seam render, MCP), Tonequill (SFX and tracker songs with measurements, spectrogram pictures and browser player, MCP), chiptune-studio (Rust, MCP, Ogg/WAV/MIDI), 8-bits-music-mcp.",
+    "gaps": "All are 'LLM composes, tool renders' designs; none had visible traction. None is a generator that returns a finished loop set from a brief, and none is sold on itch.io."
+   },
+   {
+    "name": "Leonxlnx/earshot",
+    "url": "https://github.com/Leonxlnx/earshot",
+    "price": "Free",
+    "traction": "Star count not verified by me (task background says about 6,400); README confirms 922 designs in 384 families",
+    "what_it_does": "Sound effects for coding agents: CLI, Python package, MCP server, Claude Code plugin; seamless ambience beds, loudness targets.",
+    "gaps": "README says literally: 'music loops | 3 | short beds for a game menu or a demo; earshot does not make music' (bed/warm, bed/playful, bed/8bit) and 'It makes no speech, singing or melodies'. So music really is left open by earshot."
+   },
+   {
+    "name": "kanaworksai-hue/audio-studio-mcp",
+    "url": "https://github.com/kanaworksai-hue/audio-studio-mcp",
+    "price": "Free",
+    "traction": "732 GitHub stars, last push 2026-11-22",
+    "what_it_does": "Local AI songs with vocals, BGM and SFX for Claude Code and any MCP client using YuE2 and Stable Audio 3 models.",
+    "gaps": "Needs local AI models (heavy hardware), output counts as generative AI for itch.io disclosure; not deterministic, no stems/adaptive layers seen in description."
+   },
+   {
+    "name": "HamSanders/soundbox",
+    "url": "https://github.com/HamSanders/soundbox",
+    "price": "Free",
+    "traction": "290 GitHub stars, last push 2026-12-03",
+    "what_it_does": "Open-source alternative to ElevenLabs and Suno: AI SFX, music with lyrics, TTS and voice cloning from open-weight models.",
+    "gaps": "Model-based (generative AI, hardware needs); not game-loop specific."
+   },
+   {
+    "name": "8-bit and 16-bit Music Generator (DougVeira)",
+    "url": "https://dougveiradev.itch.io/8-bit-and-16-bit-music-generator",
+    "price": "$3.99 (shown as on sale)",
+    "traction": "3 total ratings (5.0); released 19 Sep 2026; appeared around position 68 in my scrape of the first 108 entries of itch.io/tools/top-sellers",
+    "what_it_does": "Human-facing desktop tool (Windows, macOS, Linux): rule-based procedural songs from style plus seed, MIDI; marketed explicitly as 'NOT AI'.",
+    "gaps": "GUI only, no CLI or MCP for agents; retro styles only."
+   },
+   {
+    "name": "LoopForge v0.5.0 (Korram)",
+    "url": "https://korram-0.itch.io/loopforge",
+    "price": "Pay what you want, $5 minimum via Gumroad (itch page price 0)",
+    "traction": "No ratings shown",
+    "what_it_does": "Native Windows procedural game music tool: 40 styles, seed, five quality-scored variations, four-track mixer with intensity control, seamless loops as WAV, OGG, MIDI or four-track stems, commercial use with no attribution.",
+    "gaps": "Feature list is almost identical to the candidate (seed, styles, intensity, stems, OGG) for $5; but Windows GUI only, no CLI/MCP, no agent workflow."
+   },
+   {
+    "name": "SGX Game Music Generator (BitBoyGames)",
+    "url": "https://bitboygames.itch.io/sgx-game-music-generator",
+    "price": "Name your own price",
+    "traction": "No ratings shown; published 13 Nov 2026",
+    "what_it_does": "HTML5/Windows procedural 8-bit and 16-bit generator: multi-track MIDI, seamless audio loops, stem packs, 'zero black-box AI' messaging.",
+    "gaps": "Browser/GUI tool, no agent interface; retro only."
+   },
+   {
+    "name": "Music & SFX Generator (Immolatia)",
+    "url": "https://immolatia.itch.io/music-and-sfx",
+    "price": "$4.20",
+    "traction": "No ratings shown; published 15 Nov 2026",
+    "what_it_does": "Procedural generator, 34 music genres, 23 musical purposes (battle, exploration, triumph), 44 SFX presets, seeds, full song structures, SoundFont support; Windows, macOS, Linux, Android.",
+    "gaps": "GUI; no MCP/CLI; self-described output is 'generic songs'."
+   },
+   {
+    "name": "Procedural Music Loop Generator for Godot 4 (teamHogan)",
+    "url": "https://teamhogan.itch.io/procedural-music-loop-generator",
+    "price": "$4.99",
+    "traction": "No ratings shown; published 21 Nov 2026",
+    "what_it_does": "Godot plugin composing a loop from a seed (chords, bass, lead, drums in three styles) to WAV, byte-reproducible; tagged AI Assisted (code, graphics, text).",
+    "gaps": "Godot only, three styles, no agent interface."
+   },
+   {
+    "name": "ChipForge: Procedural Retro SFX & Music for Unity",
+    "url": "https://schnurbusch.itch.io/chipforge",
+    "price": "$19.99",
+    "traction": "No ratings shown",
+    "what_it_does": "Runtime chiptune SFX and six looping music moods inside Unity with C# source; tagged AI Assisted (code, text).",
+    "gaps": "Unity runtime asset, only six moods, no agent interface."
+   },
+   {
+    "name": "1BITDRAGON",
+    "url": "https://1bitdragon.itch.io/1bitdragon",
+    "price": "$34.99",
+    "traction": "87 total ratings (4.7)",
+    "what_it_does": "Easy music creation for non-musicians: draw shapes on a grid, loop-perfect royalty-free tracks, Steam key included.",
+    "gaps": "Interactive human tool; not automatable by an agent. Shows that non-musician game devs pay real money when the sound is good."
+   },
+   {
+    "name": "Puck's Music Painter + Vocalizer",
+    "url": "https://puszke.itch.io/pucks-music-painter",
+    "price": "$14.99",
+    "traction": "9 total ratings (5.0); around position 59 in my top-sellers scrape",
+    "what_it_does": "Draw-instead-of-piano-roll music tool for beginner and non-musician game devs, with synthesized singing voice.",
+    "gaps": "Interactive GUI; no agent interface."
+   },
+   {
+    "name": "picoSYNTH",
+    "url": "https://johanpeitz.itch.io/picosynth",
+    "price": "$4.95",
+    "traction": "33 total ratings (4.9); around position 53 in my top-sellers scrape",
+    "what_it_does": "Playful modular tool for short beats and loops, WAV export.",
+    "gaps": "Interactive toy/tool; no generation from brief; no agent interface."
+   },
+   {
+    "name": "rpg-maker-plugins BGM Generator series (WARDRUM, SONATA, SLAPSTICK, VALIANT, STARLIGHT, SEANCE, LEVIATHAN)",
+    "url": "https://itch.io/search?q=bgm+generator+agent",
+    "price": "$2.99-$5.99 each",
+    "traction": "No ratings shown in search results",
+    "what_it_does": "Genre-specific procedural BGM generators for RPG Maker MZ/MV.",
+    "gaps": "Engine-bound plugins; show the price anchor for procedural BGM generators is about $3-$6."
+   },
+   {
+    "name": "Tallbeard Studios FREE Music Loop Bundle (substitute)",
+    "url": "https://tallbeard.itch.io/music-loop-bundle",
+    "price": "Free (CC0, name your own price)",
+    "traction": "337 total ratings (4.9)",
+    "what_it_does": "Over 200 human-made seamless CC0 music loops for all game genres.",
+    "gaps": "Fixed catalogue, no per-game tailoring, no stems or intensity layers; but it is the zero-cost answer most hobby projects need."
+   }
+  ],
+  "demand_signals": [
+   {
+    "claim": "Paid MCP tools for AI coding agents are in itch.io's top-selling tools right now: Godot MCP Pro ($15), Aseprite MCP Pro ($10), Blender MCP Pro ($15) and MCP Pro for Painter ($15) all appeared in the first 108 entries I scraped. All of them are bridges to a host application, none is a standalone generator.",
+    "source_url": "https://itch.io/tools/top-sellers"
+   },
+   {
+    "claim": "Human-facing easy/procedural music tools also sit in the same top-selling tools list: picoSYNTH ($4.95), Puck's Music Painter ($14.99) and the rule-based '8-bit and 16-bit Music Generator' ($3.99), plus the DefleMask tracker ($9.99).",
+    "source_url": "https://itch.io/tools/top-sellers"
+   },
+   {
+    "claim": "A rule-based, explicitly 'NOT AI' procedural music generator released 19 Sep 2026 sells at $3.99 and has 3 ratings (5.0) - proof of some paid demand, but at a low price and low volume.",
+    "source_url": "https://dougveiradev.itch.io/8-bit-and-16-bit-music-generator"
+   },
+   {
+    "claim": "Non-musician game developers pay $34.99 for an easy music tool when quality is proven: 1BITDRAGON has 87 total ratings at 4.7.",
+    "source_url": "https://1bitdragon.itch.io/1bitdragon"
+   },
+   {
+    "claim": "The dominant free substitute is strong: a CC0 bundle of 200+ seamless loops has 337 ratings at 4.9.",
+    "source_url": "https://tallbeard.itch.io/music-loop-bundle"
+   },
+   {
+    "claim": "No agent-facing music tool is sold on itch.io: searches for 'music mcp', 'chiptune mcp', 'audio mcp' and 'music agent codex' returned only music packs and unrelated MCP products (the 'mcp music generator agent' search returned y1uda host bridges, config doctors and prompt packs, nothing for music).",
+    "source_url": "https://itch.io/search?q=mcp+music+generator+agent"
+   },
+   {
+    "claim": "Many developers are building free agent-music tools, yet none has traction: the GitHub search 'chiptune mcp' returns 24 repositories, the top one (SoundBit) has 7 stars and most have 0-3. Supply exists; visible pull does not.",
+    "source_url": "https://api.github.com/search/repositories?q=chiptune+mcp&sort=stars&per_page=12"
+   },
+   {
+    "claim": "Agent users do reward AI-model-based local music: audio-studio-mcp (YuE2 + Stable Audio 3 for Claude Code) has 732 stars and soundbox (open-weight Suno alternative) has 290, versus single digits for rule-based tools.",
+    "source_url": "https://api.github.com/search/repositories?q=audio-studio-mcp&sort=stars&per_page=6"
+   },
+   {
+    "claim": "earshot explicitly leaves music open: its README lists only 3 music loops and says 'earshot does not make music' and 'makes no speech, singing or melodies'.",
+    "source_url": "https://raw.githubusercontent.com/Leonxlnx/earshot/HEAD/README.md"
+   },
+   {
+    "claim": "People already ship agent-composed music without any product: an itch.io CC0 pack states 'All music is composed by Claude (AI) and synthesized in SuperCollider', with loops in 3 intensities, stems and stingers.",
+    "source_url": "https://toshi-riu.itch.io/dogfight-soundtrack-loop-packs-cc0"
+   },
+   {
+    "claim": "Licence worry around Suno is real: commercial rights exist only for songs made while on a paid Pro/Premier plan and are not granted retroactively.",
+    "source_url": "https://help.suno.com/en/articles/2425345"
+   },
+   {
+    "claim": "itch.io guidelines say procedural and dynamic music from self-contained algorithms is not generative AI and needs no AI disclosure, while disclosure is strictly enforced for asset and soundtrack pages; so output of a rule-based generator can be shipped as non-AI audio.",
+    "source_url": "https://itch.io/docs/creators/quality-guidelines"
+   },
+   {
+    "claim": "Listener reception of algorithmic music is lukewarm: Hacker News comments on a loop-assembling music generator include 'All algorithmic music I've heard (with few exceptions) feels aimless and meandering' and 'Sounds decent, kind of generic'.",
+    "source_url": "https://hn.svelte.dev/item/33727550"
+   },
+   {
+    "claim": "A competing seller frames the pain point as stock music being 'expensive, overused, or licensed in a way you have to keep checking' and sells a seed-based loop generator for $4.99.",
+    "source_url": "https://teamhogan.itch.io/procedural-music-loop-generator"
+   }
+  ],
+  "is_there_a_real_gap": "Partly. On itch.io nobody sells an agent-facing (CLI/MCP) music generator, and the free GitHub agent tools are all 'the LLM writes every note' workstations rather than a one-call generator that returns a finished loop set with intensity stems and stingers from a brief and seed. But every individual feature already exists: human-facing procedural generators with seeds, stems, intensity and OGG sell for $0-$5 on itch.io (LoopForge, SGX, Music & SFX Generator, DougVeira), and tunemend already gives agents a listening page, stems and loops for free.",
+  "strongest_differentiation": "One call from brief to a game-ready adaptive music set, with no composing by the LLM: a deterministic seed-based generator (not a tracker the agent must fill) that outputs a phase-locked package - seamless loop, 3-4 intensity stems, matching stingers/jingles in the same key and tempo, OGG and WAV at a fixed LUFS, plus loop-point metadata and ready engine glue (Unity AudioMixer/C# snippet, Godot, Web Audio) - and an HTML audition page comparing several seeds so the human picks by ear. Nothing I found combines generator + adaptive set + engine integration + agent interface; the 'not generative AI, no disclosure needed for the audio' angle is a secondary selling point already used by SGX and DougVeira.",
+  "must_have_features": [
+   "Single command / single MCP tool: brief (genre, mood, tempo, key, length, seed) to finished files; agent never has to write notes",
+   "Batch of N seed variations with an HTML audition page (waveform, per-stem mute, loop-seam preview, intensity slider) so the human chooses; quality cannot be judged by the agent",
+   "Sample-accurate seamless loops with reverb/delay tail wrapped into the loop start, and loop points written as metadata (OGG LOOPSTART/LOOPLENGTH, smpl chunk in WAV)",
+   "Adaptive set: 3-4 phase-locked intensity stems (pad/bass/drums/lead) plus stingers and victory/game-over jingles in the same key and tempo",
+   "WAV and OGG output without native dependencies (pure JS or WASM encoder), loudness normalisation to a target LUFS with true-peak limit",
+   "At least 5 clearly distinct styles (chiptune, lo-fi, ambient, action, menu) with real structure (A/B sections, fills, melodic motif repetition and variation) to avoid the 'aimless' sound",
+   "Machine-readable report per render (key, chords per bar, LUFS, loop length, seam check) so the agent can verify without ears",
+   "Deterministic output from the same seed and version; a manifest file to regenerate or tweak (tempo, key, mute a layer) later",
+   "Engine glue: Unity C# intensity controller and import settings, Godot and Web Audio examples; MIDI export as an escape hatch for users who want better instruments",
+   "Clear licence text: generated music is the buyer's for commercial use with no attribution, tool itself not resellable; honest AI disclosure for the tool's code (AI Assisted, Code) while stating that audio output is algorithmic"
+  ],
+  "realistic_price": "$5-$9 on itch.io (launch at about $7 with a free MIT core on GitHub/npm limited to one or two styles and no stems). $15-$19 is not defensible: the closest human-facing procedural generators are priced $3.99 (DougVeira), $4.20 (Music & SFX Generator), $4.99 (Godot loop generator) and $5 minimum (LoopForge), and the agent-facing equivalents on GitHub are free. Only tools with proven sound quality and a GUI reach $14.99-$34.99 (Puck's, 1BITDRAGON).",
+  "risks": [
+   "Quality risk is the main one: the product is music and it will be built in a headless container tonight with nobody listening; rule-based output is commonly judged 'generic', 'aimless' or repetitive, and an itch buyer decides from audio demos in seconds",
+   "Price anchor is $3-$5 for near-identical feature lists (LoopForge: 40 styles, seed, intensity, stems, OGG, MIDI for $5 minimum), so revenue per sale is low even if it sells",
+   "The free funnel is weak: at least ten free agent-music repositories exist and the best has 7 stars; a new unmarketed repo is likely to land at 0-5 stars and send no traffic",
+   "Agents can already do this without a product: Claude writing SuperCollider, Python or Web Audio music is documented, and CC0 loop bundles (337 ratings) cover the plain need for background music",
+   "Users who want quality and accept AI go to model-based tools (audio-studio-mcp 732 stars, soundbox 290 stars, Suno paid plans); the 'no AI model' purist niche looks small",
+   "y1uda's MCP sales come from bridging host applications people already own (Godot, Blender, Aseprite); a standalone generator lacks that built-in search demand, so the 'MCP tools sell on itch' evidence transfers only partly",
+   "A wave of similar procedural music tools was published on itch.io in Nov 2026 (SGX, Music & SFX Generator, Godot loop generator, LoopForge, BGM Generator series) with no visible ratings yet - a crowded, unproven segment",
+   "OGG encoding and loudness measurement without native dependencies add build risk for a one-night Node.js build; a broken seam or clipping in demos would kill trust",
+   "AI-assisted code must be disclosed on itch.io (peers tag 'AI Assisted, Code'), which puts the page on the AI Assisted browse list that part of the itch audience filters out"
+  ],
+  "verdict_score_1_to_10": 4,
+  "verdict_reasoning": "Evidence for demand is real but each half points to a weak business. (1) MCP tools sell on itch.io, yet the ones in the top-sellers list are all host-application bridges; I found no standalone agent generator there, which is both an open slot and a missing proof. (2) Procedural music generators do sell on itch.io, but the comparable ones cost $3.99-$5 and show 0-3 ratings; only polished GUI tools with proven sound reach $15-$35. (3) The agent-music niche on GitHub is already crowded with free, capable projects (SoundBit, retro-music-toolkit, tunemend, pixel-audio, ChipLoom, chipsmith, Tonequill and more) and none has more than 7 stars, so a free core is unlikely to act as a funnel without marketing, while model-based tools get the stars. (4) earshot really does leave music open (3 loops, 'does not make music'), and itch.io rules treat algorithmic music as non-AI, which are genuine positives. (5) The decisive negative is quality: the buyer judges by ear, the builder cannot listen tonight, and listener reception of rule-based music is lukewarm. A well-executed 'brief to adaptive music set with engine glue' generator would be differentiated and could pick up a trickle of $5-$9 sales through itch search for 'MCP' and 'music generator', but an unknown seller with no marketing and unverified audio quality should expect few sales. Not taken, but not a strong bet: 4/10.",
+  "unknowns": "Not verified: actual sales or revenue of any itch.io product (only list presence and rating counts seen); exact top-seller ranks (positions are line numbers in my scrape of 3 pages, 108 entries, not official ranks); earshot's star count (GitHub repo API was not accessible for it; the 6,400 figure is from the task background); audio quality of any competitor (I listened to nothing); whether soundbox and audio-studio-mcp truly need a GPU (inferred from their model descriptions only); LoopForge's publish date and Gumroad sales; whether Suno's terms changed after the 2026 licensing deals (third-party blogs only). I found no forum or Reddit thread in which agent-using game developers explicitly complain about lacking background music - that demand is inferred from tool supply, not from stated pain; search results mentioned developers using ElevenLabs via API or having Codex write Python music scripts, but I could not tie those claims to specific URLs, so they are not listed as signals. Tool y1uda's sales volume and whether any y1uda product covers audio/music beyond OBS/Resolve were not checked. npm showed no direct competitor package except music-composition.js (28 downloads/month, seed to WAV) and the remote-service bridge moosetracker-mcp (3,069 downloads/month), whose quality and pricing I did not examine."
+ },
+ {
+  "candidate": "Procedural 2D game art generator for AI coding agents (sprites, tilesets with autotiling, VFX sprite sheets, UI, bitmap fonts) - local Node.js CLI + MCP server, no generative model",
+  "existing_products": [
+   {
+    "name": "Pixelbolt (skulitom/Pixelbolt, npm: pixelbolt)",
+    "url": "https://github.com/skulitom/Pixelbolt",
+    "price": "Free, MIT",
+    "traction": "161 GitHub stars in the GitHub search API on 2026-12-03 (its own comparison page said 80 on 2026-11-11); 6,239 npm downloads in the last month; version 0.23.0 published 2026-12-01; listed in the official MCP Registry; README in 7 languages",
+    "what_it_does": "Agent-first pixel art toolkit: deterministic JSON recipes rendered to PNG sprite sheets, atlases, APNG, GIF. CLI + MCP server + Claude Code skill + local browser studio + portable builds. Fire, smoke, explosions, magic, water from a CPU fluid simulation. Generates 47-tile autotile sets from a terrain description with Godot 4 TileSet (.tres) and Tiled .tsx export (tested in Godot 4.7.2 and Tiled 1.12.2). Node 20+, no API key, no network.",
+    "gaps": "README has no mention of Unity and only one of Phaser; 9-slice UI and bitmap fonts are at most marginal (1 and 5 README mentions, scope not verified). It is recipe-driven: the agent or user still designs the art ('it doesn't generate art from a prompt'), so there are few one-call finished generators for characters, items or UI kits."
+   },
+   {
+    "name": "Agent Art (RusticStack/agent-art, npm: @rusticstack/agent-art)",
+    "url": "https://github.com/RusticStack/agent-art",
+    "price": "Free, open source (licence badge in README, type not read)",
+    "traction": "2 GitHub stars in the search API; 3,269 npm downloads in the last month",
+    "what_it_does": "MCP server + live web UI + CLI. Sprites, rigged characters with animations in 8 directions, tilesets, seamless textures, icons, isometric scenes, low-poly glb, combat effects, sound and music. Agent draws from shape/shading/rig tools, sees previews and gets critiques. Zero dependencies, Node 20+.",
+    "gaps": "Primitive-and-rig toolbox rather than seeded finished generators; autotile layouts and engine metadata (Godot/Unity/Tiled) not seen in the part of the README I read."
+   },
+   {
+    "name": "SpriteTerrain (waterdolphinkiller/sprite-terrain)",
+    "url": "https://github.com/waterdolphinkiller/sprite-terrain",
+    "price": "Free (licence badge, type not read)",
+    "traction": "0 GitHub stars in the search API, pushed 2026-12-01",
+    "what_it_does": "47-tile blob autotile generator from 2-3 textures or a 10-tile template, with colliders, normal maps, animated water. Exports Godot 4.3+ .tres, Tiled .tsx WangSet, LDtk, Unity RuleTile JSON, RPG Maker A2. Zero-dependency Node CLI and 3-tool MCP server.",
+    "gaps": "Terrain only; no sprites, VFX, UI or fonts. No visible traction."
+   },
+   {
+    "name": "pixel-art-mcp (@davidkim9/pixel-art-mcp)",
+    "url": "https://www.npmjs.com/package/@davidkim9/pixel-art-mcp",
+    "price": "Free, MIT",
+    "traction": "200 npm downloads per month",
+    "what_it_does": "MCP server giving the model an Aseprite-style indexed-colour editor (layers, frames, previews). Exports indexed PNG + JSON with frame rects, tags, pivots and tile masks, or .aseprite. Showcase includes characters, effects, seamless tiles, icons.",
+    "gaps": "Model draws pixel by pixel; no procedural generators, no engine-specific exports seen."
+   },
+   {
+    "name": "Tessarune",
+    "url": "https://usasori-data.itch.io/tessarune",
+    "price": "$32.99",
+    "traction": "No rating count shown on the page; updated 10 days ago; version 1.5.0",
+    "what_it_does": "Pixel-art drawing language + Studio + CLI for coding agents; agent writes art as code, local engine renders deterministically. Named parts, joints, motion, 3D-prop baking to 8 facings. Exports GIF, PNG, sheet + JSON, Godot 4 SpriteFrames and Unity .meta/AnimationClips/AnimatorController. Bundles 72 animated props with source. No API key.",
+    "gaps": "Windows only; expensive; no autotile tilesets, VFX sheet generator, 9-slice UI or fonts mentioned in the part of the page read. Tagged 'AI Assisted'."
+   },
+   {
+    "name": "Wirewright",
+    "url": "https://benmoneybin.itch.io/wirewright",
+    "price": "$9.99",
+    "traction": "No rating count shown; updated 27 days ago",
+    "what_it_does": "Headless Aseprite MCP server (44 tools). Built-in Tilewright tools turn a 3x3 terrain template into Blob-47, Wang-16 or RPG Maker A2 tilesets, build 9-slice UI frames, export Tiled .tsx, Godot 4 .tres with terrains, RPG Maker MZ sheets. Includes a 'pixel art as code' skill and 10 CC0 palettes.",
+    "gaps": "Requires Aseprite (a paid host app); expands a template the agent must draw first rather than generating terrain art; no VFX, fonts or character generators."
+   },
+   {
+    "name": "Palette Swapper MCP",
+    "url": "https://atelier-10e.itch.io/palette-swapper-mcp",
+    "price": "4.00 EUR (free MIT Lite version on GitHub with 4 of 9 tools)",
+    "traction": "No rating count shown; published 4 days ago",
+    "what_it_does": "Single-file Node 18+ MCP server with 9 tools: inspect, swap colours, variants, apply palette, outline, scale, slice sheet, pack sheet (Phaser atlas, Godot hframes), export palette. Returns preview images.",
+    "gaps": "States itself that 'it does not draw new art'. Covers exactly the packing/slicing/palette part of the candidate at 4 EUR."
+   },
+   {
+    "name": "Aseprite MCP Pro (y1uda)",
+    "url": "https://y1uda.itch.io/aseprite-mcp-pro",
+    "price": "$10",
+    "traction": "Rated 3.0 out of 5 (2 total ratings); updated 6 days ago. For comparison the same seller's Godot MCP Pro at $15 shows 4.6 stars from 14 ratings.",
+    "what_it_does": "129 tools for Claude Code and Cursor to draw, animate and export pixel art in Aseprite, with Godot auto-sync; tagged Tileset.",
+    "gaps": "Requires Aseprite; a bridge, not a generator. The art-side product has far fewer ratings than the engine bridge."
+   },
+   {
+    "name": "Free Aseprite/editor bridges (with-pebbly/aseprite-ai-artist, willibrandon/pixel-mcp, MalloyTheDev/aseprite-mcp, abidoo22/Pixelorama-MCP)",
+    "url": "https://github.com/with-pebbly/aseprite-ai-artist",
+    "price": "Free",
+    "traction": "787, 164, 47 and 53 GitHub stars respectively in the search API",
+    "what_it_does": "MCP servers and skills that let agents paint in Aseprite or Pixelorama.",
+    "gaps": "Need a host application; no procedural generators."
+   },
+   {
+    "name": "TexParticler (human-facing)",
+    "url": "https://tadeocore.itch.io/texparticler",
+    "price": "$19.99",
+    "traction": "5.0 stars, 7 total ratings",
+    "what_it_does": "Rust desktop app: procedural 2D particle and VFX sprite sheet generator with 756 presets, randomizer, engine exports for Unity/Unreal/Godot. Tagged 'No generative AI was used'.",
+    "gaps": "GUI tool for humans, Windows/Linux; no agent interface seen."
+   },
+   {
+    "name": "Tilesetter (human-facing)",
+    "url": "https://led.itch.io/tilesetter",
+    "price": "$12.99",
+    "traction": "4.7 stars, 133 total ratings",
+    "what_it_does": "Tileset generator and map editor.",
+    "gaps": "GUI for humans; no agent/CLI interface seen."
+   },
+   {
+    "name": "Juice FX and Pixel Composer (human-facing)",
+    "url": "https://makham.itch.io/pixel-composer",
+    "price": "Pixel Composer $15 (MIT source, also on Steam); Juice FX price not read (page showed 'On Sale!')",
+    "traction": "Pixel Composer 4.9 stars, 130 total ratings; Juice FX (https://codemanu.itch.io/juicefx) 4.7 stars, 103 total ratings",
+    "what_it_does": "Node-based procedural pixel art/VFX compositor; sprite animation effect generator.",
+    "gaps": "GUI tools; Juice FX is Windows only."
+   },
+   {
+    "name": "Paid-API image generators with MCP (PixelLab, SpriteCook, Retro Diffusion, pixelforge-mcp)",
+    "url": "https://skulitom.github.io/Pixelbolt/compare/pixel-art-mcp-servers-for-ai-agents/",
+    "price": "SpriteCook: free 40 credits per 30 days, paid from $12/month (as reported on the Pixelbolt comparison page); pixelforge-mcp needs a Gemini key; PixelLab pricing not read",
+    "traction": "Not measured",
+    "what_it_does": "Generative sprite/tileset creation through hosted models; SpriteCook exports for Unity, Godot and Phaser on paid plans.",
+    "gaps": "Need accounts/keys and are generative AI (disclosure and community aversion); not deterministic."
+   }
+  ],
+  "demand_signals": [
+   {
+    "claim": "Human buyers on itch.io pay for procedural 2D art tools: Tilesetter ($12.99) has 133 ratings at 4.7 stars.",
+    "source_url": "https://led.itch.io/tilesetter"
+   },
+   {
+    "claim": "Pixel Composer ($15, procedural pixel art, 'No generative AI was used') has 130 ratings at 4.9 stars; Juice FX has 103 ratings at 4.7 stars.",
+    "source_url": "https://makham.itch.io/pixel-composer"
+   },
+   {
+    "claim": "A newer procedural VFX sprite sheet generator, TexParticler, sells at $19.99 and shows only 7 ratings; newcomers in this niche get modest traction.",
+    "source_url": "https://tadeocore.itch.io/texparticler"
+   },
+   {
+    "claim": "Agent-side pixel art tooling has real but mostly free uptake: Pixelbolt had 6,239 npm downloads in the last month and Agent Art 3,269.",
+    "source_url": "https://api.npmjs.org/downloads/point/last-month/pixelbolt"
+   },
+   {
+    "claim": "An Aseprite bridge for coding agents (with-pebbly/aseprite-ai-artist) has 787 GitHub stars; willibrandon/pixel-mcp has 164; Pixelbolt 161.",
+    "source_url": "https://api.github.com/search/repositories?q=pixel+art+mcp+server&sort=stars&per_page=8"
+   },
+   {
+    "claim": "Paid agent-art products exist on itch.io but show weak rating evidence: Aseprite MCP Pro ($10) has 2 ratings at 3.0 stars, versus 14 ratings for the same seller's Godot MCP Pro ($15).",
+    "source_url": "https://y1uda.itch.io/aseprite-mcp-pro"
+   },
+   {
+    "claim": "Counter-signal: Pixelbolt's own pre-planned benchmark found Claude passed every check in 32 of 36 runs with the tool and 31 of 36 without (p = 0.47), 'short of our rule for saying it helps', at 1.47 times the cost. Current models already draw acceptable pixel art as code unaided.",
+    "source_url": "https://github.com/skulitom/Pixelbolt"
+   },
+   {
+    "claim": "Counter-signal: Simon Willison (28 Oct 2026) reports that everything in his vibe-coded game, including the graphics, came from the model with no asset tool, and notes the wider games community's aversion to AI-generated assets.",
+    "source_url": "https://simonwillison.net/2026/oct/28/vibe-game-development"
+   },
+   {
+    "claim": "A competitor positions exactly on 'no image model, deterministic, no API key' at $32.99 (Tessarune), which shows the positioning is considered sellable, though no rating count is visible.",
+    "source_url": "https://usasori-data.itch.io/tessarune"
+   },
+   {
+    "claim": "itch.io guidelines: 'Projects using self-contained algorithms without external large datasets don't require an AI disclosure'; procedural generation is named as not generative AI. Disclosure is strictly enforced for asset pages; tools written with LLM help are commonly tagged 'AI Assisted, Code'.",
+    "source_url": "https://itch.io/docs/creators/quality-guidelines"
+   },
+   {
+    "claim": "Search-result snippet only (page not reachable from this session): a Claude Code feature request says output is limited to placeholder or prototype-level graphics and that the visual gap makes polished games difficult.",
+    "source_url": "https://claudeissues.com/issue/23077-feature-request-better-graphics-visual-asset-support-for-game-development"
+   }
+  ],
+  "is_there_a_real_gap": "Partly, and it is narrow. The broad promise (deterministic, key-free, agent-driven pixel art with autotile tilesets, VFX sheets and Godot/Tiled export) is already delivered free by Pixelbolt, with Agent Art, SpriteTerrain and pixel-art-mcp covering the rest; what I did not find is a single tool with one-call seeded finished generators (whole coherent kit from a theme and a seed) plus Unity and Phaser metadata, 9-slice UI and bitmap fonts together.",
+  "strongest_differentiation": "One-call, seeded, finished output rather than drawing primitives: 'theme + seed + palette -> a coherent game kit' (47-tile autotile terrain, items, VFX sheets, 9-slice UI, bitmap font) that all share one palette and style, with verified import files for Unity (sprite .meta, RuleTile, AnimationClips) and Phaser atlases in addition to Godot and Tiled. Nothing found combines Unity-ready metadata with autotiles, VFX, UI and fonts; Pixelbolt has no Unity export, Tessarune has Unity but no tiles/VFX/UI/fonts and costs $32.99, Wirewright needs Aseprite. The Unity angle also matches the seller's own background.",
+  "must_have_features": [
+   "47-tile blob and Wang-16 autotile generation from a terrain description with verified Godot 4 .tres terrains, Tiled .tsx WangSets and Unity RuleTile output",
+   "Seeded one-call kit generator: terrain + props/items + UI + font sharing one palette, byte-identical for the same seed",
+   "VFX sprite sheet presets (explosion, smoke, fire, magic, hit sparks) with frame metadata, GIF/APNG preview",
+   "Unity import files (sprite .meta with point filter, PPU, slicing, AnimationClips) and Phaser atlas JSON, since free rivals skip these",
+   "9-slice UI panels/buttons and bitmap fonts (BMFont .fnt) with engine import data",
+   "Upscaled PNG previews and contact sheets returned to the agent from every tool, plus a lint/check command (seams, palette, frame alignment)",
+   "Single-file or zero-dependency Node install, CLI parity with MCP, Claude Code skill file, no network",
+   "A public gallery of real output on the itch page and README; without visibly good art nobody buys an art tool",
+   "Free MIT core on npm/GitHub (for example packing, slicing, palette and one tileset generator) with the paid zip adding generators and engine exporters"
+  ],
+  "realistic_price": "$7-$10 on itch.io with a free open-source core. $15-$19 is not credible while Pixelbolt is free and MIT, Palette Swapper MCP sells the utility half for 4 EUR and Wirewright sells tiles + 9-slice for $9.99.",
+  "risks": [
+   "A free MIT competitor (Pixelbolt) already ships autotiles, fluid VFX, Godot/Tiled export, a skill, MCP, a browser playground and a gallery, updates every few days and doubled its stars in about three weeks; it can add Unity export or fonts faster than a newcomer can gain visibility",
+   "Art quality: procedural characters, creatures and icons built in one night will look generic; buyers judge art tools by screenshots, and weak samples kill sales",
+   "Models already draw usable pixel art as code without any tool (Pixelbolt's own benchmark showed no significant benefit; Simon Willison's games used model-drawn graphics), so the value of a helper keeps shrinking with each model release",
+   "No marketing plus a crowded itch.io search page: 'pixel art mcp' already returns several paid and free listings, and the ones I opened show zero to two ratings",
+   "Scope is far too wide for one build night (tiles, parallax, items, characters, VFX, UI, fonts, packing, four engine formats); engine exports cannot be verified without Godot/Unity/Tiled in the container, and competitors advertise tested imports",
+   "Free CC0 packs (Kenney) and free generators satisfy the 'I just need decent art' buyer better than a generic procedural generator",
+   "itch.io treats mass-produced, randomly generated content as spam; the tool itself is fine, but the page should disclose LLM-written code as 'AI Assisted, Code' as competitors do"
+  ],
+  "verdict_score_1_to_10": 3,
+  "verdict_reasoning": "The space is taken, and mostly by free software. Pixelbolt (MIT, 161 stars, about 6,200 npm downloads a month, releases every few days) already offers the core of this candidate: deterministic key-free pixel art for agents, 47-tile autotile sets with tested Godot 4 and Tiled export, fluid-simulated explosions/smoke/magic sheets, MCP + CLI + skill + studio. Agent Art (3,269 downloads a month), SpriteTerrain (blob-47 with Godot/Tiled/LDtk/Unity/RPG Maker export and MCP) and pixel-art-mcp fill most of the remainder, and on itch.io Wirewright ($9.99), Palette Swapper MCP (4 EUR) and Tessarune ($32.99) hold the paid shelf. The paid agent-art listings I opened show almost no ratings (Aseprite MCP Pro: 2 ratings at 3.0 stars; Tessarune, Wirewright and Palette Swapper MCP: none shown), while the engine bridge Godot MCP Pro has 14, which suggests buyers pay for engine control more than for art helpers. Human-facing procedural art tools do sell (Tilesetter 133 ratings, Pixel Composer 130, Juice FX 103), but those are polished GUI products with years of visibility; the recent entrant TexParticler has 7. The strongest evidence against the idea is Pixelbolt's own benchmark: Claude produced passing pixel art in 31 of 36 runs without any tool versus 32 with it. The only defensible opening is a narrow one (seeded whole-kit generation with Unity and Phaser metadata, 9-slice UI and bitmap fonts), and it depends on output that looks good in screenshots, which is the hardest part to achieve in one night with no artist. An unknown seller with no marketing would likely see a handful of sales at best; score 3.",
+  "unknowns": "Actual sales or revenue of any product (itch.io shows none); rating counts for Tessarune, Wirewright and Palette Swapper MCP were not displayed, which may mean zero ratings or simply too few to show. Pixel FX Designer and Top Down Sprite Maker pages did not load (short error pages, probably wrong URL or rate limiting), so their prices and ratings are unverified; Juice FX's price was not read. The itch.io searches for 'tileset generator' and 'vfx sprite sheet generator' returned empty (rate limited), so other human-facing rivals are uncounted. The exact extent of Pixelbolt's font, 9-slice, parallax and Phaser support was only inferred from keyword counts in its README, and its comparison page predates its autotile release. Agent Art's autotile and engine-export support and the licence types of Agent Art and SpriteTerrain were not read. GitHub repo API calls for exact star counts were rate limited; star figures come from the search API. claudeissues.com is outside this session's allowed network, so the Claude Code feature request is known only from a search snippet. No Reddit or forum thread was found in which agent users explicitly ask for key-free procedural art, and no evidence of the quality bar they accept beyond the Pixelbolt benchmark and one blog post. Kenney's CC0 licence was not re-read on the page fetched (only the asset catalogue). PixelLab pricing was not checked."
+ },
+ {
+  "candidate": "The itch.io sales channel for a new paid developer tool (AI-agent tooling for game development), first-time seller, no marketing",
+  "existing_products": [
+   {
+    "name": "Godot MCP Pro (y1uda)",
+    "url": "https://y1uda.itch.io/godot-mcp-pro",
+    "price": "$15 or more (was $5 in March 2026 per the seller's Godot forum post and an itch comment)",
+    "traction": "4.6 stars from 14 ratings; 42 comments, oldest about 268 days old; rank 16 on itch.io tools top-sellers when fetched; updated 1 Dec 2026; zips v1.16.0, v1.17.1, v1.18.0 on the page (v1.10.2 was mentioned about 237 days ago, so roughly one minor version a month). GitHub repo with the free addon only: 649 stars, 81 forks. Seller wrote '~200 people have downloaded it so far' on 16 Mar 2026.",
+    "what_it_does": "Node.js MCP server plus Godot editor plugin (WebSocket), 190 tools. Page layout: one-paragraph pitch, 'See it build real games' with seven YouTube build videos and a browser-playable game, tag list, three versioned zips (about 0.5 MB each), devlog, 'One-time purchase, lifetime updates'.",
+    "gaps": "Needs the Godot editor running. No licence or refund text on the itch page (GitHub says Proprietary). No free lite on itch; the free part is the addon on GitHub, with the server withheld."
+   },
+   {
+    "name": "Aseprite MCP Pro (y1uda)",
+    "url": "https://y1uda.itch.io/aseprite-mcp-pro",
+    "price": "$10 or more",
+    "traction": "3.0 stars from 2 ratings; 5 comments, oldest about 246 days; rank 26 on tools top-sellers; five zips v1.0.0 to v1.3.0; updated 27 Nov 2026",
+    "what_it_does": "MCP server plus Aseprite Lua extension, 129 tools, Godot export. Page: pitch, 'New in v1.3.0', tool table, architecture diagram, 'What's Included', install steps with .mcp.json snippet, requirements, four YouTube demos, five screenshots, links to five guides on the seller's own site.",
+    "gaps": "Needs paid Aseprite running. Two ratings after about eight months, despite rank 26."
+   },
+   {
+    "name": "Blender MCP Pro (y1uda)",
+    "url": "https://y1uda.itch.io/blender-mcp-pro",
+    "price": "$15 or more (also sold on Gumroad)",
+    "traction": "5.0 stars from 1 rating; 20 comments, oldest about 243 days; rank about 90 on tools top-sellers; six zips v1.1.0 to v1.3.4 (70-86 kB); updated 28 Nov 2026",
+    "what_it_does": "120+ tools for Blender. Page includes a 'Why Pro?' section listing gaps of the free ahujasid/blender-mcp.",
+    "gaps": "Needs Blender. One rating in about eight months although it competes against a well-known free project."
+   },
+   {
+    "name": "MCP for Unity Pro (y1uda)",
+    "url": "https://y1uda.itch.io/unity-mcp-pro",
+    "price": "$15 or more",
+    "traction": "5.0 stars from 1 rating; 0 comments; ten zips v1.0.0 to v1.5.0; 14th of 28 on the MCP-tag top-sellers list, not in the overall top 108; updated 28 Nov 2026",
+    "what_it_does": "Node.js server plus Unity C# plugin over WebSocket, 280+ tools in 50 categories; free plugin repo on GitHub, Discord, own site.",
+    "gaps": "Needs Unity Editor. Weakest visible traction of the four, in the engine the advised seller knows best."
+   },
+   {
+    "name": "Living World Kit for Claude (oasis-b)",
+    "url": "https://oasis-b.itch.io/living-world-kit-for-claude",
+    "price": "$14.99 or more; $29.99 bundle with the plugin collection",
+    "traction": "Published 25 Nov 2026; 4.6 stars from 10 ratings within 8 days; 12 comments (most by the seller); 6th on the MCP-tag top-sellers list",
+    "what_it_does": "Local Node.js MCP server for RPG Maker MV/MZ that builds maps and events and playtests in a hidden browser. Ships a .mcpb one-click Claude Desktop extension, setup scripts, manual, 46 free plugins as a funnel, and near-daily devlogs.",
+    "gaps": "Not a no-effort launch: the seller has free plugin packs, a docs site and daily updates, and asks for ratings in comments. RPG Maker only."
+   },
+   {
+    "name": "Godot MCP - Beckett (beckettlabs)",
+    "url": "https://beckettlabs.itch.io/beckett-godot-mcp",
+    "price": "Name your own price (free allowed)",
+    "traction": "4.0 stars from 4 ratings; 7 comments, oldest about 149 days; rank about 96 on tools top-sellers",
+    "what_it_does": "Free or pay-what-you-want Godot MCP bridge.",
+    "gaps": "Shows a free listing still collects some payments, but only four ratings in about five months."
+   },
+   {
+    "name": "Godot MCP Full, 24 AI Tools for Godot 4 (Angel)",
+    "url": "https://angelofcuriosity.itch.io/godot-mcp",
+    "price": "$12 or more",
+    "traction": "Published 5 Nov 2026; 0 ratings, 0 comments; 22nd of 28 on the MCP-tag top-sellers list",
+    "what_it_does": "Another paid Godot MCP bridge from a small seller.",
+    "gaps": "No visible traction after four weeks."
+   },
+   {
+    "name": "Krita MCP Bridge and LDtk MCP Bridge (Thunda10)",
+    "url": "https://thunda10.itch.io/paintbridge",
+    "price": "$7 or more each",
+    "traction": "0 ratings each; one comment about 93 days old on the Krita page; 18th and 19th on the MCP-tag top-sellers list",
+    "what_it_does": "Low-priced MCP bridges for Krita and LDtk.",
+    "gaps": "No ratings after about three months."
+   },
+   {
+    "name": "Obssidian Godot MCP (obssidian-art)",
+    "url": "https://obssidian-art.itch.io/obssidian-godot-mcp-verified-ai-bridge-for-godot-4",
+    "price": "$14.99 or more",
+    "traction": "5.0 stars from 1 rating; 0 comments; 9th on the MCP-tag top-sellers list. The same seller's Blender MCP, tagged 'Open Source', has 0 ratings.",
+    "what_it_does": "'Verified' AI bridge for Godot 4.",
+    "gaps": "One rating; the open-source-tagged sibling shows none."
+   },
+   {
+    "name": "Godot MCP (Luisisisillo)",
+    "url": "https://luisisisillo.itch.io/godot-mcp",
+    "price": "$6.99 or more",
+    "traction": "Release date 12 Aug 2026; 0 ratings, 0 comments; last (28th) on the MCP-tag top-sellers list",
+    "what_it_does": "Budget Godot MCP plugin.",
+    "gaps": "Undercutting on price produced no visible traction in nearly four months."
+   }
+  ],
+  "demand_signals": [
+   {
+    "claim": "Godot MCP Pro ($15) sits at rank 16 of itch.io's top-selling tools, Aseprite MCP Pro ($10) at 26, Blender MCP Pro at about 90, the free/PWYW Godot MCP - Beckett at about 96 and MCP Pro for Painter at about 98 (fetched logged out, 3 Dec 2026).",
+    "source_url": "https://itch.io/tools/top-sellers"
+   },
+   {
+    "claim": "The 'mcp' tag has 89 tools; only 28 of them appear on the tag's top-sellers list, and 14 of those 28 belong to y1uda.",
+    "source_url": "https://itch.io/tools/top-sellers/tag-mcp"
+   },
+   {
+    "claim": "Godot MCP Pro has 14 ratings (4.6) and 42 comments over about nine months; buyers ask for bundles, Alipay, update access and Codex/OpenCode setups.",
+    "source_url": "https://y1uda.itch.io/godot-mcp-pro"
+   },
+   {
+    "claim": "Rank does not mean volume: Aseprite MCP Pro is rank 26 with 2 ratings, Blender MCP Pro and MCP for Unity Pro have 1 rating each after months on sale.",
+    "source_url": "https://y1uda.itch.io/aseprite-mcp-pro"
+   },
+   {
+    "claim": "The seller stated '~200 people have downloaded it so far' on 16 Mar 2026 at $5; other forum users called the post an advertisement and pointed to a free open-source alternative.",
+    "source_url": "https://forum.godotengine.org/t/godot-mcp-pro-162-tools-for-ai-powered-godot-development/135467"
+   },
+   {
+    "claim": "The free-addon GitHub repo for Godot MCP Pro has 649 stars and 81 forks, and its README sends readers to itch.io and Buy Me a Coffee for the paid server: the free tier works as a funnel for the leader.",
+    "source_url": "https://github.com/youichi-uda/godot-mcp-pro"
+   },
+   {
+    "claim": "A listing published 25 Nov 2026 reached 10 ratings and 6th place in the MCP tag within 8 days, in a niche (RPG Maker) with a free-plugin funnel and daily updates.",
+    "source_url": "https://oasis-b.itch.io/living-world-kit-for-claude"
+   },
+   {
+    "claim": "Unknown sellers show little: a $12 Godot MCP published 5 Nov 2026 has 0 ratings and 0 comments.",
+    "source_url": "https://angelofcuriosity.itch.io/godot-mcp"
+   },
+   {
+    "claim": "New sellers' first paid project is queued for moderator review before it is indexed in search and browse, 'generally within a few business days'; the page works by URL meanwhile, activity helps prioritise it, and support can expedite. Indexing also needs a public page, a cover image and uploaded files.",
+    "source_url": "https://itch.io/docs/creators/getting-indexed"
+   },
+   {
+    "claim": "Default revenue share is 10% (seller-adjustable 0-100%) plus about $0.30 + 2.9% processor fee: $10 nets $8.41. 'Collected by itch.io' makes itch.io merchant of record and remitter of EU VAT, pays in USD via PayPal or Payoneer, needs a tax interview, has a $5 minimum, a 7-day wait per transaction and a payout review of typically 10-14 days (longer for first-time sellers). Without a tax ID, 30% US withholding applies. Direct Stripe is only offered for US, CA, IE and UK.",
+    "source_url": "https://itch.io/docs/creators/payments"
+   },
+   {
+    "claim": "AI disclosure is asked of all projects but strictly enforced only for assets, soundtracks, physical games, comics and books; disclosed projects 'appear on the AI Assisted browse page'. The y1uda listings carry 'AI Assisted, Code' and still appear in logged-out top-sellers and tag pages.",
+    "source_url": "https://itch.io/docs/creators/quality-guidelines"
+   },
+   {
+    "claim": "The disclosure field has a Code sub-type and gives the project an AI tag, or a 'No AI' tag when the answer is no (announcement of 20 Nov 2024).",
+    "source_url": "https://itch.io/t/4309690/generative-ai-disclosure-tagging"
+   }
+  ],
+  "is_there_a_real_gap": "Partly. The channel is open and cheap: a few-day review, 10% default share, itch.io handles EU VAT, and AI-assisted code is not hidden. But it does not deliver buyers by itself: only y1uda's flagship and one niche newcomer with a free funnel show real traction, and unknown sellers of generic bridges sit at 0-1 ratings after one to four months.",
+  "strongest_differentiation": "Be the only listing in the 'mcp' and 'claude' tags that needs no host application: every listing I read is a bridge into Godot, Blender, Aseprite, Unity, Krita or RPG Maker. It should target a job none of them covers, and ship a free core on GitHub/npm whose README links to the itch.io zip, which is the one funnel that visibly works for the leader (649 stars).",
+  "must_have_features": [
+   "A cover image, 4-5 screenshots and at least one demo video or GIF showing an agent using the tool end to end; every traction-bearing listing has these",
+   "Description in the standard order: one-line pitch, what the agent can do (tool table by category), architecture line, what's included, install steps with a copy-paste .mcp.json snippet, requirements (Node 18+, any MCP client), comparison with the free alternative",
+   "Tags: ai, mcp, claude, game-development, gamedev, tool, Automation, plus claude-code or cursor-ai and the engine tag (Unity, Godot) the output targets",
+   "Category 'Tool', platforms Windows/macOS/Linux, AI Disclosure filled in honestly as AI Assisted + Code",
+   "Versioned zip uploaded directly to itch.io with pre-built JavaScript, INSTALL.md and agent-client instructions; keep older versions downloadable",
+   "A stated promise such as 'one-time purchase, updates included', plus an explicit licence and refund line, which the leading pages lack",
+   "A free tier that is useful by itself (npm/GitHub core) with the paid zip adding clearly listed extras; state the difference on the page",
+   "A devlog post at launch and on each update, because devlogs are indexed separately and updates bump the listing",
+   "One-step setup (setup script or .mcpb extension): setup friction is the most common complaint in the comments I read",
+   "Seller side: choose 'Collected by itch.io', complete the tax interview with the German tax ID before launch, add a PayPal or Payoneer payout method, and message support if the page is not indexed after a few business days"
+  ],
+  "realistic_price": "$9.99-$12 one-time ('or more' enabled). $15 is held only by the established leader and one niche newcomer; unknown sellers at $5-$12 show no price-driven traction, so going lower gains nothing. At $12 with the default 10% share the net is about $10.15 per sale before any withholding (calculated from the documented fee formula).",
+  "risks": [
+   "No marketing means almost no traffic: the leader runs a website with guides, Discord, YouTube, a Godot Asset Library entry, a Godot forum post, GitHub, Gumroad and Buy Me a Coffee, and still has only 1-2 ratings on most products",
+   "Crowding: 89 tools carry the mcp tag and 114 the claude tag; y1uda holds 14 of the 28 MCP listings with sales and adds new ones continually",
+   "First paid project is not in search or browse until a moderator reviews it; the launch-day window in 'newest' can be lost",
+   "Payout friction for a German individual: tax interview, possible 30% withholding if the tax ID fails validation, 7-day hold plus 10-14 day review, USD only",
+   "A fully free open-source core may remove the reason to buy; the leader withholds the server and frees only the addon",
+   "Parts of the game-dev audience are hostile to AI tools (visible in the Godot forum thread), which can bring low ratings",
+   "Top-sellers rank is a weak proxy: rank 26 coincides with 2 ratings, so 'top 100' may mean a handful of sales a month"
+  ],
+  "verdict_score_1_to_10": 4,
+  "verdict_reasoning": "An unknown seller can list within days and will probably make a few sales, but not meaningful revenue without promotion. Evidence for: the channel is cheap and permissive, AI-assisted tools are not filtered, MCP tools hold ranks 16 and 26 of all tools, a free GitHub repo demonstrably feeds the leader's itch.io page, and one newcomer reached 10 ratings in 8 days. Evidence against: that newcomer had a free-plugin funnel, a niche with no rival and daily updates; the leader's own Unity, Blender and Aseprite products have 1-2 ratings after months; unknown sellers of Godot, Krita and LDtk bridges show 0-1 ratings after one to four months. Since rank 26 coincides with 2 ratings, the whole category's volume looks small. A realistic expectation with zero marketing is single-digit to low-double-digit sales in the first months, and only if the product is not another host-application bridge.",
+  "unknowns": "No actual sales or revenue figure was found for any itch.io MCP seller, and no 2025-2026 revenue statement from an itch.io tool seller; the only number is y1uda's '~200 downloads' in March 2026 at $5. The ratio of ratings to sales is unknown, so all volume estimates are inference. That the top-sellers list only contains projects with at least one sale is my inference from 28 of 89 listings appearing; the ranking formula is not published. Real review time for a first paid project: the docs say a few business days; a search summary mentioned forum reports of 2-3 weeks, which I did not open. Whether logged-in users can or do hide AI-assisted projects by default was not checked; I only saw that they appear when logged out. No Reddit promotion by y1uda was found, which is not proof of absence. GitHub star counts came from a page fetch summarised by a small model, since the GitHub API was blocked here; the Blender and Unity repos were not read. Refund and licence wording was absent from the Godot page text I searched; the other pages were not checked for it. German obligations (Gewerbeanmeldung, Kleinunternehmerregelung, income tax, the exact treaty withholding rate) were not verified and need a tax adviser. Whether the Living World Kit ratings come from independent buyers is unknown. The Krita, BlendLink and two other pages returned empty and were not evaluated."
+ }
+]
