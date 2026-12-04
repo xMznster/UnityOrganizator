@@ -1,0 +1,93 @@
+{
+  "note": "Sample models bundled with Spritelathe. All are CC0 1.0 (public domain). See LICENSES.md.",
+  "samples": [
+    {
+      "id": "knight",
+      "file": "knight.glb",
+      "name": "Knight",
+      "kind": "character",
+      "credit": "Kay Lousberg (KayKit Adventurers)",
+      "license": "CC0-1.0",
+      "clips": [
+        "Idle",
+        "Walking_A",
+        "Running_A",
+        "1H_Melee_Attack_Slice_Diagonal",
+        "Block",
+        "Hit_A",
+        "Death_A",
+        "Cheer"
+      ],
+      "defaultClip": "Walking_A"
+    },
+    {
+      "id": "mage",
+      "file": "mage.glb",
+      "name": "Mage",
+      "kind": "character",
+      "credit": "Kay Lousberg (KayKit Adventurers)",
+      "license": "CC0-1.0",
+      "clips": [
+        "Idle",
+        "Walking_A",
+        "Running_A",
+        "Spellcast_Shoot",
+        "Hit_A",
+        "Death_A",
+        "Cheer"
+      ],
+      "defaultClip": "Walking_A"
+    },
+    {
+      "id": "skeleton",
+      "file": "skeleton.glb",
+      "name": "Skeleton warrior",
+      "kind": "character",
+      "credit": "Kay Lousberg (KayKit Skeletons)",
+      "license": "CC0-1.0",
+      "clips": [
+        "Idle",
+        "Walking_A",
+        "Running_A",
+        "1H_Melee_Attack_Chop",
+        "Hit_A",
+        "Death_A",
+        "Taunt"
+      ],
+      "defaultClip": "Walking_A"
+    },
+    {
+      "id": "robot",
+      "file": "RobotExpressive.glb",
+      "name": "Robot",
+      "kind": "character",
+      "credit": "Tomás Laulhé (Quaternius), modified by Don McCurdy",
+      "license": "CC0-1.0",
+      "defaultClip": "Walking"
+    },
+    {
+      "id": "taxi",
+      "file": "car_taxi.glb",
+      "name": "Taxi",
+      "kind": "prop",
+      "credit": "Kay Lousberg (KayKit City Builder Bits)",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "building-a",
+      "file": "building_A.glb",
+      "name": "Building A",
+      "kind": "prop",
+      "credit": "Kay Lousberg (KayKit City Builder Bits)",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "chest",
+      "file": "chest.glb",
+      "name": "Chest",
+      "kind": "prop",
+      "credit": "Kay Lousberg (KayKit Dungeon Remastered)",
+      "license": "CC0-1.0"
+    }
+  ]
+}
