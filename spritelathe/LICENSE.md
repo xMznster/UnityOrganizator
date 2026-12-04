@@ -41,6 +41,8 @@ Spritelathe contains software and files by other people. They stay under their o
 - jpeg-js: BSD 3-Clause License
 - Sample 3D models: CC0 1.0 (public domain dedication). Credits are in `samples/manifest.json`, licence files in `samples/licenses/`.
 
+The full licence texts and copyright notices are in `THIRD-PARTY.md`.
+
 Section 3 does not apply to these components on their own. You may use and share them under their own licences.
 
 ## 6. Updates

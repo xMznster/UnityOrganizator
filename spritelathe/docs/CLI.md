@@ -16,7 +16,7 @@ network access. The same model and settings give byte-identical files on every r
 
 ## Install
 
-1. Install [Node.js](https://nodejs.org) 18 or newer (`node --version`).
+1. Install [Node.js](https://nodejs.org) 18 or newer (`node --version`). The scripts were tested with Node.js 22 on Linux.
 2. Unzip the Pro download anywhere. Nothing else is needed: no `npm install`, no `node_modules`.
 3. Run it:
 
@@ -43,7 +43,7 @@ The second command writes into `sprites/`:
 |---|---|
 | `knight.png` | the sprite sheet: one row per direction, one column per frame, uniform 64 x 64 cells |
 | `knight.json` | Spritelathe metadata: frames, clips, directions, pivot, palette, the config used |
-| `knight.aseprite.json` | Aseprite-style atlas (read by Phaser, PixiJS and others) |
+| `knight.aseprite.json` | Aseprite-style atlas (loads in Phaser and PixiJS, see "Use the sheet in your engine") |
 | `knight.gif` | animated preview |
 
 ## Commands
@@ -59,8 +59,8 @@ spritelathe --help | --version
 ### render
 
 Renders one model. Formats: `.glb`, `.gltf`, `.fbx`, `.obj`. Extra files after the model are
-textures, `.bin` / `.mtl` files, or animation packs (for example one Mixamo FBX per
-animation: their clips are added to the first model). For `.gltf`, `.obj` and `.fbx` the
+textures, `.bin` / `.mtl` files, or animation packs (for example one FBX per animation:
+their clips are added to the first model; this was not tested with Mixamo exports). For `.gltf`, `.obj` and `.fbx` the
 `.bin`, `.mtl`, `.png` and `.jpg` files in the model's folder are picked up automatically.
 
 `spritelathe knight.glb ...` without the word `render` also works.
@@ -421,4 +421,5 @@ spritelathe: The model has no animation clip "Walk"; did you mean "Walking_A"? (
 - Frame size 8 to 512 px; 1, 4, 8, 16 or 32 directions; a sheet can be at most 16384 px on a side
   (use `sheet.perClip` or fewer clips for very large jobs).
 - Textures must be PNG or JPEG. Draco / meshopt-compressed glTF and KTX2 textures are not supported.
+- GLB is the best-tested format. FBX and OBJ are covered by small test files only.
 - See `docs/UNTESTED.md` for what has not been verified.

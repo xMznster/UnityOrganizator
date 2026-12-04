@@ -33,12 +33,12 @@ No search-volume numbers are given, because none were measured. The list is orde
 | pixel art sprite sheet generator | Looking for a tool. May expect AI; the page must say clearly it renders a model. | Description, FAQ |
 | 8 direction sprite sheet / 8-directional sprites | Top-down or isometric game, stuck on drawing directions. | Feature list ("1, 4, 8, 16 or 32 directions") |
 | isometric sprite generator / isometric sprites from 3d | Isometric game, needs props and characters. | Feature list, screenshot alt text |
-| mixamo to sprite sheet | Has Mixamo animations, wants 2D frames. | FAQ, feature list |
+| mixamo to sprite sheet | Has Mixamo animations, wants 2D frames. | FAQ only, with the honest wording: FBX with separate animation files is supported but was not tested with Mixamo exports. Do not use it in titles, tags or feature lists until it is tested. |
 | fbx to sprite sheet / glb to sprite sheet | Has a specific file, wants conversion. | Feature list (all four formats written out) |
 | pre-rendered sprites tool | Knows the technique, wants a tool for it. | One sentence on the landing page |
 | blender sprite sheet render alternative | Tried it in Blender, wants something simpler. | FAQ only. Do not put "Blender" in tags. |
 | normal map sprite sheet | Wants 2D lighting. | Pro feature list |
-| sprite sheet for godot / unity / gamemaker / phaser | Needs to know the output works in their engine. | "Works with" section, support replies |
+| sprite sheet for godot / unity / gamemaker / phaser | Needs to know the output works in their engine. | FAQ, support replies. Only Phaser and PixiJS loading was tested; say "any engine that can slice a grid" for the others. |
 | sprite sheet cli / sprite sheet mcp server | Developer automating a build or using a coding agent. | Pro feature list, README |
 
 Rules:

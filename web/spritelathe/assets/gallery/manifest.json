@@ -1,13 +1,69 @@
 {
-  "note": "Images used by the landing page. All are placeholders until status is \"final\". See README.md in this folder.",
+  "note": "Images used by the landing page. All are real Spritelathe renders of the CC0 sample models, written by spritelathe/tools/make-store-assets.mjs. See README.md in this folder.",
   "images": [
-    { "file": "../hero.png", "width": 1200, "height": 900, "status": "placeholder", "title": "Hero", "shows": "3D model on the left, the sprite sheet made from it on the right" },
-    { "file": "../og.png", "width": 1200, "height": 630, "status": "placeholder", "title": "Social card", "shows": "Logo, headline, strip of sprites" },
-    { "file": "knight-walk-8dir.png", "width": 960, "height": 720, "status": "placeholder", "title": "Walk cycle, 8 directions", "shows": "Sheet of 8 directions by 8 frames at 64 px" },
-    { "file": "taxi-isometric-8dir.png", "width": 960, "height": 720, "status": "placeholder", "title": "Isometric vehicle", "shows": "Static vehicle from 8 directions, isometric camera" },
-    { "file": "mage-palettes.png", "width": 960, "height": 720, "status": "placeholder", "title": "One frame, six palettes", "shows": "Same frame in PICO-8, Game Boy, DawnBringer 16, Endesga 32, Sweetie 16, auto-reduced" },
-    { "file": "knight-style-steps.png", "width": 960, "height": 720, "status": "placeholder", "title": "Style steps", "shows": "Same frame: flat, cel bands, outline, palette + dither" },
-    { "file": "skeleton-normal-depth.png", "width": 960, "height": 720, "status": "placeholder", "title": "Colour, normal, depth", "shows": "Three matching rows: colour, normal map, depth map" },
-    { "file": "rogue-side-run.png", "width": 960, "height": 720, "status": "placeholder", "title": "Side view run cycle", "shows": "1 direction by 8 frames at 96 px" }
+    {
+      "file": "../hero.png",
+      "width": 1200,
+      "height": 900,
+      "status": "final",
+      "title": "Hero",
+      "shows": "3D model on the left, the sprite sheet made from it on the right"
+    },
+    {
+      "file": "../og.png",
+      "width": 1200,
+      "height": 630,
+      "status": "final",
+      "title": "Social card",
+      "shows": "Logo, headline, strip of sprites"
+    },
+    {
+      "file": "knight-walk-8dir.png",
+      "width": 960,
+      "height": 720,
+      "status": "final",
+      "title": "Walk cycle, 8 directions",
+      "shows": "Sheet of 8 directions by 8 frames at 64 px"
+    },
+    {
+      "file": "taxi-isometric-8dir.png",
+      "width": 960,
+      "height": 720,
+      "status": "final",
+      "title": "Isometric vehicle",
+      "shows": "Static vehicle from 8 directions, isometric camera"
+    },
+    {
+      "file": "mage-palettes.png",
+      "width": 960,
+      "height": 720,
+      "status": "final",
+      "title": "One frame, six palettes",
+      "shows": "Same frame in PICO-8, Game Boy, DawnBringer 16, Endesga 32, Sweetie 16, auto-reduced"
+    },
+    {
+      "file": "knight-style-steps.png",
+      "width": 960,
+      "height": 720,
+      "status": "final",
+      "title": "Style steps",
+      "shows": "Same frame: flat, cel bands, outline, palette + dither"
+    },
+    {
+      "file": "skeleton-normal-depth.png",
+      "width": 960,
+      "height": 720,
+      "status": "final",
+      "title": "Colour, normal, depth",
+      "shows": "Three matching rows: colour, normal map, depth map"
+    },
+    {
+      "file": "rogue-side-run.png",
+      "width": 960,
+      "height": 720,
+      "status": "final",
+      "title": "Side view run cycle",
+      "shows": "1 direction by 8 frames at 96 px"
+    }
   ]
 }

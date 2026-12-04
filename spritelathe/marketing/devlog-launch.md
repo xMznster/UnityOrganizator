@@ -2,7 +2,7 @@
 
 Where: itch.io > Dashboard > Spritelathe > Edit > Devlog > "New post". Paste title and body. Post type for the launch: "Major update or launch". [VERIFY] the post type label on the form.
 
-`[VERIFY]` items must be checked or removed before posting.
+The launch post has no open `[VERIFY]` items. The two later drafts are templates: their `[VERIFY]` fields are blanks for you to fill in when that release exists.
 
 ---
 
@@ -31,14 +31,14 @@ What 1.0 does:
 How it is built:
 
 - It runs in the browser. Models are not uploaded. There is no account.
-- The renderer is plain JavaScript on the CPU. The same settings give the same pixels on every machine.
+- The renderer is plain JavaScript on the CPU. The same settings give the same pixels each time; in my tests Chrome and the command-line tool wrote identical files.
 - There is no generative AI in the tool. The code was written with AI assistance, and the page is marked accordingly.
 
 The free version runs on this page: frames up to 96 px, up to 8 directions, one clip per export.
 
 Pro is a one-time purchase from USD 9: an offline single-file app, frames up to 512 px, 16 and 32 directions, all clips in one export, batch export, normal and depth maps, a command-line tool and an MCP server.
 
-Known limits: large frames in many directions take time on the CPU. If an FBX file fails, GLB usually works.
+Known limits: large frames in many directions take time on the CPU, and the page can be slow to respond while a big sheet renders. So far it is tested in Chromium-based browsers on Linux only; reports from Firefox, Safari, Windows and macOS are welcome. GLB is the best-tested format. FBX with separate animation files is supported but was not tested with Mixamo exports.
 
 Bug reports are welcome in the comments. I work on this alone, so replies can take a few days.
 ```

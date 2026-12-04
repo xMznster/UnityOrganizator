@@ -54,8 +54,9 @@ Rules:
 - In the wordmark, "sprite" is bone white and "lathe" is amber. Do not swap them.
 
 All files are generated. To change the logo, edit the pixel maps in `tools/build-brand.mjs`
-and run `node brand/tools/build-brand.mjs` from `spritelathe/`. Pass `--no-placeholders`
-once real hero and gallery images exist, or they will be overwritten.
+and run `node brand/tools/build-brand.mjs` from `spritelathe/`. It does not touch the hero,
+social card and gallery images of the landing page: those are real renders written by
+`node tools/make-store-assets.mjs`.
 
 ## Colours
 

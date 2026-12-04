@@ -6,8 +6,11 @@ dithering. One rendering core runs in three places: the browser app, a Node CLI 
 an MCP server for coding agents.
 
 The renderer is a **CPU rasterizer written in plain JavaScript**. No WebGL, no GPU.
-The same input and settings give the same pixels on every machine. That is a product
-promise ("deterministic"), so nothing in `src/core` may use `Math.random()`, time,
+The same input and settings must give the same pixels every time, and the goal is the same
+pixels on every machine. Measured so far: Chromium and Node.js 22 on Linux wrote
+byte-identical files in three jobs; other engines and systems are not verified (see
+`docs/UNTESTED.md`), so public texts must not promise more than that. To keep it
+possible, nothing in `src/core` may use `Math.random()`, time,
 or floating-point shortcuts that differ between engines (stick to plain arithmetic
 and `Math.fround`-free typed arrays; avoid `Math.sin/cos` results in loops where a
 table computed once will do).
@@ -38,7 +41,10 @@ spritelathe/
   src/cli/             spritelathe.js (CLI), mcp.js (MCP stdio server)
   samples/             CC0 sample models (licences in samples/LICENSES.md)
   test/                node --test unit tests, test/e2e Playwright tests
-  tools/               build.mjs, package.mjs, screenshot and store-asset scripts
+  tools/               build.mjs (app), build-cli.mjs (CLI + MCP), package.mjs (Pro zip),
+                       make-store-assets.mjs (landing page and store pictures), dev tools
+  store/               itch.io cover, screenshots and demo GIF (made by make-store-assets.mjs)
+  docs/                this file, CLI.md, IMPORT.md, PRO-README.md (buyer README), UNTESTED.md
   dist/                build output (zips for itch.io)
 web/spritelathe/       deployed static site: landing page + free browser build
 ```
@@ -167,16 +173,20 @@ MCP server are Pro only.
 ## Outputs
 
 - Sprite sheet PNG, uniform grid cells (any engine can slice by cell size).
-- JSON metadata: native format, plus Aseprite-style "hash" and "array" JSON
-  (the format Phaser, PixiJS and many importers read).
+- JSON metadata: native format, plus Aseprite-style "hash" and "array" JSON. Checked by
+  `test/e2e/engines.mjs`: Phaser 3 and 4 load both forms with `load.atlas`, PixiJS 8 loads
+  the "hash" form with `Assets.load`. Phaser's `createFromAseprite` does not work with it
+  (frames are named, not numbered).
 - Animated GIF preview, individual frames as ZIP, normal-map and depth-map sheets.
 
 Engine-specific project files (Godot `.tres`, Unity `.meta`) are deliberately **not**
-generated: they cannot be verified in the build environment, and uniform grid sheets
-import in every engine with "slice by cell size".
+generated: they cannot be verified in the build environment, and a uniform grid sheet
+can be sliced by cell size in any engine that has a grid slicer.
 
 ## Testing rules
 
-- `node --test test/` must pass with no network and no browser.
+- `node --test` must pass with no network and no browser.
+- `node test/e2e/run.mjs` (built app in Chromium) and `node test/e2e/engines.mjs` (Phaser
+  and PixiJS load the exports) need Playwright and are run by hand before a release.
 - Rendering tests compare against golden hashes or small golden PNGs in `test/golden/`.
 - Anything that cannot be verified here is listed in `docs/UNTESTED.md`, never claimed.

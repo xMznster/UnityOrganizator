@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://xmznster.github.io/UnityOrganizator/spritelathe/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Spritelathe logo above the line: Turn 3D models into pixel-art sprite sheets. Below it a strip of robot sprites facing different directions.">
+<meta property="og:image:alt" content="Spritelathe logo above the line: Turn 3D models into pixel-art sprite sheets. Below it a strip of pixel-art sprites rendered from 3D models: characters facing different directions and a chest.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Spritelathe: 3D model to pixel-art sprite sheet">
 <meta name="twitter:description" content="Drop in a GLB, glTF, FBX or OBJ file. Get a pixel-art sprite sheet in 8 directions as PNG and JSON. Runs in your browser. Nothing is uploaded.">
@@ -40,7 +40,7 @@
   "image": "https://xmznster.github.io/UnityOrganizator/spritelathe/assets/og.png",
   "applicationCategory": "MultimediaApplication",
   "applicationSubCategory": "Game development tool",
-  "operatingSystem": "Any (runs in a web browser)",
+  "operatingSystem": "Web browser (tested in Chromium-based browsers)",
   "softwareVersion": "1.0.0",
   "offers": [
     {
@@ -102,9 +102,9 @@
       </ul>
     </div>
     <figure class="hero__art">
-      <!-- hero.png is a placeholder drawn by brand/tools/build-brand.mjs. Replace with a real render; see assets/gallery/README.md. -->
-      <img src="assets/hero.png" width="1200" height="900" alt="Left: a blocky 3D robot model on a turntable. Right: the sprite sheet made from it, 8 directions by 6 walk frames, with pixel outlines." fetchpriority="high">
-      <figcaption>One model in, one sheet out: 8 directions by 6 frames at 48 px, three-quarter camera, 1 px outline.</figcaption>
+      <!-- hero.png is a real render made by spritelathe/tools/make-store-assets.mjs; see assets/gallery/README.md. -->
+      <img src="assets/hero.png" width="1200" height="900" alt="Left: a 3D model of a knight with a sword and shield, smoothly shaded. Right: the pixel-art sprite sheet made from it, 8 directions by 6 walk frames, with dark outlines." fetchpriority="high">
+      <figcaption>One model in, one sheet out: 8 directions by 6 frames at 48 px, top-down 30° camera, 1 px outline. Both halves are rendered by Spritelathe from a CC0 knight model by Kay Lousberg.</figcaption>
     </figure>
   </div>
   <div class="hero__fade" aria-hidden="true"></div>
@@ -125,7 +125,7 @@
           <img src="assets/ui/step-drop.svg" width="48" height="48" alt="">
         </div>
         <h3>Drop in a model</h3>
-        <p>GLB, glTF, FBX or OBJ. Animations can be in the same file or in separate files, which is how Mixamo and many CC0 packs ship them.</p>
+        <p>GLB, glTF, FBX or OBJ. Animations can be in the same file or in separate files. GLB is the best-tested format.</p>
       </li>
       <li class="step">
         <div class="step__top">
@@ -141,7 +141,7 @@
           <img src="assets/ui/step-export.svg" width="48" height="48" alt="">
         </div>
         <h3>Export the sheet</h3>
-        <p>You get a uniform-grid PNG, a JSON file with the frame data and a GIF preview. Load the sheet in Phaser, PixiJS, Godot, Unity or any engine that reads a grid.</p>
+        <p>You get a uniform-grid PNG, a JSON file with the frame data and a GIF preview. Any engine that can slice a grid by cell size can use the sheet. Loading was tested in Phaser and PixiJS; the Help has import steps for Godot, Unity and GameMaker.</p>
       </li>
     </ol>
   </div>
@@ -166,7 +166,7 @@
       </li>
       <li class="feature">
         <img src="assets/ui/feat-clips.svg" width="40" height="40" alt="">
-        <div><h3>Animation clips</h3><p>Pick a clip and a frame rate. Clips from separate animation files are matched to the model, so a Mixamo to sprite sheet workflow needs no re-export.</p></div>
+        <div><h3>Animation clips</h3><p>Pick a clip and a frame rate. Clips from separate animation files are added to the model. Walk and run cycles stay in place, so the sprite does not leave its cell.</p></div>
       </li>
       <li class="feature">
         <img src="assets/ui/feat-cel.svg" width="40" height="40" alt="">
@@ -178,7 +178,7 @@
       </li>
       <li class="feature">
         <img src="assets/ui/feat-sheet.svg" width="40" height="40" alt="">
-        <div><h3>Sheet, JSON and GIF</h3><p>A uniform-grid PNG with a JSON description and a GIF preview. Pro adds Aseprite-style JSON, which Phaser and PixiJS read directly, and a ZIP of single frames.</p></div>
+        <div><h3>Sheet, JSON and GIF</h3><p>A uniform-grid PNG with a JSON description and a GIF preview. Pro adds Aseprite-style JSON, which Phaser and PixiJS load as an atlas, and a ZIP of single frames.</p></div>
       </li>
       <li class="feature">
         <img src="assets/ui/feat-normal.svg" width="40" height="40" alt="">
@@ -190,7 +190,7 @@
       </li>
       <li class="feature">
         <img src="assets/ui/feat-same.svg" width="40" height="40" alt="">
-        <div><h3>Same pixels on every machine</h3><p>The renderer is written in JavaScript and runs on the CPU. It needs no GPU. The same settings give the same pixels everywhere, so a sheet can be rebuilt later without drift.</p></div>
+        <div><h3>Same settings, same pixels</h3><p>The renderer is written in JavaScript and runs on the CPU. It needs no GPU and uses no random numbers, so a sheet can be rebuilt later from the saved settings. In our tests Chrome and Node.js wrote identical files; other browsers were not compared.</p></div>
       </li>
       <li class="feature">
         <img src="assets/ui/feat-cli.svg" width="40" height="40" alt="">
@@ -206,37 +206,35 @@
     <div class="section__head">
       <span class="eyebrow">Gallery</span>
       <h2 id="gallery-title">What comes out</h2>
-      <p>Six kinds of output the app produces.</p>
+      <p>Six kinds of output the app produces. Every picture is a real render of a CC0 sample model, enlarged by whole numbers.</p>
     </div>
-    <!-- All six images are schematic placeholders ("sample render pending"). Replace them with real renders
-         listed in assets/gallery/README.md, then delete the .note paragraph below. -->
+    <!-- All six images are real renders written by spritelathe/tools/make-store-assets.mjs; see assets/gallery/README.md. -->
     <div class="gallery">
       <figure>
-        <img src="assets/gallery/knight-walk-8dir.png" width="960" height="720" loading="lazy" alt="Layout of a walk cycle sprite sheet: a grid of 8 rows for directions and 8 columns for frames. Sample render pending.">
+        <img src="assets/gallery/knight-walk-8dir.png" width="960" height="720" loading="lazy" alt="A sprite sheet of a pixel-art knight walking: 8 rows, one per direction, by 8 columns of frames. Next to it one frame enlarged four times.">
         <figcaption><strong>Walk cycle, 8 directions</strong>8 directions by 8 frames at 64 px. Rows are directions, columns are frames.</figcaption>
       </figure>
       <figure>
-        <img src="assets/gallery/taxi-isometric-8dir.png" width="960" height="720" loading="lazy" alt="Layout of an isometric vehicle sheet: 8 cells, one for each direction. Sample render pending.">
+        <img src="assets/gallery/taxi-isometric-8dir.png" width="960" height="720" loading="lazy" alt="A yellow pixel-art taxi seen from 8 directions in a 4 by 2 grid, isometric view, with a ground shadow.">
         <figcaption><strong>Isometric vehicle</strong>A static model seen from 8 directions with the isometric camera.</figcaption>
       </figure>
       <figure>
-        <img src="assets/gallery/mage-palettes.png" width="960" height="720" loading="lazy" alt="Layout of a palette comparison: one frame in 6 cells, one per palette. Sample render pending.">
-        <figcaption><strong>One frame, six palettes</strong>PICO-8, Game Boy, DawnBringer 16, Endesga 32, Sweetie 16 and an auto-reduced palette.</figcaption>
+        <img src="assets/gallery/mage-palettes.png" width="960" height="720" loading="lazy" alt="The same pixel-art mage six times, each with a different palette: PICO-8, Game Boy, DawnBringer 16, Endesga 32, Sweetie 16 and 12 automatic colours.">
+        <figcaption><strong>One frame, six palettes</strong>PICO-8, Game Boy, DawnBringer 16, Endesga 32, Sweetie 16 and a palette reduced automatically to 12 colours.</figcaption>
       </figure>
       <figure>
-        <img src="assets/gallery/knight-style-steps.png" width="960" height="720" loading="lazy" alt="Layout of a style comparison: 4 cells showing flat render, cel bands, outline, then palette with dithering. Sample render pending.">
+        <img src="assets/gallery/knight-style-steps.png" width="960" height="720" loading="lazy" alt="The same knight frame four times: flat colour, with cel bands, with a 1 px outline, and reduced to 12 colours with ordered dithering.">
         <figcaption><strong>Style steps</strong>The same frame as a flat render, with cel bands, with an outline, then with palette and dithering.</figcaption>
       </figure>
       <figure>
-        <img src="assets/gallery/skeleton-normal-depth.png" width="960" height="720" loading="lazy" alt="Layout of three matching sheets stacked as rows: colour, normal map, depth map. Sample render pending.">
+        <img src="assets/gallery/skeleton-normal-depth.png" width="960" height="720" loading="lazy" alt="Three rows of six frames of a walking skeleton warrior: the colour sprites, their blue-violet normal map and their grey depth map.">
         <figcaption><strong>Colour, normal, depth</strong>Three sheets with the same grid for 2D lighting. Normal and depth maps are Pro.</figcaption>
       </figure>
       <figure>
-        <img src="assets/gallery/rogue-side-run.png" width="960" height="720" loading="lazy" alt="Layout of a side view run cycle: one row of 8 frames. Sample render pending.">
+        <img src="assets/gallery/rogue-side-run.png" width="960" height="720" loading="lazy" alt="A rogue running to the right, seen from the side: one row of 8 frames, and three of the frames enlarged below.">
         <figcaption><strong>Side view run cycle</strong>1 direction by 8 frames at 96 px for a platformer.</figcaption>
       </figure>
     </div>
-    <p class="note">These six tiles show the layout of each example. The sample renders are not published yet. To see real output now, open the free app and drop in a model.</p>
   </div>
 </section>
 
@@ -299,28 +297,26 @@
       <h2 id="agents-title">For build scripts and AI agents</h2>
       <ul>
         <li><strong>Command-line tool.</strong> Render sheets from a script or a CI job with Node.js. Keep the settings in your repository and rebuild the sprites when a model changes.</li>
-        <li><strong>MCP server.</strong> AI coding agents that speak the Model Context Protocol can call Spritelathe as a tool and write the sheet into your project.</li>
+        <li><strong>MCP server.</strong> AI coding agents that speak the Model Context Protocol can call Spritelathe as a tool and write the sheet into your project. It passes our automated protocol tests; it has not been tried with a real agent app yet.</li>
         <li><strong>Agent skill.</strong> A short instruction file that tells an agent which settings exist and how to choose them.</li>
-        <li><strong>Reproducible.</strong> The renderer is deterministic. The same model and settings give byte-identical pixels on a laptop and on a build server.</li>
+        <li><strong>Reproducible.</strong> The renderer uses no random numbers. In our tests the same model and settings gave byte-identical files in Chrome and in Node.js on Linux. Windows and macOS were not tested.</li>
       </ul>
     </div>
     <div>
-      <!-- [VERIFY] CLI command name, subcommand and flag names. Compare with src/cli/spritelathe.js --help before launch. -->
       <div class="code">
         <div class="code__head"><span>Command line</span><button class="sl-btn sl-btn--ghost sl-btn--sm" type="button" data-copy="code-cli">Copy</button></div>
-        <pre tabindex="0" aria-label="Command line example"><code id="code-cli">node spritelathe.js knight.glb \
-  --camera isometric --directions 8 \
-  --frame-size 64 --palette pico8 \
-  --out sprites/</code></pre>
+        <pre tabindex="0" aria-label="Command line example"><code id="code-cli">node spritelathe.mjs render knight.glb \
+  --camera topdown30 --directions 8 \
+  --size 64 --clips Walking_A \
+  --palette pico-8 --out sprites/</code></pre>
       </div>
-      <!-- [VERIFY] MCP server file name (mcp.js), its install path and the config key your MCP client expects. -->
       <div class="code">
         <div class="code__head"><span>MCP client config</span><button class="sl-btn sl-btn--ghost sl-btn--sm" type="button" data-copy="code-mcp">Copy</button></div>
         <pre tabindex="0" aria-label="MCP configuration example"><code id="code-mcp">{
   "mcpServers": {
     "spritelathe": {
       "command": "node",
-      "args": ["/path/to/spritelathe/mcp.js"]
+      "args": ["/path/to/spritelathe-mcp.mjs"]
     }
   }
 }</code></pre>
@@ -344,8 +340,8 @@
       <details>
         <summary>Which file formats can I use?</summary>
         <div>
-          <p>Input: GLB, glTF, FBX and OBJ. Animations can be in the model file or in separate files.</p>
-          <p>Output: a uniform-grid sprite sheet as PNG, a JSON file with frame data, and a GIF preview. Pro adds Aseprite-style JSON (read by Phaser and PixiJS), normal-map and depth-map sheets, and a ZIP with single frames.</p>
+          <p>Input: GLB, glTF, FBX and OBJ. Animations can be in the model file or in separate files. GLB is the best-tested format. Textures must be PNG or JPEG; Draco or meshopt compression and KTX2 textures are not supported.</p>
+          <p>Output: a uniform-grid sprite sheet as PNG, a JSON file with frame data, and a GIF preview. Pro adds Aseprite-style JSON (loads as an atlas in Phaser and PixiJS), normal-map and depth-map sheets, and a ZIP with single frames.</p>
         </div>
       </details>
       <details>
@@ -362,17 +358,19 @@
       </details>
       <details>
         <summary>What does the licence allow?</summary>
-        <!-- [VERIFY] Licence terms. Must match spritelathe/LICENSE.md once it exists (seats per purchase, redistribution). -->
-        <div><p>One purchase is a licence for one person, on any number of your own machines, including build servers you run. You may not redistribute or resell the app itself. Everything you export is yours without restriction from us. The purchase includes all 1.x updates.</p></div>
+        <div><p>You may use Spritelathe for private and commercial work, on all devices you use yourself, including build servers you run. You may read and change the source code that comes with Pro for your own use. You may not give copies to people outside your own team or company, publish changed versions, or resell it. Everything you export is yours without restriction from us. A Pro purchase includes all 1.x updates. The full text is in LICENSE.md in the download.</p></div>
       </details>
       <details>
         <summary>Does it need a graphics card?</summary>
-        <div><p>No. The renderer runs on the CPU in JavaScript. That is slower than a GPU for huge scenes and fast enough for sprite-sized frames. It is also why results are identical on every machine.</p></div>
+        <div><p>No. The renderer runs on the CPU in JavaScript. That is slower than a GPU for huge scenes and fast enough for sprite-sized frames. Large frames in many directions take longer, and the page can be slow to respond while a big sheet renders.</p></div>
       </details>
       <details>
         <summary>Does it work with Mixamo animations?</summary>
-        <!-- [VERIFY] Test with a current Mixamo FBX export (with skin and without skin) before launch. -->
-        <div><p>Yes. Load the character FBX, then add the animation FBX files. Each one becomes a clip you can pick. Spritelathe is not affiliated with Adobe or Mixamo.</p></div>
+        <div><p>FBX with separate animation files is supported, but it was not tested with Mixamo exports. Load the character FBX and the animation FBX files together; each animation file becomes a clip you can pick. Try your files in the free app before you buy. Spritelathe is not affiliated with Adobe or Mixamo.</p></div>
+      </details>
+      <details>
+        <summary>Which browsers and systems were tested?</summary>
+        <div><p>The app is tested in Chromium-based browsers (Chrome, Edge) on a desktop. Firefox, Safari and real phones were not tested yet. The command-line tool and the MCP server were tested with Node.js 22 on Linux; they are plain Node.js scripts and need Node.js 18 or newer.</p></div>
       </details>
     </div>
   </div>

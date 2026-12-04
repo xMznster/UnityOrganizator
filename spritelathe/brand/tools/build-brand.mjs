@@ -3,10 +3,13 @@
 //   node brand/tools/build-brand.mjs            (run from the spritelathe/ folder)
 //
 // Writes: brand/logo/*.svg, brand/icon/*, the copies the website uses under
-// web/spritelathe/assets/, the placeholder images for the landing page and
-// web/spritelathe/css/theme.css (a copy of src/app/theme.css).
-// Needs Playwright (Chromium) only for the PNG files. Pass --no-png to skip them,
-// --no-placeholders to keep existing hero / gallery / og PNG files untouched.
+// web/spritelathe/assets/ and web/spritelathe/css/theme.css (a copy of src/app/theme.css).
+// Needs Playwright (Chromium) only for the PNG files. Pass --no-png to skip them.
+//
+// The hero, social card and gallery images of the landing page are real renders made by
+// tools/make-store-assets.mjs. This script does not touch them. The old schematic
+// placeholders are only drawn with --placeholders, and then only into brand/placeholders/
+// (SVG and PNG); they are never written into the website.
 import { mkdirSync, writeFileSync, copyFileSync, existsSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -487,15 +490,15 @@ const jobs = [
   { svg: read(join(BRAND, 'icon/app-icon.svg')), file: join(BRAND, 'icon/app-icon-512.png'), width: 512, height: 512, transparent: true },
   { svg: read(join(BRAND, 'icon/maskable-icon.svg')), file: join(BRAND, 'icon/maskable-icon-512.png'), width: 512, height: 512 },
 ];
-if (!args.has('--no-placeholders')) {
+if (args.has('--placeholders')) {
   const ph = join(BRAND, 'placeholders');
   out(join(ph, 'hero.svg'), heroSvg());
   out(join(ph, 'og.svg'), ogSvg());
-  jobs.push({ svg: read(join(ph, 'hero.svg')), file: join(WEB, 'assets/hero.png'), width: 1200, height: 900, transparent: true });
-  jobs.push({ svg: read(join(ph, 'og.svg')), file: join(WEB, 'assets/og.png'), width: 1200, height: 630 });
+  jobs.push({ svg: read(join(ph, 'hero.svg')), file: join(ph, 'hero.png'), width: 1200, height: 900, transparent: true });
+  jobs.push({ svg: read(join(ph, 'og.svg')), file: join(ph, 'og.png'), width: 1200, height: 630 });
   for (const g of GALLERY) {
     out(join(ph, `gallery-${g.file}.svg`), gallerySvg(g));
-    jobs.push({ svg: read(join(ph, `gallery-${g.file}.svg`)), file: join(WEB, `assets/gallery/${g.file}.png`), width: 960, height: 720 });
+    jobs.push({ svg: read(join(ph, `gallery-${g.file}.svg`)), file: join(ph, `gallery-${g.file}.png`), width: 960, height: 720 });
   }
 }
 if (!args.has('--no-png')) await renderPngs(jobs);

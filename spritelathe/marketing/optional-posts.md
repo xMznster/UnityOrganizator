@@ -33,14 +33,14 @@ You drop in a GLB, glTF, FBX or OBJ file, pick a camera (side, top-down, isometr
 Some details:
 
 - It runs in the browser. Nothing is uploaded, no account.
-- The renderer is CPU-only JavaScript, so the same settings give the same pixels on every machine.
+- The renderer is CPU-only JavaScript with no random numbers, so the same settings give the same pixels each time.
 - No generative AI inside the tool. It only renders your model. The code itself was written with AI assistance, which I want to be open about.
 
 The browser version is free (frames up to 96 px, up to 8 directions). There is a paid offline version with larger frames, more directions, normal maps and a CLI.
 
 LINK
 
-I'm one person doing this as a hobby. If a model fails to load, tell me the format and where it came from, and I'll look at it.
+I'm one person doing this as a hobby. So far it is tested in Chromium-based browsers only. If a model fails to load, tell me the format and where it came from, and I'll look at it.
 ```
 
 ---
@@ -54,7 +54,7 @@ I made Spritelathe: it renders 3D models (GLB, FBX, OBJ) as pixel-art sprite she
 #gamedev #pixelart
 ```
 
-Attach one image: `store/screenshot-2.png`. Add alt text: `A pixel-art knight walk cycle in eight directions, rendered from a 3D model.`
+Attach one image: `store/screenshot-2.png`. Add alt text: `The Spritelathe app showing a pixel-art knight from eight directions, rendered from a 3D model.`
 
 ---
 

@@ -1,7 +1,7 @@
 # Spritelathe on itch.io: what to type in every field
 
 Work top to bottom. Text in code blocks is meant to be pasted as it is.
-`[VERIFY]` marks things nobody could confirm from itch.io's documentation or from the repository. Check each one on the real form.
+`[VERIFY]` marks things nobody could confirm from itch.io's documentation. Everything that depends on the repository (file names, what is in the zips, what was tested) was checked against the 1.0.0 build on 2026-12-04 and is no longer marked. Check each remaining `[VERIFY]` on the real form.
 
 Sources read on 2026-12-04: itch.io creator docs "Getting started", "Pricing", "Payments", "Getting indexed", "Quality guidelines", "HTML5", "Sales", "Access control", and the buyer page "How to access your purchase". The docs do not list every form label. Where a label below comes from memory of the form and not from the docs, it is marked.
 
@@ -98,17 +98,19 @@ Do not tick any option that gives the Pro file away as a demo. The checkbox "Thi
 
 ## 8. Uploads
 
-A project needs at least one upload. Build the two zips with the project's build and package scripts first. [VERIFY] the real file names in `spritelathe/dist/`; that folder was empty when this was written. The names below are placeholders.
+A project needs at least one upload. Build the two zips first (in `spritelathe/`): `node tools/build.mjs`, `node tools/build-cli.mjs`, `node tools/package.mjs`. Both files are then in `spritelathe/dist/`.
 
 | File | Display name | Flags |
 |---|---|---|
-| `spritelathe-web.zip` [VERIFY name] | `Spritelathe (free, browser)` | Tick "This file will be played in the browser". No platform flags. No price. |
-| `spritelathe-pro-1.0.0.zip` [VERIFY name] | `Spritelathe Pro 1.0.0 (offline app, CLI, MCP server)` | Minimum price `9.00`. Not a demo. Platforms: see below. |
+| `dist/spritelathe-web-1.0.0.zip` (about 1.1 MB, 17 files) | `Spritelathe (free, browser)` | Tick "This file will be played in the browser". No platform flags. No price. |
+| `dist/spritelathe-pro-1.0.0.zip` | `Spritelathe Pro 1.0.0 (offline app, CLI, MCP server)` | Minimum price `9.00`. Not a demo. Platforms: see below. |
+
+What is inside the Pro zip: `spritelathe.html` (the offline app), `cli/spritelathe.mjs`, `cli/spritelathe-mcp.mjs`, `agent/` (skill, MCP config example, AGENTS snippet), `README.md`, `GUIDE.md`, `LICENSE.md`, `THIRD-PARTY.md`, `samples/` (15 CC0 models with their licences) and `source/` (readable source code).
 
 Rules for the web build zip, from the HTML5 docs:
 
 - ZIP only. No rar, 7z or tar.gz.
-- Must contain a file called `index.html`. [VERIFY] it sits at the top level of the zip, not inside a subfolder.
+- Must contain a file called `index.html`. In `spritelathe-web-1.0.0.zip` it is at the top level (an automated test checks this).
 - At most 1,000 files after extraction, 500 MB in total, 200 MB per file, paths up to 240 characters.
 - Use relative paths only. Paths starting with `/` fail. File names are case sensitive.
 - Requests to other domains must use HTTPS. Spritelathe makes none.
@@ -118,8 +120,8 @@ Platforms for the Pro zip: itch.io's quality guidelines say to select a platform
 ## 9. Embed options
 
 - Embed mode: `Click to launch in fullscreen`. The app is a tool with panels and needs the whole window. No viewport size is needed in this mode.
-- If you prefer "Embed in page": width `1280`, height `720`, and tick "Fullscreen button". [VERIFY] the app is usable at 1280x720.
-- Mobile friendly: tick it only if you opened the app on a phone and could export a sheet. [VERIFY] Not tested by the author of this document. If unticked, phone visitors see a warning but can still try.
+- If you prefer "Embed in page": width `1280`, height `720`, and tick "Fullscreen button". The app was opened at 1280x720 (and at 960x600) in Chromium: no scrollbars, all main controls on screen. It was never run inside a real itch.io embed, so look at the page once after uploading.
+- Mobile friendly: leave it unticked for now. The phone layout was only checked in a desktop browser's phone emulation, not on a real phone. Tick it after you opened the app on a phone and could export a sheet. If unticked, phone visitors see a warning but can still try.
 - Orientation (only shown with Mobile friendly): `Landscape`. [VERIFY] the option exists; the HTML5 docs page does not mention it.
 - Scrollbars: leave off. The app does its own scrolling. [VERIFY] by looking at the embedded page.
 - "Automatically start on page load": leave off. The default is click to start.
@@ -128,16 +130,19 @@ Platforms for the Pro zip: itch.io's quality guidelines say to select a platform
 ## 10. Cover image and screenshots
 
 - Cover: `store/cover.png`, 630x500. The docs ask for a 315:250 ratio, minimum 315x250, and suggest 630x500. A cover is required for search indexing.
-- Screenshots: upload `store/screenshot-1.png` to `store/screenshot-5.png`. The docs recommend 3 to 5.
-- [VERIFY] these files exist. `spritelathe/store/` was empty when this was written.
+- Screenshots: upload `store/screenshot-1.png` to `store/screenshot-5.png` (each 1440x900). The docs recommend 3 to 5.
+- All files are in `spritelathe/store/`. They are made by `node tools/make-store-assets.mjs` from the real app and the CC0 sample models. Nothing in them is drawn by hand.
+- `store/demo.gif` (640x172, about 0.7 MB) shows five sample characters walking and turning through all 8 directions. Use it in the description or as an extra screenshot. [VERIFY] that the screenshot upload accepts an animated GIF; if not, put it into the description with the image button.
 
-Suggested order of screenshots:
+The screenshots, in upload order:
 
-1. The app with a model loaded and the sheet preview visible.
-2. One character in 8 directions as a finished sheet.
-3. The same model in four palettes.
-4. Isometric props (taxi, buildings).
-5. Colour sheet next to normal map and depth map (Pro).
+1. `screenshot-1.png`: the free app with the knight loaded and the enlarged preview.
+2. `screenshot-2.png`: the same knight in all 8 directions.
+3. `screenshot-3.png`: the rendered sheet (8 directions by 9 frames) with its PNG, JSON and GIF downloads.
+4. `screenshot-4.png`: the mage with the PICO-8 style and the palette list open.
+5. `screenshot-5.png`: Pro, opened from the file, after a batch of four models.
+
+More pictures for the description, if you want them, are the six gallery images of the landing page in `web/spritelathe/assets/gallery/` (960x720): walk cycle sheet, isometric taxi, six palettes, style steps, normal and depth maps, side view run cycle.
 
 ## 11. Description
 
@@ -231,35 +236,35 @@ Images: the `img` tags below are slots. The file paths will not load on itch.io.
 Table: if the editor drops the table, use the list version given right after the HTML.
 
 ```html
-<p><img src="store/screenshot-1.png" alt="Spritelathe with a knight model loaded and the sprite sheet preview next to it"></p>
+<p><img src="store/screenshot-1.png" alt="The Spritelathe app with a knight model loaded: style presets on the left, the enlarged pixel-art preview in the middle, settings on the right"></p>
 
 <p><strong>Spritelathe turns 3D models into pixel-art sprite sheets.</strong> Drop in a model, pick a camera and a number of directions, choose a style, and export a sheet your 2D engine can read.</p>
 
-<p>It is for 2D game developers who can find or make a 3D model faster than they can draw eight directions by hand. It works with any engine, because the output is a plain PNG grid plus JSON.</p>
+<p>It is for 2D game developers who can find or make a 3D model faster than they can draw eight directions by hand. It works with any engine that can slice a grid, because the output is a plain PNG grid plus JSON.</p>
 
 <p>The free version runs on this page. Nothing is uploaded. There is no account.</p>
 
 <h2>What it does</h2>
 <ul>
-<li><strong>Input:</strong> GLB, glTF, FBX or OBJ. Animations can come from separate files, for example Mixamo clips.</li>
+<li><strong>Input:</strong> GLB, glTF, FBX or OBJ. Animations can come from separate files. GLB is the best-tested format.</li>
 <li><strong>Camera:</strong> side, top-down, isometric or top view. 1, 4, 8, 16 or 32 directions.</li>
 <li><strong>Animation:</strong> pick clips and a frame rate.</li>
 <li><strong>Style:</strong> cel shading bands, 1 px outlines, ordered dithering, colour adjustments, ground shadow.</li>
 <li><strong>Palettes:</strong> PICO-8, Game Boy, DawnBringer, Endesga, Sweetie 16, your own palette, or automatic colour reduction.</li>
-<li><strong>Output:</strong> a uniform-grid sprite sheet as PNG with a JSON description, and a GIF preview. Pro adds normal and depth maps, single frames as ZIP, and Aseprite-style JSON that Phaser and PixiJS read.</li>
+<li><strong>Output:</strong> a uniform-grid sprite sheet as PNG with a JSON description, and a GIF preview. Pro adds normal and depth maps, single frames as ZIP, and Aseprite-style JSON that Phaser and PixiJS load as an atlas.</li>
 </ul>
 
-<p><img src="store/screenshot-2.png" alt="A walk cycle rendered in eight directions as one sprite sheet"></p>
+<p><img src="store/screenshot-2.png" alt="The same knight shown from eight directions at once"></p>
 
 <h2>How it works</h2>
 <ul>
 <li>It runs in your browser. Your models stay on your computer.</li>
-<li>The renderer is a software renderer written in JavaScript. It does not use the GPU. The same model and settings give the same pixels on every machine.</li>
+<li>The renderer is a software renderer written in JavaScript. It does not use the GPU and uses no random numbers. The same model and settings give the same pixels each time. In my tests Chrome and the command-line tool wrote identical files.</li>
 <li>There is no generative AI in the tool. Sprites are rendered from the model you load.</li>
 <li>Pro also includes a command-line tool and an MCP server, so build scripts and AI coding agents can render sheets without the app.</li>
 </ul>
 
-<p><img src="store/screenshot-3.png" alt="The same character rendered with four different palettes"></p>
+<p><img src="store/screenshot-3.png" alt="A finished sprite sheet of the knight walk cycle, 8 directions by 9 frames, with download buttons for PNG, JSON and GIF"></p>
 
 <h2>Free and Pro</h2>
 <table>
@@ -279,13 +284,13 @@ Table: if the editor drops the table, use the list version given right after the
 
 <p>Sprites made with the free version are yours and can be used in commercial games. There is no watermark.</p>
 
-<p><img src="store/screenshot-4.png" alt="Isometric props rendered from 3D models: a taxi and three buildings"></p>
+<p><img src="store/screenshot-4.png" alt="A mage model in the PICO-8 style, eight directions, with the list of palettes open"></p>
 
 <h2>Requirements</h2>
 <ul>
-<li>A current desktop browser: Chrome, Edge, Firefox or Safari.</li>
+<li>A current desktop browser. Tested in Chromium-based browsers (Chrome, Edge). Firefox, Safari and phones were not tested yet.</li>
 <li>No graphics card is needed. Large frames and many directions take longer, because rendering runs on the CPU.</li>
-<li>For the command-line tool and the MCP server (Pro): Node.js 18 or newer.</li>
+<li>For the command-line tool and the MCP server (Pro): Node.js 18 or newer (tested with Node.js 22 on Linux).</li>
 <li>A 3D model you are allowed to use. Sample models are included.</li>
 </ul>
 
@@ -294,15 +299,15 @@ Table: if the editor drops the table, use the list version given right after the
 <li>Download the Pro zip from this page after buying.</li>
 <li>Unzip it anywhere.</li>
 <li>Open <code>spritelathe.html</code> in your browser. That is the whole app. It works without an internet connection.</li>
-<li>For the command-line tool, install Node.js 18 or newer. The <code>README</code> in the zip lists the commands and the MCP server setup.</li>
+<li>For the command-line tool, install Node.js 18 or newer. <code>README.md</code> in the zip lists the commands and the MCP server setup.</li>
 </ul>
 
-<p><img src="store/screenshot-5.png" alt="A colour sprite sheet next to its normal map and depth map"></p>
+<p><img src="store/screenshot-5.png" alt="Spritelathe Pro after a batch render of four models, with the download button for the batch ZIP"></p>
 
 <h2>Licence, in short</h2>
 <ul>
 <li>You may use Spritelathe, and everything you make with it, in commercial projects. No attribution is needed.</li>
-<li>You may read and change the source code for your own use.</li>
+<li>You may read and change the source code for your own use. It is in the Pro download.</li>
 <li>You may not redistribute, resell or publish Spritelathe or changed versions of it.</li>
 <li>The licences of your 3D models still apply to the sprites you render from them. Check them.</li>
 <li>The included sample models are CC0. The full text is in <code>LICENSE.md</code> in the download.</li>
@@ -315,7 +320,7 @@ Table: if the editor drops the table, use the list version given right after the
 <p>Questions and bug reports: please use the comments on this page. Spritelathe is made by one person in their spare time, so answers can take a few days. For payment and download problems, itch.io support is faster: <code>https://itch.io/support</code></p>
 ```
 
-[VERIFY] in the HTML above: the file name `spritelathe.html` and a `README` inside the Pro zip; the browser list (which browsers were actually tested); that sample models are included in both versions; that the free version adds no watermark; that the Pro app makes no network requests.
+Checked for the HTML above on 2026-12-04: the Pro zip contains `spritelathe.html` and `README.md`; only Chromium-based browsers were tested, and the text says so; sample models are included in both versions (7 in the free app, 4 inside the Pro app, 15 in the Pro zip's `samples/` folder); the free version adds no watermark; the Pro app makes no network requests (tested from a local file with the network blocked).
 
 ### Free and Pro as a list (use if the table does not survive)
 
