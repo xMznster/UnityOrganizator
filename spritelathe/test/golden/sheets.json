@@ -1,0 +1,26 @@
+{
+  "robot-idle-4dir-48": {
+    "sheets": "365f3974b702085e616d34b013d4183ca0d8c65a5e3bdaf43d631028a33c879e",
+    "normal": null,
+    "depth": null,
+    "palette": "#050507#0c0b0b#121215#171209#20160a#19191c#281d0d#222022#262325#2d2212#2a2c2d#3c2911#362c20#312e30#4b3718#3f3d3a#51401b#42474d#6f4e1e#5b5755#8c6929#737574#d09434#aaa594"
+  },
+  "knight-walk-8dir-2f": {
+    "sheets": "9a838378eb70be4a90922c9fdbce5ced89790844f147f4d026338a96a2b92b7a",
+    "normal": null,
+    "depth": null,
+    "palette": "#121015#2f0c12#212126#52131a#2f3239#3b424a#821d25#653f33#4f565c#8a4837#a43038#5d666c#cf2328#6d7677#a16247#7b8380#e54241#88908b#ab8b75#f25c58#929a95#9ca6a1#adb7b1#fbc69b"
+  },
+  "cube-turntable-iso": {
+    "sheets": "431e7c92705e5ba310f96899ac970bfb9bc53c2bba5b8d84eb24a3046faff6b8",
+    "normal": "14ca88d67bf897c4b932a63952b36da92a8ccc488896b9c15180faa2f7c92d62",
+    "depth": "d744329e3c8630d9d5f29cb24c09f570a3ae288378cd797110bfe9967752f7ca",
+    "palette": "#1c0a0b#081124#220b0b#0a1324#2d1010#0d1a32#262012#0f2040#13243e#401613#372f18#602523#1c3d6f#483d1f#23446f#772922#2e5e9b#9c3931#857337#4281c1#df4e3c#f9db60"
+  },
+  "robot-walk-gameboy-dither": {
+    "sheets": "4c9b4fe020b8e8eca795730eb5d59320b57b18cf140de69239d7d1bc88c3002b",
+    "normal": null,
+    "depth": null,
+    "palette": "#081820#346856#88c070#e0f8d0"
+  }
+}

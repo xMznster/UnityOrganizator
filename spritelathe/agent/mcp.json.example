@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "spritelathe": {
+      "command": "node",
+      "args": ["/path/to/spritelathe-mcp.mjs"]
+    }
+  }
+}

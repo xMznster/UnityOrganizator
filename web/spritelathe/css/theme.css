@@ -1,0 +1,293 @@
+/* Spritelathe theme: design tokens and base components.
+   Framework-free. Dark only. System fonts only (nothing is loaded from a network).
+   Class prefix: sl-. Tokens: --sl-*. Documented in brand/BRAND.md.
+   The landing page uses a copy of this file (web/spritelathe/css/theme.css),
+   written by brand/tools/build-brand.mjs. Edit this file, not the copy. */
+
+/* ---------- tokens ---------- */
+:root {
+  color-scheme: dark;
+
+  /* surfaces, from the page background up */
+  --sl-bg-sunken: #090b0e;
+  --sl-bg: #0d0f13;
+  --sl-surface: #14181f;
+  --sl-surface-2: #1b2029;
+  --sl-surface-3: #242a35;
+  --sl-surface-hover: #2d3441;
+  --sl-border: #2b323e;
+  --sl-border-strong: #3d4655;
+
+  /* text */
+  --sl-text: #eceae4;
+  --sl-text-2: #a9b0bd;
+  --sl-text-3: #8a93a3;
+
+  /* the one accent: Spark amber */
+  --sl-accent: #ffb238;
+  --sl-accent-hover: #ffc764;
+  --sl-accent-press: #b8700f;
+  --sl-accent-ink: #1b1204;
+  --sl-accent-soft: rgba(255, 178, 56, 0.12);
+  --sl-accent-line: rgba(255, 178, 56, 0.45);
+
+  /* support colours: focus ring and states only */
+  --sl-focus: #5cc8ff;
+  --sl-info: #5cc8ff;
+  --sl-ok: #6bd98c;
+  --sl-warn: #ffd84d;
+  --sl-danger: #ff6b5e;
+
+  /* transparency checkerboard */
+  --sl-checker-a: #1d222b;
+  --sl-checker-b: #252b36;
+  --sl-checker-size: 8px;
+
+  /* type */
+  --sl-font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif;
+  --sl-font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Cascadia Mono", "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --sl-fs-xs: 0.75rem;    /* 12 */
+  --sl-fs-sm: 0.8125rem;  /* 13 */
+  --sl-fs-md: 0.875rem;   /* 14  app body */
+  --sl-fs-lg: 1rem;       /* 16  page body */
+  --sl-fs-xl: 1.25rem;    /* 20 */
+  --sl-fs-2xl: 1.625rem;  /* 26 */
+  --sl-fs-3xl: 2.25rem;   /* 36 */
+  --sl-fs-4xl: 3.25rem;   /* 52 */
+  --sl-lh-tight: 1.15;
+  --sl-lh: 1.5;
+
+  /* spacing: 4 px grid */
+  --sl-sp-1: 4px;
+  --sl-sp-2: 8px;
+  --sl-sp-3: 12px;
+  --sl-sp-4: 16px;
+  --sl-sp-5: 24px;
+  --sl-sp-6: 32px;
+  --sl-sp-7: 48px;
+  --sl-sp-8: 64px;
+  --sl-sp-9: 96px;
+
+  /* shape: nearly square corners, hard pixel ledges instead of soft glows */
+  --sl-r-1: 2px;
+  --sl-r-2: 4px;
+  --sl-r-3: 8px;
+  --sl-shadow-ledge: 0 2px 0 #07080b;
+  --sl-shadow-accent: 0 3px 0 var(--sl-accent-press);
+  --sl-shadow-pop: 0 10px 30px rgba(0, 0, 0, 0.55), 0 0 0 1px var(--sl-border);
+
+  --sl-control-h: 34px;
+  --sl-speed: 120ms;
+}
+
+/* ---------- base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scrollbar-color: var(--sl-border-strong) var(--sl-bg); }
+body {
+  margin: 0;
+  background: var(--sl-bg);
+  color: var(--sl-text);
+  font: var(--sl-fs-md) / var(--sl-lh) var(--sl-font);
+  -webkit-font-smoothing: antialiased;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+a { color: var(--sl-accent); text-underline-offset: 0.18em; }
+a:hover { color: var(--sl-accent-hover); }
+:focus-visible { outline: 2px solid var(--sl-focus); outline-offset: 2px; }
+::selection { background: var(--sl-accent); color: var(--sl-accent-ink); }
+[hidden] { display: none !important; }
+
+/* ---------- buttons ---------- */
+.sl-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--sl-sp-2);
+  min-height: var(--sl-control-h); padding: 0 14px;
+  border: 1px solid var(--sl-border-strong); border-radius: var(--sl-r-1);
+  background: var(--sl-surface-3); color: var(--sl-text);
+  font: 600 var(--sl-fs-md) / 1.2 var(--sl-font); text-decoration: none; white-space: nowrap;
+  box-shadow: var(--sl-shadow-ledge); cursor: pointer; user-select: none;
+  transition: background-color var(--sl-speed), border-color var(--sl-speed), transform 60ms;
+}
+.sl-btn:hover { background: var(--sl-surface-hover); color: var(--sl-text); }
+.sl-btn:active { transform: translateY(2px); box-shadow: none; }
+.sl-btn--primary { background: var(--sl-accent); border-color: var(--sl-accent); color: var(--sl-accent-ink); box-shadow: var(--sl-shadow-accent); }
+.sl-btn--primary:hover { background: var(--sl-accent-hover); border-color: var(--sl-accent-hover); color: var(--sl-accent-ink); }
+.sl-btn--outline { background: transparent; border-color: var(--sl-accent-line); color: var(--sl-accent); box-shadow: none; }
+.sl-btn--outline:hover { background: var(--sl-accent-soft); border-color: var(--sl-accent); color: var(--sl-accent-hover); }
+.sl-btn--ghost { background: transparent; border-color: transparent; box-shadow: none; color: var(--sl-text-2); }
+.sl-btn--ghost:hover { background: var(--sl-surface-2); }
+.sl-btn--danger { border-color: var(--sl-danger); color: var(--sl-danger); background: transparent; box-shadow: none; }
+.sl-btn--danger:hover { background: rgba(255, 107, 94, 0.12); color: var(--sl-danger); }
+.sl-btn--sm { min-height: 26px; padding: 0 10px; font-size: var(--sl-fs-sm); }
+.sl-btn--lg { min-height: 48px; padding: 0 22px; font-size: var(--sl-fs-lg); }
+.sl-btn--icon { width: var(--sl-control-h); padding: 0; }
+.sl-btn--block { display: flex; width: 100%; }
+.sl-btn:disabled, .sl-btn[aria-disabled="true"], .sl-btn.is-disabled {
+  opacity: 0.6; cursor: not-allowed; box-shadow: none; transform: none; pointer-events: none;
+}
+
+/* ---------- form controls ---------- */
+.sl-input, .sl-select, .sl-textarea {
+  width: 100%; min-height: var(--sl-control-h); padding: 0 10px;
+  background: var(--sl-bg-sunken); color: var(--sl-text);
+  border: 1px solid var(--sl-border-strong); border-radius: var(--sl-r-1);
+  transition: border-color var(--sl-speed);
+}
+.sl-textarea { padding: 8px 10px; min-height: 80px; resize: vertical; line-height: var(--sl-lh); }
+.sl-input:hover, .sl-select:hover, .sl-textarea:hover { border-color: var(--sl-text-3); }
+.sl-input:focus, .sl-select:focus, .sl-textarea:focus { border-color: var(--sl-accent); }
+.sl-input::placeholder, .sl-textarea::placeholder { color: var(--sl-text-3); }
+.sl-input:disabled, .sl-select:disabled, .sl-textarea:disabled { opacity: 0.55; cursor: not-allowed; }
+.sl-input[aria-invalid="true"] { border-color: var(--sl-danger); }
+.sl-input--num { width: 72px; text-align: right; font-family: var(--sl-font-mono); font-variant-numeric: tabular-nums; }
+.sl-select {
+  appearance: none; -webkit-appearance: none; padding-right: 30px; cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, var(--sl-text-2) 50%), linear-gradient(135deg, var(--sl-text-2) 50%, transparent 50%);
+  background-position: calc(100% - 16px) 50%, calc(100% - 11px) 50%;
+  background-size: 5px 5px; background-repeat: no-repeat;
+}
+
+/* slider: set --sl-fill (0% to 100%) from script to colour the left part of the track */
+.sl-range { appearance: none; -webkit-appearance: none; width: 100%; height: 22px; margin: 0; background: transparent; cursor: pointer; }
+.sl-range::-webkit-slider-runnable-track {
+  height: 4px; background: linear-gradient(to right, var(--sl-accent) var(--sl-fill, 0%), var(--sl-border-strong) var(--sl-fill, 0%));
+}
+.sl-range::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 10px; height: 18px; margin-top: -7px;
+  background: var(--sl-text); border: 0; border-radius: 1px; box-shadow: 0 0 0 2px var(--sl-bg);
+}
+.sl-range::-moz-range-track { height: 4px; background: var(--sl-border-strong); }
+.sl-range::-moz-range-progress { height: 4px; background: var(--sl-accent); }
+.sl-range::-moz-range-thumb { width: 10px; height: 18px; background: var(--sl-text); border: 0; border-radius: 1px; box-shadow: 0 0 0 2px var(--sl-bg); }
+.sl-range:hover::-webkit-slider-thumb, .sl-range:focus-visible::-webkit-slider-thumb { background: var(--sl-accent); }
+.sl-range:hover::-moz-range-thumb, .sl-range:focus-visible::-moz-range-thumb { background: var(--sl-accent); }
+.sl-range:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* checkbox, radio, switch */
+.sl-check { display: inline-flex; align-items: center; gap: var(--sl-sp-2); cursor: pointer; }
+.sl-check input { width: 16px; height: 16px; margin: 0; accent-color: var(--sl-accent); }
+.sl-switch {
+  appearance: none; -webkit-appearance: none; position: relative; flex: none;
+  width: 34px; height: 18px; margin: 0; background: var(--sl-border-strong);
+  border-radius: var(--sl-r-1); cursor: pointer; transition: background-color var(--sl-speed);
+}
+.sl-switch::before {
+  content: ""; position: absolute; top: 3px; left: 3px; width: 12px; height: 12px;
+  background: var(--sl-text); border-radius: 1px; transition: transform var(--sl-speed);
+}
+.sl-switch:checked { background: var(--sl-accent); }
+.sl-switch:checked::before { transform: translateX(16px); background: var(--sl-accent-ink); }
+
+/* label + control + value on one line; stacks when the container is narrow */
+.sl-field { display: grid; gap: var(--sl-sp-1); }
+.sl-label { font-size: var(--sl-fs-sm); font-weight: 600; color: var(--sl-text-2); }
+.sl-help { font-size: var(--sl-fs-xs); color: var(--sl-text-3); }
+.sl-row { display: grid; grid-template-columns: minmax(84px, 36%) minmax(0, 1fr) auto; align-items: center; gap: var(--sl-sp-2); min-height: var(--sl-control-h); }
+.sl-value { min-width: 3ch; text-align: right; font: var(--sl-fs-sm) var(--sl-font-mono); font-variant-numeric: tabular-nums; color: var(--sl-text-2); }
+
+/* segmented control: buttons with aria-pressed, or radios followed by a span */
+.sl-seg { display: inline-flex; padding: 2px; gap: 2px; background: var(--sl-bg-sunken); border: 1px solid var(--sl-border-strong); border-radius: var(--sl-r-1); }
+.sl-seg__item, .sl-seg > label > span {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 28px; padding: 0 10px;
+  border: 0; border-radius: 1px; background: transparent; color: var(--sl-text-2);
+  font-size: var(--sl-fs-sm); font-weight: 600; cursor: pointer;
+}
+.sl-seg > label > input { position: absolute; opacity: 0; pointer-events: none; }
+.sl-seg__item:hover, .sl-seg > label:hover > span { color: var(--sl-text); }
+.sl-seg__item[aria-pressed="true"], .sl-seg__item.is-active, .sl-seg > label > input:checked + span { background: var(--sl-accent); color: var(--sl-accent-ink); }
+.sl-seg > label > input:focus-visible + span { outline: 2px solid var(--sl-focus); outline-offset: 2px; }
+
+/* ---------- tabs ---------- */
+.sl-tabs { display: flex; gap: var(--sl-sp-1); border-bottom: 1px solid var(--sl-border); overflow-x: auto; }
+.sl-tab {
+  padding: 9px 12px; margin-bottom: -1px; background: none; border: 0; border-bottom: 2px solid transparent;
+  color: var(--sl-text-2); font-size: var(--sl-fs-sm); font-weight: 600; white-space: nowrap; cursor: pointer;
+}
+.sl-tab:hover { color: var(--sl-text); }
+.sl-tab[aria-selected="true"], .sl-tab.is-active { color: var(--sl-text); border-bottom-color: var(--sl-accent); }
+
+/* ---------- panels ---------- */
+.sl-panel { background: var(--sl-surface); border: 1px solid var(--sl-border); border-radius: var(--sl-r-2); }
+.sl-panel__head {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--sl-sp-2);
+  min-height: 36px; padding: 0 var(--sl-sp-3); border-bottom: 1px solid var(--sl-border);
+  font: 700 var(--sl-fs-xs) / 1 var(--sl-font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--sl-text-2);
+}
+.sl-panel__body { display: grid; gap: var(--sl-sp-2); padding: var(--sl-sp-3); }
+.sl-divider { height: 1px; margin: var(--sl-sp-2) 0; background: var(--sl-border); border: 0; }
+
+/* ---------- badges ---------- */
+.sl-badge {
+  display: inline-flex; align-items: center; height: 20px; padding: 0 6px;
+  border: 1px solid var(--sl-border-strong); border-radius: var(--sl-r-1);
+  background: var(--sl-surface-3); color: var(--sl-text-2);
+  font: 700 0.6875rem / 1 var(--sl-font-mono); letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap;
+}
+.sl-badge--accent { background: var(--sl-accent); border-color: var(--sl-accent); color: var(--sl-accent-ink); }
+.sl-badge--pro { background: var(--sl-accent-soft); border-color: var(--sl-accent-line); color: var(--sl-accent); }
+.sl-badge--ok { border-color: var(--sl-ok); color: var(--sl-ok); background: transparent; }
+.sl-badge--warn { border-color: var(--sl-warn); color: var(--sl-warn); background: transparent; }
+.sl-badge--danger { border-color: var(--sl-danger); color: var(--sl-danger); background: transparent; }
+.sl-badge--info { border-color: var(--sl-info); color: var(--sl-info); background: transparent; }
+
+/* ---------- tooltips ---------- */
+/* CSS only: <button data-tip="Text">. For rich content use .sl-tooltip and place it from script. */
+[data-tip] { position: relative; }
+[data-tip]::after, .sl-tooltip {
+  z-index: 900; padding: 6px 8px; max-width: 260px; width: max-content;
+  background: var(--sl-text); color: var(--sl-bg); border-radius: var(--sl-r-1);
+  font: 500 var(--sl-fs-xs) / 1.35 var(--sl-font); letter-spacing: 0; text-transform: none; white-space: normal; text-align: left;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5); pointer-events: none;
+}
+[data-tip]::after {
+  content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + 6px);
+  transform: translateX(-50%); opacity: 0; visibility: hidden; transition: opacity var(--sl-speed) 250ms, visibility 0s 250ms;
+}
+[data-tip]:hover::after, [data-tip]:focus-visible::after { opacity: 1; visibility: visible; }
+[data-tip][data-tip-pos="bottom"]::after { bottom: auto; top: calc(100% + 6px); }
+.sl-tooltip { position: fixed; }
+
+/* ---------- toasts ---------- */
+.sl-toasts { position: fixed; right: var(--sl-sp-4); bottom: var(--sl-sp-4); z-index: 1000; display: grid; gap: var(--sl-sp-2); max-width: min(380px, calc(100vw - 32px)); }
+.sl-toast {
+  display: flex; align-items: flex-start; gap: var(--sl-sp-2); padding: 10px 12px;
+  background: var(--sl-surface-3); border: 1px solid var(--sl-border-strong); border-left: 4px solid var(--sl-accent);
+  border-radius: var(--sl-r-1); box-shadow: var(--sl-shadow-pop); font-size: var(--sl-fs-sm);
+  animation: sl-toast-in 160ms ease-out;
+}
+.sl-toast--ok { border-left-color: var(--sl-ok); }
+.sl-toast--warn { border-left-color: var(--sl-warn); }
+.sl-toast--danger { border-left-color: var(--sl-danger); }
+@keyframes sl-toast-in { from { opacity: 0; transform: translateY(8px); } }
+
+/* ---------- progress, drop zone, code ---------- */
+.sl-progress { appearance: none; -webkit-appearance: none; display: block; width: 100%; height: 6px; border: 0; background: var(--sl-border); }
+.sl-progress::-webkit-progress-bar { background: var(--sl-border); }
+.sl-progress::-webkit-progress-value { background: var(--sl-accent); }
+.sl-progress::-moz-progress-bar { background: var(--sl-accent); }
+.sl-drop {
+  display: grid; place-items: center; gap: var(--sl-sp-2); padding: var(--sl-sp-6) var(--sl-sp-4); text-align: center;
+  border: 2px dashed var(--sl-border-strong); border-radius: var(--sl-r-2); color: var(--sl-text-2);
+  transition: border-color var(--sl-speed), background-color var(--sl-speed);
+}
+.sl-drop.is-over { border-color: var(--sl-accent); background: var(--sl-accent-soft); color: var(--sl-text); }
+.sl-kbd, .sl-code { font: 0.9em var(--sl-font-mono); background: var(--sl-bg-sunken); border: 1px solid var(--sl-border); border-radius: var(--sl-r-1); padding: 0.1em 0.4em; }
+.sl-kbd { border-bottom-width: 2px; color: var(--sl-text-2); }
+
+/* ---------- helpers ---------- */
+/* Sprite previews: keep pixels square when an image or canvas is scaled up. */
+.sl-pixelated { image-rendering: -moz-crisp-edges; image-rendering: crisp-edges; image-rendering: pixelated; -ms-interpolation-mode: nearest-neighbor; }
+/* Transparency checkerboard. Change --sl-checker-size on the element to match the zoom. */
+.sl-checker {
+  background-color: var(--sl-checker-a);
+  background-image: conic-gradient(var(--sl-checker-b) 25%, transparent 0 50%, var(--sl-checker-b) 0 75%, transparent 0);
+  background-size: calc(var(--sl-checker-size) * 2) calc(var(--sl-checker-size) * 2);
+}
+.sl-mono { font-family: var(--sl-font-mono); font-variant-numeric: tabular-nums; }
+.sl-muted { color: var(--sl-text-2); }
+.sl-stack { display: grid; gap: var(--sl-sp-3); }
+.sl-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sl-sp-2); }
+.sl-sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

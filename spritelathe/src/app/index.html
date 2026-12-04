@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{TITLE}}</title>
+<meta name="description" content="Turn 3D models into pixel-art sprite sheets. Runs in your browser; nothing is uploaded.">
+<meta name="theme-color" content="#0d0f13">
+<meta name="color-scheme" content="dark">
+{{HEAD}}
+</head>
+<body class="app" data-tier="{{TIER}}">
+<a class="skip" href="#stage">Skip to preview</a>
+
+<header class="topbar">
+  <a class="topbar__brand" {{BRAND_HREF}} aria-label="Spritelathe">{{LOCKUP}}</a>
+  <span class="sl-badge {{TIER_BADGE_CLASS}} topbar__tier">{{TIER_LABEL}}</span>
+  <div class="topbar__model" id="model-summary" aria-live="polite"></div>
+  <div class="topbar__actions">
+    <button class="sl-btn sl-btn--primary" type="button" id="btn-open">
+      <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3h5l2 2h7v9H1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      <span>Open model</span>
+    </button>
+    <button class="sl-btn sl-btn--ghost" type="button" id="btn-help" aria-haspopup="dialog">Help</button>
+    <button class="sl-btn sl-btn--outline" type="button" id="btn-pro" aria-haspopup="dialog" hidden>Get Pro</button>
+  </div>
+  <input class="sl-sr-only" type="file" id="file-input" multiple tabindex="-1" aria-label="Open model files">
+</header>
+
+<main class="layout" id="layout" data-tab="style">
+  <section class="stage" id="stage" aria-label="Preview" tabindex="-1">
+    <div class="stage__bar">
+      <div class="sl-seg" role="group" aria-label="View">
+        <button class="sl-seg__item" type="button" data-view="single" aria-pressed="true">Preview</button>
+        <button class="sl-seg__item" type="button" data-view="all" aria-pressed="false">All directions</button>
+        <button class="sl-seg__item" type="button" data-view="sheet" aria-pressed="false">Sheet</button>
+      </div>
+      <div class="stage__info sl-mono" id="stage-info" aria-live="off"></div>
+      <div class="stage__zoom" role="group" aria-label="Zoom">
+        <button class="sl-btn sl-btn--ghost sl-btn--icon" type="button" id="zoom-out" aria-label="Zoom out">&minus;</button>
+        <button class="sl-btn sl-btn--ghost stage__zoomlabel sl-mono" type="button" id="zoom-fit" aria-label="Zoom to fit" title="Zoom to fit">Fit</button>
+        <button class="sl-btn sl-btn--ghost sl-btn--icon" type="button" id="zoom-in" aria-label="Zoom in">+</button>
+      </div>
+    </div>
+
+    <div class="stage__view" id="stage-view" data-bg="checker">
+      <div class="stage__canvaswrap" id="preview-wrap">
+        <canvas class="sl-pixelated stage__canvas" id="preview-canvas" width="64" height="64" role="img" aria-label="Animated sprite preview"></canvas>
+        <div class="stage__cells" id="preview-cells" hidden></div>
+      </div>
+      <div class="sheetview" id="sheet-view" hidden>
+        <div class="sheetview__scroll" id="sheet-scroll" tabindex="0" aria-label="Sprite sheet. Drag to pan.">
+          <canvas class="sl-pixelated" id="sheet-canvas" width="1" height="1" role="img" aria-label="Rendered sprite sheet"></canvas>
+        </div>
+        <div class="sheetview__empty" id="sheet-empty">
+          <p>No sheet yet. Render it to see every frame laid out.</p>
+          <button class="sl-btn sl-btn--primary" type="button" data-action="render">Render sheet</button>
+        </div>
+      </div>
+      <div class="stage__busy" id="stage-busy" hidden><span class="spinner" aria-hidden="true"></span><span id="stage-busy-text">Loading model</span></div>
+    </div>
+
+    <div class="stage__controls" id="stage-controls">
+      <button class="sl-btn sl-btn--icon" type="button" id="btn-play" aria-label="Pause" aria-pressed="true">
+        <svg class="ico ico--pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z" fill="currentColor"/></svg>
+        <svg class="ico ico--play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z" fill="currentColor"/></svg>
+      </button>
+      <label class="ctl ctl--clip" id="clip-picker" hidden>
+        <span class="sl-sr-only">Clip shown in the preview</span>
+        <select class="sl-select" id="preview-clip"></select>
+      </label>
+      <div class="ctl ctl--dir" role="group" aria-label="Direction">
+        <button class="sl-btn sl-btn--icon" type="button" id="dir-prev" aria-label="Previous direction">
+          <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        </button>
+        <label><span class="sl-sr-only">Direction</span><select class="sl-select sl-mono" id="dir-select"></select></label>
+        <button class="sl-btn sl-btn--icon" type="button" id="dir-next" aria-label="Next direction">
+          <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        </button>
+      </div>
+      <div class="ctl ctl--sheet" id="sheet-picker" hidden>
+        <label><span class="sl-sr-only">Sheet</span><select class="sl-select" id="sheet-select"></select></label>
+      </div>
+      <div class="ctl ctl--bg" role="group" aria-label="Preview background">
+        <button class="bgbtn bgbtn--checker" type="button" data-bg="checker" aria-pressed="true" aria-label="Checker background" title="Checker"></button>
+        <button class="bgbtn bgbtn--dark" type="button" data-bg="dark" aria-pressed="false" aria-label="Dark background" title="Dark"></button>
+        <button class="bgbtn bgbtn--light" type="button" data-bg="light" aria-pressed="false" aria-label="Light background" title="Light"></button>
+        <label class="bgbtn bgbtn--custom" data-bg="custom" title="Custom colour">
+          <span class="sl-sr-only">Custom background colour</span>
+          <input type="color" id="bg-color" value="#5b6777">
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="Panels">
+    <button class="tabs__tab" type="button" role="tab" id="tab-model" data-tab="model" aria-controls="pane-model" aria-selected="false">Model</button>
+    <button class="tabs__tab" type="button" role="tab" id="tab-style" data-tab="style" aria-controls="pane-style" aria-selected="true">Style</button>
+    <button class="tabs__tab" type="button" role="tab" id="tab-settings" data-tab="settings" aria-controls="pane-settings" aria-selected="false">Settings</button>
+    <button class="tabs__tab" type="button" role="tab" id="tab-export" data-tab="export" aria-controls="pane-export" aria-selected="false">Export</button>
+  </div>
+
+  <aside class="side side--left" aria-label="Model and style">
+    <section class="pane" id="pane-style" data-pane="style" aria-labelledby="h-style">
+      <h2 class="pane__title" id="h-style">Style</h2>
+      <div class="styles" id="style-gallery" role="group" aria-label="Style presets"></div>
+    </section>
+    <section class="pane" id="pane-model" data-pane="model" aria-labelledby="h-model">
+      <h2 class="pane__title" id="h-model">Model</h2>
+      <div id="model-card"></div>
+      <h3 class="pane__sub">Samples</h3>
+      <div class="samples" id="sample-list"></div>
+      <h3 class="pane__sub" id="h-parts">Parts</h3>
+      <p class="sl-help">Hide meshes you do not want in the sprite, such as spare weapons.</p>
+      <div class="parts" id="parts-list" role="group" aria-labelledby="h-parts"></div>
+    </section>
+  </aside>
+
+  <aside class="side side--right" aria-label="Settings and export">
+    <section class="pane pane--settings" id="pane-settings" data-pane="settings" aria-labelledby="h-settings">
+      <div class="pane__head">
+        <h2 class="pane__title" id="h-settings">Settings</h2>
+        <div class="pane__tools">
+          <button class="sl-btn sl-btn--ghost sl-btn--sm" type="button" id="btn-save-settings" title="Save the settings as a JSON file">Save</button>
+          <button class="sl-btn sl-btn--ghost sl-btn--sm" type="button" id="btn-load-settings" title="Load settings from a JSON file">Load</button>
+          <button class="sl-btn sl-btn--ghost sl-btn--sm" type="button" id="btn-reset" title="Put every setting back to its default">Reset</button>
+          <input class="sl-sr-only" type="file" id="settings-input" accept=".json,application/json" tabindex="-1" aria-label="Load settings file">
+        </div>
+      </div>
+      <div id="settings"></div>
+    </section>
+    <section class="pane pane--export" id="pane-export" data-pane="export" aria-labelledby="h-export">
+      <h2 class="pane__title" id="h-export">Export</h2>
+      <p class="export__plan sl-mono" id="export-plan"></p>
+      <div id="export-run">
+        <button class="sl-btn sl-btn--primary sl-btn--block export__go" type="button" id="btn-render" data-action="render">Render sheet</button>
+      </div>
+      <div class="export__progress" id="export-progress" hidden>
+        <div class="export__progressrow">
+          <span id="export-progress-text" aria-live="polite">Rendering</span>
+          <button class="sl-btn sl-btn--sm sl-btn--danger" type="button" id="btn-cancel">Cancel</button>
+        </div>
+        <progress class="sl-progress" id="export-bar" max="1" value="0" aria-label="Render progress"></progress>
+      </div>
+      <div id="export-result" hidden></div>
+      <div id="batch" hidden></div>
+    </section>
+  </aside>
+</main>
+
+<div class="dropveil" id="dropveil" hidden><div class="dropveil__box"><strong>Drop to open</strong><span>GLB, glTF with its .bin and textures, FBX with animation files, OBJ with .mtl</span></div></div>
+<div class="sl-toasts" id="toasts" role="status" aria-live="polite"></div>
+<div class="sl-tooltip" id="tooltip" role="tooltip" hidden></div>
+{{SCRIPTS}}
+</body>
+</html>
