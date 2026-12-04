@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spritelathe: 3D model to pixel-art sprite sheet</title>
+<meta name="description" content="Turn 3D models into pixel-art sprite sheets in your browser. GLB, glTF, FBX or OBJ in; 8 direction sprites as PNG and JSON out. Nothing is uploaded.">
+<link rel="canonical" href="https://xmznster.github.io/UnityOrganizator/spritelathe/">
+<meta name="theme-color" content="#0d0f13">
+<meta name="color-scheme" content="dark">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Spritelathe">
+<meta property="og:title" content="Spritelathe: 3D model to pixel-art sprite sheet">
+<meta property="og:description" content="Drop in a GLB, glTF, FBX or OBJ file. Get a pixel-art sprite sheet in 8 directions as PNG and JSON. Runs in your browser. Nothing is uploaded.">
+<meta property="og:url" content="https://xmznster.github.io/UnityOrganizator/spritelathe/">
+<meta property="og:image" content="https://xmznster.github.io/UnityOrganizator/spritelathe/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Spritelathe logo above the line: Turn 3D models into pixel-art sprite sheets. Below it a strip of robot sprites facing different directions.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Spritelathe: 3D model to pixel-art sprite sheet">
+<meta name="twitter:description" content="Drop in a GLB, glTF, FBX or OBJ file. Get a pixel-art sprite sheet in 8 directions as PNG and JSON. Runs in your browser. Nothing is uploaded.">
+<meta name="twitter:image" content="https://xmznster.github.io/UnityOrganizator/spritelathe/assets/og.png">
+
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/site.css">
+
+<!-- If priceUsd in site.config.js changes, change "price" here too. No rating or review fields on purpose. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Spritelathe",
+  "description": "Turns 3D models (GLB, glTF, FBX, OBJ) into pixel-art sprite sheets with 1 to 32 directions, palettes, outlines and dithering. Runs in the browser; files are not uploaded.",
+  "url": "https://xmznster.github.io/UnityOrganizator/spritelathe/",
+  "image": "https://xmznster.github.io/UnityOrganizator/spritelathe/assets/og.png",
+  "applicationCategory": "MultimediaApplication",
+  "applicationSubCategory": "Game development tool",
+  "operatingSystem": "Any (runs in a web browser)",
+  "softwareVersion": "1.0.0",
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "Spritelathe Free (browser app)",
+      "price": "0",
+      "priceCurrency": "USD",
+      "url": "https://xmznster.github.io/UnityOrganizator/spritelathe/app/"
+    },
+    {
+      "@type": "Offer",
+      "name": "Spritelathe Pro (one-time purchase)",
+      "price": "9",
+      "priceCurrency": "USD"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap site-head__in">
+    <a class="brand" href="./" aria-label="Spritelathe home">
+      <img src="assets/brand/lockup.svg" width="154" height="32" alt="Spritelathe">
+    </a>
+    <button class="sl-btn sl-btn--ghost nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#pricing">Free vs Pro</a>
+      <a href="#agents">CLI and agents</a>
+      <a href="#faq">FAQ</a>
+      <a class="sl-btn sl-btn--primary" href="./app/">Open the free app</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= hero ================= -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero__grid">
+    <div>
+      <span class="eyebrow">3D to pixel art sprite sheet</span>
+      <h1 id="hero-title">Turn 3D models into <em>pixel-art sprite sheets.</em></h1>
+      <p class="hero__sub">Drop in a GLB, glTF, FBX or OBJ file. Pick a camera, the number of directions and a palette. Export a sprite sheet as PNG with JSON. It runs in your browser and nothing is uploaded.</p>
+      <div class="hero__cta">
+        <a class="sl-btn sl-btn--primary sl-btn--lg" href="./app/">Open the free app</a>
+        <span class="sl-btn sl-btn--outline sl-btn--lg pro-soon" data-pro-cta>Pro version: coming soon on itch.io</span>
+      </div>
+      <ul class="hero__facts">
+        <li>No account</li>
+        <li>No upload</li>
+        <li>No generative AI</li>
+        <li><span>Pro is a one-time USD <span data-price>9</span></span></li>
+      </ul>
+    </div>
+    <figure class="hero__art">
+      <!-- hero.png is a placeholder drawn by brand/tools/build-brand.mjs. Replace with a real render; see assets/gallery/README.md. -->
+      <img src="assets/hero.png" width="1200" height="900" alt="Left: a blocky 3D robot model on a turntable. Right: the sprite sheet made from it, 8 directions by 6 walk frames, with pixel outlines." fetchpriority="high">
+      <figcaption>One model in, one sheet out: 8 directions by 6 frames at 48 px, three-quarter camera, 1 px outline.</figcaption>
+    </figure>
+  </div>
+  <div class="hero__fade" aria-hidden="true"></div>
+</section>
+
+<!-- ================= how it works ================= -->
+<section class="section section--alt" id="how" aria-labelledby="how-title" style="border-top:0">
+  <div class="wrap">
+    <div class="section__head">
+      <span class="eyebrow">How it works</span>
+      <h2 id="how-title">Three steps from model to sheet</h2>
+      <p>Made for 2D game developers who can find or make a 3D model faster than they can draw eight directions by hand.</p>
+    </div>
+    <ol class="steps">
+      <li class="step">
+        <div class="step__top">
+          <img src="assets/ui/num-1.svg" width="16" height="28" alt="Step 1">
+          <img src="assets/ui/step-drop.svg" width="48" height="48" alt="">
+        </div>
+        <h3>Drop in a model</h3>
+        <p>GLB, glTF, FBX or OBJ. Animations can be in the same file or in separate files, which is how Mixamo and many CC0 packs ship them.</p>
+      </li>
+      <li class="step">
+        <div class="step__top">
+          <img src="assets/ui/num-2.svg" width="16" height="28" alt="Step 2">
+          <img src="assets/ui/step-tune.svg" width="48" height="48" alt="">
+        </div>
+        <h3>Set camera and style</h3>
+        <p>Choose side, top-down, isometric or top view and how many directions. Pick clips and frame rate. Then set cel bands, outline, palette and dithering. The preview updates as you change them.</p>
+      </li>
+      <li class="step">
+        <div class="step__top">
+          <img src="assets/ui/num-3.svg" width="16" height="28" alt="Step 3">
+          <img src="assets/ui/step-export.svg" width="48" height="48" alt="">
+        </div>
+        <h3>Export the sheet</h3>
+        <p>You get a uniform-grid PNG, a JSON file with the frame data and a GIF preview. Load the sheet in Phaser, PixiJS, Godot, Unity or any engine that reads a grid.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= features ================= -->
+<section class="section" id="features" aria-labelledby="features-title">
+  <div class="wrap">
+    <div class="section__head">
+      <span class="eyebrow">Features</span>
+      <h2 id="features-title">What it does</h2>
+      <p>Everything below runs on your machine. Features marked Pro are in the paid version.</p>
+    </div>
+    <ul class="features">
+      <li class="feature">
+        <img src="assets/ui/feat-camera.svg" width="40" height="40" alt="">
+        <div><h3>Four camera types</h3><p>Side view for platformers, top-down for RPGs, isometric for strategy and city games, straight top for shooters. Good for isometric sprites from 3D models without setting up a 3D editor.</p></div>
+      </li>
+      <li class="feature">
+        <img src="assets/ui/feat-directions.svg" width="40" height="40" alt="">
+        <div><h3>1 to 32 directions</h3><p>Render 1, 4 or 8 directions in the free app. Getting 8 direction sprites from a 3D model is one setting, not eight drawings. 16 and 32 directions are in Pro.</p></div>
+      </li>
+      <li class="feature">
+        <img src="assets/ui/feat-clips.svg" width="40" height="40" alt="">
+        <div><h3>Animation clips</h3><p>Pick a clip and a frame rate. Clips from separate animation files are matched to the model, so a Mixamo to sprite sheet workflow needs no re-export.</p></div>
+      </li>
+      <li class="feature">
+        <img src="assets/ui/feat-cel.svg" width="40" height="40" alt="">
+        <div><h3>Cel bands and outlines</h3><p>Shading is cut into a few flat bands. A 1 px outline is drawn around the sprite. A ground shadow is optional.</p></div>
+      </li>
+      <li class="feature">
+        <img src="assets/ui/feat-palette.svg" width="40" height="40" alt="">
+        <div><h3>Palettes and dithering</h3><p>PICO-8, Game Boy, DawnBringer, Endesga, Sweetie 16, your own palette, or an automatically reduced one. Ordered dithering and colour adjustments are included.</p></div>
+      </li>
+      <li class="feature">
+        <img src="assets/ui/feat-sheet.svg" width="40" height="40" alt="">
+        <div><h3>Sheet, JSON and GIF</h3><p>A uniform-grid PNG with a JSON description and a GIF preview. Pro adds Aseprite-style JSON, which Phaser and PixiJS read directly, and a ZIP of single frames.</p></div>
+      </li>
+      <li class="feature">
+        <img src="assets/ui/feat-normal.svg" width="40" height="40" alt="">
+        <div><h3>Normal and depth maps <span class="sl-badge sl-badge--pro">Pro</span></h3><p>Export matching normal-map and depth-map sheets for 2D lighting in your engine.</p></div>
+      </li>
+      <li class="feature">
+        <img src="assets/ui/feat-local.svg" width="40" height="40" alt="">
+        <div><h3>Nothing is uploaded</h3><p>Your model is read and rendered in the browser tab. There is no account and no server that receives your files.</p></div>
+      </li>
+      <li class="feature">
+        <img src="assets/ui/feat-same.svg" width="40" height="40" alt="">
+        <div><h3>Same pixels on every machine</h3><p>The renderer is written in JavaScript and runs on the CPU. It needs no GPU. The same settings give the same pixels everywhere, so a sheet can be rebuilt later without drift.</p></div>
+      </li>
+      <li class="feature">
+        <img src="assets/ui/feat-cli.svg" width="40" height="40" alt="">
+        <div><h3>CLI and MCP server <span class="sl-badge sl-badge--pro">Pro</span></h3><p>The same renderer as a command-line tool for build scripts and as an MCP server for AI coding agents.</p></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= gallery ================= -->
+<section class="section section--alt" id="gallery" aria-labelledby="gallery-title">
+  <div class="wrap">
+    <div class="section__head">
+      <span class="eyebrow">Gallery</span>
+      <h2 id="gallery-title">What comes out</h2>
+      <p>Six kinds of output the app produces.</p>
+    </div>
+    <!-- All six images are schematic placeholders ("sample render pending"). Replace them with real renders
+         listed in assets/gallery/README.md, then delete the .note paragraph below. -->
+    <div class="gallery">
+      <figure>
+        <img src="assets/gallery/knight-walk-8dir.png" width="960" height="720" loading="lazy" alt="Layout of a walk cycle sprite sheet: a grid of 8 rows for directions and 8 columns for frames. Sample render pending.">
+        <figcaption><strong>Walk cycle, 8 directions</strong>8 directions by 8 frames at 64 px. Rows are directions, columns are frames.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/gallery/taxi-isometric-8dir.png" width="960" height="720" loading="lazy" alt="Layout of an isometric vehicle sheet: 8 cells, one for each direction. Sample render pending.">
+        <figcaption><strong>Isometric vehicle</strong>A static model seen from 8 directions with the isometric camera.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/gallery/mage-palettes.png" width="960" height="720" loading="lazy" alt="Layout of a palette comparison: one frame in 6 cells, one per palette. Sample render pending.">
+        <figcaption><strong>One frame, six palettes</strong>PICO-8, Game Boy, DawnBringer 16, Endesga 32, Sweetie 16 and an auto-reduced palette.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/gallery/knight-style-steps.png" width="960" height="720" loading="lazy" alt="Layout of a style comparison: 4 cells showing flat render, cel bands, outline, then palette with dithering. Sample render pending.">
+        <figcaption><strong>Style steps</strong>The same frame as a flat render, with cel bands, with an outline, then with palette and dithering.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/gallery/skeleton-normal-depth.png" width="960" height="720" loading="lazy" alt="Layout of three matching sheets stacked as rows: colour, normal map, depth map. Sample render pending.">
+        <figcaption><strong>Colour, normal, depth</strong>Three sheets with the same grid for 2D lighting. Normal and depth maps are Pro.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/gallery/rogue-side-run.png" width="960" height="720" loading="lazy" alt="Layout of a side view run cycle: one row of 8 frames. Sample render pending.">
+        <figcaption><strong>Side view run cycle</strong>1 direction by 8 frames at 96 px for a platformer.</figcaption>
+      </figure>
+    </div>
+    <p class="note">These six tiles show the layout of each example. The sample renders are not published yet. To see real output now, open the free app and drop in a model.</p>
+  </div>
+</section>
+
+<!-- ================= free vs pro ================= -->
+<section class="section" id="pricing" aria-labelledby="pricing-title">
+  <div class="wrap">
+    <div class="section__head">
+      <span class="eyebrow">Free vs Pro</span>
+      <h2 id="pricing-title">Free in the browser. Pro is a one-time USD <span data-price>9</span>.</h2>
+      <p>The free app is enough for a jam game with small sprites. Pro is for larger frames, many clips at once and automated builds. There is no subscription.</p>
+    </div>
+
+    <div class="plans">
+      <div class="plan">
+        <h3>Free</h3>
+        <div class="plan__price">USD 0</div>
+        <p>The browser app on this site. Frames up to 96 px, 1, 4 or 8 directions, one clip per export, PNG + JSON + GIF.</p>
+        <a class="sl-btn sl-btn--primary sl-btn--lg" href="./app/">Open the free app</a>
+      </div>
+      <div class="plan plan--pro">
+        <h3>Pro <span class="sl-badge sl-badge--pro">one-time</span></h3>
+        <div class="plan__price">USD <span data-price>9</span><small>once, on itch.io</small></div>
+        <p>An offline single-file app, frames up to 512 px, 16 and 32 directions, all clips in one export, batch, normal and depth maps, CLI and MCP server. Includes all 1.x updates.</p>
+        <span class="sl-btn sl-btn--outline sl-btn--lg pro-soon" data-pro-cta>Pro version: coming soon on itch.io</span>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="compare">
+        <caption class="sl-sr-only">Comparison of Spritelathe Free and Spritelathe Pro</caption>
+        <thead>
+          <tr><th scope="col">Feature</th><th scope="col">Free</th><th scope="col">Pro</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Price</th><td>USD 0</td><td class="yes">USD <span data-price>9</span>, one time</td></tr>
+          <tr><th scope="row">Where it runs</th><td>Browser app on this site</td><td class="yes">Offline single-file app</td></tr>
+          <tr><th scope="row">Frame size</th><td>Up to 96 px</td><td class="yes">Up to 512 px</td></tr>
+          <tr><th scope="row">Directions</th><td>1, 4, 8</td><td class="yes">1, 4, 8, 16, 32</td></tr>
+          <tr><th scope="row">Clips per export</th><td>One</td><td class="yes">All clips in one export</td></tr>
+          <tr><th scope="row">Cameras, cel bands, outlines, palettes, dithering</th><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+          <tr><th scope="row">Sheet PNG + JSON + GIF preview</th><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+          <tr><th scope="row">Aseprite-style JSON</th><td class="no">No</td><td class="yes">Yes</td></tr>
+          <tr><th scope="row">Frames as ZIP</th><td class="no">No</td><td class="yes">Yes</td></tr>
+          <tr><th scope="row">Normal and depth map sheets</th><td class="no">No</td><td class="yes">Yes</td></tr>
+          <tr><th scope="row">Batch export of several models</th><td class="no">No</td><td class="yes">Yes</td></tr>
+          <tr><th scope="row">Command-line tool</th><td class="no">No</td><td class="yes">Yes</td></tr>
+          <tr><th scope="row">MCP server and agent skill</th><td class="no">No</td><td class="yes">Yes</td></tr>
+          <tr><th scope="row">Updates</th><td>Current web version</td><td class="yes">All 1.x updates</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CLI and agents ================= -->
+<section class="section section--alt" id="agents" aria-labelledby="agents-title">
+  <div class="wrap agents">
+    <div class="agents__text">
+      <span class="eyebrow">Pro</span>
+      <h2 id="agents-title">For build scripts and AI agents</h2>
+      <ul>
+        <li><strong>Command-line tool.</strong> Render sheets from a script or a CI job with Node.js. Keep the settings in your repository and rebuild the sprites when a model changes.</li>
+        <li><strong>MCP server.</strong> AI coding agents that speak the Model Context Protocol can call Spritelathe as a tool and write the sheet into your project.</li>
+        <li><strong>Agent skill.</strong> A short instruction file that tells an agent which settings exist and how to choose them.</li>
+        <li><strong>Reproducible.</strong> The renderer is deterministic. The same model and settings give byte-identical pixels on a laptop and on a build server.</li>
+      </ul>
+    </div>
+    <div>
+      <!-- [VERIFY] CLI command name, subcommand and flag names. Compare with src/cli/spritelathe.js --help before launch. -->
+      <div class="code">
+        <div class="code__head"><span>Command line</span><button class="sl-btn sl-btn--ghost sl-btn--sm" type="button" data-copy="code-cli">Copy</button></div>
+        <pre tabindex="0" aria-label="Command line example"><code id="code-cli">node spritelathe.js knight.glb \
+  --camera isometric --directions 8 \
+  --frame-size 64 --palette pico8 \
+  --out sprites/</code></pre>
+      </div>
+      <!-- [VERIFY] MCP server file name (mcp.js), its install path and the config key your MCP client expects. -->
+      <div class="code">
+        <div class="code__head"><span>MCP client config</span><button class="sl-btn sl-btn--ghost sl-btn--sm" type="button" data-copy="code-mcp">Copy</button></div>
+        <pre tabindex="0" aria-label="MCP configuration example"><code id="code-mcp">{
+  "mcpServers": {
+    "spritelathe": {
+      "command": "node",
+      "args": ["/path/to/spritelathe/mcp.js"]
+    }
+  }
+}</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="section" id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="section__head">
+      <span class="eyebrow">FAQ</span>
+      <h2 id="faq-title">Questions</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Are my files uploaded?</summary>
+        <div><p>No. The model is read and rendered inside your browser tab. There is no server that receives your files, no account and no analytics. The Pro app is a single file that also works offline.</p></div>
+      </details>
+      <details>
+        <summary>Which file formats can I use?</summary>
+        <div>
+          <p>Input: GLB, glTF, FBX and OBJ. Animations can be in the model file or in separate files.</p>
+          <p>Output: a uniform-grid sprite sheet as PNG, a JSON file with frame data, and a GIF preview. Pro adds Aseprite-style JSON (read by Phaser and PixiJS), normal-map and depth-map sheets, and a ZIP with single frames.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Can I sell what I make?</summary>
+        <div><p>Yes. The sprites you export are yours and you can use them in commercial games, with the free app and with Pro. Check the licence of the 3D model you start from: that licence still applies to what you make from it.</p></div>
+      </details>
+      <details>
+        <summary>Is this AI art?</summary>
+        <div><p>No. There is no generative AI in Spritelathe. It is a renderer: every pixel is computed from the geometry, materials and animation of your own model. The MCP server lets an AI coding agent run that renderer; it does not generate images.</p></div>
+      </details>
+      <details>
+        <summary>Can I get a refund?</summary>
+        <div><p>Pro is sold through itch.io, which handles the payment. Refund requests go through itch.io support under their refund policy. Try the free app first: it uses the same renderer, so you can check your models before you buy.</p></div>
+      </details>
+      <details>
+        <summary>What does the licence allow?</summary>
+        <!-- [VERIFY] Licence terms. Must match spritelathe/LICENSE.md once it exists (seats per purchase, redistribution). -->
+        <div><p>One purchase is a licence for one person, on any number of your own machines, including build servers you run. You may not redistribute or resell the app itself. Everything you export is yours without restriction from us. The purchase includes all 1.x updates.</p></div>
+      </details>
+      <details>
+        <summary>Does it need a graphics card?</summary>
+        <div><p>No. The renderer runs on the CPU in JavaScript. That is slower than a GPU for huge scenes and fast enough for sprite-sized frames. It is also why results are identical on every machine.</p></div>
+      </details>
+      <details>
+        <summary>Does it work with Mixamo animations?</summary>
+        <!-- [VERIFY] Test with a current Mixamo FBX export (with skin and without skin) before launch. -->
+        <div><p>Yes. Load the character FBX, then add the animation FBX files. Each one becomes a clip you can pick. Spritelathe is not affiliated with Adobe or Mixamo.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= closing ================= -->
+<section class="section section--alt closing" aria-labelledby="closing-title">
+  <div class="wrap">
+    <h2 id="closing-title">Try it with your own model</h2>
+    <p>The free app needs no sign-up. Drop in a file and see the sheet.</p>
+    <div class="hero__cta">
+      <a class="sl-btn sl-btn--primary sl-btn--lg" href="./app/">Open the free app</a>
+      <span class="sl-btn sl-btn--outline sl-btn--lg pro-soon" data-pro-cta>Pro version: coming soon on itch.io</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap site-foot__in">
+    <div>
+      <img src="assets/brand/lockup.svg" width="154" height="32" alt="Spritelathe">
+      <p>Turn 3D models into pixel-art sprite sheets.</p>
+      <small>Version <span data-version>1.0.0</span>. This page sets no cookies and loads nothing from other servers.</small>
+    </div>
+    <nav aria-label="Footer">
+      <a href="./app/">Free app</a>
+      <a href="#pricing">Free vs Pro</a>
+      <a href="#faq">FAQ</a>
+      <a href="legal.html">Legal notice and privacy (Impressum, Datenschutz)</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="site.config.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
