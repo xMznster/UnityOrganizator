@@ -799,7 +799,7 @@ export function parsePalette(text, nameHint) {
       }
     } else {
       format = 'text';
-      const pattern = /#([0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{3})(?![0-9a-f])/gi;
+      const pattern = /#([0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{3})(?![0-9a-z_])/gi;
       for (let m = pattern.exec(text); m !== null; m = pattern.exec(text)) {
         const rgb = hexToRgb(m[1]);
         keys.push((rgb[0] << 16) | (rgb[1] << 8) | rgb[2]);
