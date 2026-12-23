@@ -1,0 +1,18 @@
+{
+  "name": "Falter",
+  "short_name": "Falter",
+  "description": "Disziplin, die man wachsen sieht: Tage abhaken, Punkte sammeln, Garten bauen.",
+  "lang": "de",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F9C9D4",
+  "theme_color": "#F9C9D4",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
