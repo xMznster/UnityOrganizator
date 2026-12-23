@@ -32,6 +32,19 @@ Eigenständige, minimalistische Board-App (PWA) im selben Repository: **https://
 Tastatur: `N` neue Karte/neues Board · `F` oder `/` filtern · `Esc` schließen · `⌘/Strg+S` sofort speichern.
 Lokal starten: `cd web && python3 -m http.server 8000` → http://localhost:8000/board/ · Tests: `node --test web/test/board.test.mjs`
 
+## Falter – Disziplin als Garten (`web/falter/`)
+
+Eigenständige App (PWA) im selben Repository: **https://xmznster.github.io/UnityOrganizator/falter/** → in Safari „Zum Home-Bildschirm“.
+
+- **Tag:** gute Dinge und Ausrutscher abhaken (alles selbst anlegbar, eigene Punkte), Erfolgsmomente, Notiz, Stimmung, verdientes Geld, Aufgaben, Multiplikator aus Serie, Kombo und Rückenwind
+- **Garten:** 3D-Insel mit 79 Objekten (ausbaubar, umfärbbar), Himmel, Wetter, Gestirne, Gräser und 13 Dimensionen. Bezahlt wird mit Punkten, für die Ränge zählen sie trotzdem weiter
+- **Ränge:** Woche (Windrad, zählt Beständigkeit), Monat (Ranke von Eisen bis „The One and Only One“), Jahr (Baum mit Jahresringen, schrumpft nie)
+- **Figur:** Level, Talente, fünf Eigenschaften, Garderobe, Faltersammlung
+- **Erinnerungen:** als Kalendertermine oder als echte Push-Nachricht über den Workflow `falter-push.yml` (Einrichtung in der App unter Ich → Einstellungen → Erinnerungen)
+- **Daten:** bleiben auf dem Gerät (IndexedDB, sieben Tagessicherungen), Sicherung als Datei
+
+Lokal starten: `cd web && python3 -m http.server 8000` → http://localhost:8000/falter/ · Tests: `node --test web/test/falter.test.mjs`
+
 ## Zwei Varianten
 
 | | **Web-App (PWA) – `web/`** | **Native App (Swift) – `App/`** |
@@ -49,6 +62,7 @@ Lokal starten: `cd web && python3 -m http.server 8000` → http://localhost:8000
 ```
 web/                        PWA: index.html, styles.css, sw.js (offline), js/core (Analyse, Suche, Sync …), js/ui
   board/                    Organizator: Board-App (Listen & Karten), eigener Service Worker
+  falter/                   Falter: Disziplin-App mit 3D-Garten, eigener Service Worker
 UnityVault.xcodeproj        Xcode-Projekt (Xcode 16+, öffnen & starten)
 App/                        iOS-App (SwiftUI + SwiftData)
   Models/                   Folder, VaultItem, Revision (SwiftData)

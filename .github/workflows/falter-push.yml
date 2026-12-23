@@ -1,0 +1,32 @@
+name: Falter-Erinnerungen
+
+# Schickt Push-Nachrichten an die App „Falter“. Ohne das Secret FALTER_PUSH passiert nichts.
+# Von Hand gestartet („Run workflow“) kommt sofort eine Nachricht, gut zum Testen.
+on:
+  schedule:
+    - cron: "9,29,49 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: falter-push
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      FALTER_PUSH: ${{ secrets.FALTER_PUSH }}
+    steps:
+      - uses: actions/checkout@v4
+        if: env.FALTER_PUSH != ''
+        with:
+          sparse-checkout: tools/falter-push
+      - name: Fällige Erinnerung schicken
+        if: env.FALTER_PUSH != ''
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node tools/falter-push/send.mjs
