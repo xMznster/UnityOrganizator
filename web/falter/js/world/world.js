@@ -52,14 +52,15 @@ export class World {
     this.W = w; this.H = h; this.D = d; this.renderer.setPixelRatio(d); this.renderer.setSize(w, h, false); VIEW.value = h * d; this.kick();
   }
   /** Anteil der Bildhöhe (von oben), der nicht von Bedienflächen verdeckt ist. */
-  setFrame(frac) { this.frac = clamp(frac, 0.2, 1); this.kick(); }
+  /** frac: sichtbarer Anteil von oben, side: rechts verdeckte Pixel (Querformat). */
+  setFrame(frac, side = 0) { this.frac = clamp(frac, 0.2, 1); this.side = side; this.kick(); }
   setMode(m) {
     if (this.mode === m) return; this.mode = m; if (m !== "garden") this.endEdit(); this.drag = 0;
     if (this.gard) this.gard.hold = m === "me"; if (m === "garden" && !this.seenGarden) { this.seenGarden = true; }
     if (m === "me") this.meAz = null; this.kick();
   }
   aim(dt) {
-    const r = this.radius || 4.6, vh = this.H * this.frac, asp = this.W / vh, w = this.want, port = clamp((1.1 - asp) / 0.7, 0, 1);
+    const r = this.radius || 4.6, vh = this.H * this.frac, vw = this.W - (this.side || 0), asp = vw / vh, w = this.want, port = clamp((1.1 - asp) / 0.7, 0, 1);
     const fov = this.mode === "me" ? 30 : this.mode === "today" ? 36 : lerp(36, 50, port), hf = Math.tan((fov * Math.PI) / 360) * asp;
     const fit = Math.max((r * 1.13) / hf, (r * 0.95) / Math.tan((fov * Math.PI) / 360));
     if (this.mode === "me" && this.gard) { const p = this.gard.g.position; if (this.meAz == null) { this.meAz = this.clearAngle(p); this.drag = 0; } w.x = p.x; w.z = p.z; w.y = 0.56; w.az = this.meAz + (this.drag || 0); w.pol = 1.43; w.dist = 2.6 * Math.max(1, 0.62 / asp); }
@@ -69,7 +70,7 @@ export class World {
     for (const n of ["az", "pol", "dist", "x", "y", "z"]) v[n] += (w[n] - v[n]) * k;
     this.fov = (this.fov ?? fov) + (fov - (this.fov ?? fov)) * k;
     const c = this.cam, s = Math.sin(v.pol) * v.dist; c.position.set(v.x + Math.sin(v.az) * s, v.y + Math.cos(v.pol) * v.dist, v.z + Math.cos(v.az) * s); c.lookAt(v.x, v.y, v.z);
-    c.fov = this.fov; c.aspect = asp; c.setViewOffset(this.W, vh, 0, 0, this.W, this.H);
+    c.fov = this.fov; c.aspect = asp; c.setViewOffset(vw, vh, 0, 0, this.W, this.H);
     const me = this.mode === "me"; this.fill.intensity += ((me ? 1.7 : 0.25) - this.fill.intensity) * k; this.fill.position.copy(c.position).add(new THREE.Vector3(0, 1.5, 0)); this.fill.target.position.set(v.x, v.y, v.z);
     for (const a of this.animals.values()) { const g = a.g.position, t = clamp(((g.x - v.x) * Math.sin(v.az) + (g.z - v.z) * Math.cos(v.az)), 0, v.dist); a.g.visible = !(me && t > 0.05 && Math.hypot(g.x - v.x - Math.sin(v.az) * t, g.z - v.z - Math.cos(v.az) * t) < 1.0); }
     const f = this.scene.fog, q = this.sky.cur?.fog || 0; f.near = v.dist + lerp(9, 1.5, clamp(q, 0, 1)); f.far = v.dist + lerp(75, 26, clamp(q, 0, 1));
@@ -299,7 +300,7 @@ export class World {
   }
   /** Foto ohne Bedienflächen, als Blob. */
   photo(w = 1200, h = 1500) {
-    const R = this.renderer, keep = [this.W, this.H, this.frac, this.D, this.mode]; R.setPixelRatio(1); R.setSize(w, h, false); this.W = w; this.H = h; this.frac = 1; VIEW.value = h; const u = { ...this.view }; this.jump = true; this.aim(0); this.draw();
-    const c = document.createElement("canvas"); c.width = w; c.height = h; c.getContext("2d").drawImage(this.canvas, 0, 0); [this.W, this.H, this.frac, this.D] = keep; this.view = u; R.setPixelRatio(this.D); R.setSize(this.W, this.H, false); VIEW.value = this.H * this.D; this.step(0.001); this.draw(); return c;
+    const R = this.renderer, keep = [this.W, this.H, this.frac, this.D, this.side]; R.setPixelRatio(1); R.setSize(w, h, false); this.W = w; this.H = h; this.frac = 1; this.side = 0; VIEW.value = h; const u = { ...this.view }; this.jump = true; this.aim(0); this.draw();
+    const c = document.createElement("canvas"); c.width = w; c.height = h; c.getContext("2d").drawImage(this.canvas, 0, 0); [this.W, this.H, this.frac, this.D, this.side] = keep; this.view = u; R.setPixelRatio(this.D); R.setSize(this.W, this.H, false); VIEW.value = this.H * this.D; this.step(0.001); this.draw(); return c;
   }
 }

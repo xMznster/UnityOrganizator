@@ -64,6 +64,11 @@ test("Abschlüsse kommen genau einmal", () => {
   for (const c of l) s.claims[c.claim] = c.value; const e2 = S.evaluate(s, now); assert.equal(S.dueClosings(s, e2).length, 0); assert.equal(e2.wallet, ev.wallet + l.reduce((a, c) => a + c.value, 0));
 });
 
+test("Jahreswechsel: Das Jahr kommt nach seinem Dezember, nichts fehlt", () => {
+  const s = M.createState("2026-11-20"), all = ids(s, "pos").slice(0, 8); for (let i = 0; i < 42; i++) tap(s, M.addDays("2026-11-20", i), all);
+  const l = S.dueClosings(s, S.evaluate(s, "2027-01-01")).map((c) => c.claim); assert.equal(l.at(-1), "y:2026"); assert.ok(l.indexOf("m:2026-11") < l.indexOf("m:2026-12") && l.includes("w:2026-12-21"));
+});
+
 test("Katalog: IDs eindeutig, Dimensionen verweisen auf Vorhandenes und sind im Paket günstiger", () => {
   for (const l of [C.ITEMS, C.DIMS, ...Object.values(C.ENV_LISTS)]) assert.equal(new Set(l.map((x) => x.id)).size, l.length);
   const cats = new Set(C.CATS.map((c) => c.id)); for (const i of C.ITEMS) { assert.ok(cats.has(i.cat), i.id); assert.ok(i.cost > 0 && i.max >= 1, i.id); }

@@ -300,5 +300,6 @@ export function dueClosings(s, ev) {
   for (const [k, m] of Object.entries(ev.months)) if (k < curM && s.claims[`m:${k}`] == null && m.days > 0) out.push({ kind: "month", key: k, claim: `m:${k}`, value: m.rank.reward, month: m });
   for (const [k, y] of Object.entries(ev.years)) if (k < curY && s.claims[`y:${k}`] == null && y.good > 0) out.push({ kind: "year", key: k, claim: `y:${k}`, value: y.rank.i * 200, year: y });
   const order = { boss: 0, week: 1, month: 2, year: 3 };
-  return out.sort((a, b) => (a.key.slice(0, 7) < b.key.slice(0, 7) ? -1 : a.key.slice(0, 7) > b.key.slice(0, 7) ? 1 : order[a.kind] - order[b.kind]));
+  const at = (c) => (c.kind === "year" ? `${c.key}-12` : c.key.slice(0, 7)); // das Jahr kommt nach seinem Dezember
+  return out.sort((a, b) => (at(a) < at(b) ? -1 : at(a) > at(b) ? 1 : order[a.kind] - order[b.kind] || (a.key < b.key ? -1 : 1)));
 }

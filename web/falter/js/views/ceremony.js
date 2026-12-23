@@ -6,8 +6,10 @@ import { rankMark, falter, pinwheel, rings, price, bloom } from "../emblems.js";
 import { monthName, weekNumber, addDays } from "../model.js";
 import { FALTER, titleOf } from "../score.js";
 
-const queue = []; let live = null;
-export const enqueue = (...x) => { queue.push(...x); if (!live) setTimeout(next, 420); };
+const queue = []; let live = null, timer = 0;
+/** Genau ein Weckruf, sonst überspringen sich mehrere Feiern gegenseitig. */
+const wake = (ms) => { clearTimeout(timer); timer = setTimeout(next, ms); };
+export const enqueue = (...x) => { queue.push(...x); if (!live) wake(420); };
 export const busy = () => !!live || queue.length > 0;
 const n = (v) => Math.round(v).toLocaleString("de-DE"), d2 = (d) => `${+d.slice(8)}. ${monthName(d)}`;
 const facts = (l) => `<div class="facts">${l.map(([v, t]) => `<div><b>${v}</b><span>${t}</span></div>`).join("")}</div>`;
@@ -26,5 +28,5 @@ function next() {
   live = x; closeAll(); const v = V[x.kind](x); const bits = calm() ? "" : Array.from({ length: 26 }, (_, i) => `<i style="--x:${(i * 37) % 100}%;--d:${(i % 9) * 0.22}s;--r:${(i * 83) % 360}deg;--s:${0.6 + (i % 5) * 0.18}" class="q${i % 4}"></i>`).join("");
   box.className = `on ${v.cls}`; box.innerHTML = `<div class="petals">${bits}</div><div class="cx"><p class="ct">${v.top}</p>${v.count != null ? `<p class="cnt"><b>0</b> Punkte</p>` : ""}<div class="ca${v.big ? " late" : ""}">${v.art}</div><h1>${v.h}</h1><p class="cp">${v.p}</p>${v.extra || ""}${v.rew ? `<p class="rew">+${price(v.rew)}</p>` : ""}<button class="btn wide">${v.btn}</button></div>`;
   if (v.count != null) { count(box.querySelector(".cnt b"), 0, v.count, 1500); setTimeout(() => sfx("up"), 1500); } sfx(v.snd); const b = box.querySelector(".btn"); b.focus({ preventScroll: true });
-  b.onclick = () => { if (live !== x) return; if (x.claim) { app.commit((s) => { s.claims[x.claim] = x.value; }); if (x.value) sfx("coin"); } box.classList.remove("on"); live = queue.length ? live : null; setTimeout(next, 300); };
+  b.onclick = () => { if (live !== x) return; if (x.claim) { app.commit((s) => { s.claims[x.claim] = x.value; }); if (x.value) sfx("coin"); } box.classList.remove("on"); wake(300); };
 }

@@ -52,7 +52,9 @@ app.syncWorld = () => {
 const MODE = { heute: "today", garten: "garden", ich: "me", rang: "off", buch: "off", intro: "today" };
 function layout() {
   const st = $(".stage", view); spacer = st ? st.offsetHeight : 0; if (!app.world) return; const H = innerHeight, box = $("#sheets .half .sheet"), nb = document.body.classList.contains("nonav") ? 0 : nav.offsetHeight, dock = $(".dock", view);
-  app.world.setFrame(app.view === "garten" ? (box ? Math.max(0.3, (H - box.offsetHeight) / H) : (H - nb - (dock ? dock.offsetHeight * 0.75 : 0)) / H) : box && app.view !== "garten" ? Math.max(0.3, (H - box.offsetHeight + 10) / H) : spacer ? (spacer + 26) / H : 1); gate();
+  if (innerWidth > H && H <= 500) app.world.setFrame(app.view === "garten" || !spacer ? 1 : (spacer + 26) / H, Math.max(nav.offsetWidth * (nb ? 1 : 0), box ? box.offsetWidth : 0, dock ? dock.offsetWidth + nav.offsetWidth : 0));
+  else app.world.setFrame(app.view === "garten" ? (box ? Math.max(0.3, (H - box.offsetHeight) / H) : (H - nb - (dock ? dock.offsetHeight * 0.75 : 0)) / H) : box ? Math.max(0.3, (H - box.offsetHeight + 10) / H) : spacer ? (spacer + 26) / H : 1);
+  gate();
 }
 /** Insel nur rechnen, solange man sie sieht. */
 function gate() { if (!app.world) return; const hid = spacer && view.scrollTop > spacer - 24 && !$("#sheets .half"); const m = hid ? "off" : app.view === "intro" && app.world.mode === "me" ? "me" : MODE[app.view]; app.world.setMode(m); $("#world").style.visibility = m === "off" ? "hidden" : ""; }
