@@ -6,6 +6,7 @@ import { HABIT_ICONS } from "../icons.js";
 import { ATTRS, PRESETS, activeHabits, goalFor, setGoal, normalize, uid, createState } from "../model.js";
 import { bloom } from "../emblems.js";
 import { THEMES, applyTheme } from "../themes.js";
+import { LOGOS, logoOf, logoSvg, applyLogo } from "../logos.js";
 import * as store from "../store.js";
 import * as notify from "../notify.js";
 
@@ -17,7 +18,7 @@ const row = (act, ic, label, sub = "") => `<button class="srow" data-a="${act}">
 function main() {
   const { s, today } = app, t = THEMES.find((x) => x.id === s.settings.theme);
   return `<div class="group"><label class="srow"><span><b>Name</b></span><input id="pname" maxlength="24" value="${esc(s.profile.name)}" placeholder="Wie heißt du?" data-c="pname" autocomplete="off"></label>${row("habits|pos", "list-checks", "Gewohnheiten", `${activeHabits(s, "pos").length} gute, ${activeHabits(s, "neg").length} schlechte`)}${row("goal", "target", "Tagesziel", `${goalFor(s, today)} Punkte`)}</div>
-  <div class="group">${row("themes", "palette", "Farbwelt", t.name)}${row("reminders", "bell", "Erinnerungen", notify.permission() === "granted" ? "erlaubt" : "Kalender oder Push")}${sw("sound", s.settings.sound, "Klänge")}</div>
+  <div class="group">${row("themes", "palette", "Farbwelt", t.name)}<button class="srow" data-a="logos">${logoSvg(s.settings.logo)}<span><b>App-Logo</b><small>${logoOf(s.settings.logo).name}</small></span>${icon("caret-right", "car")}</button>${row("reminders", "bell", "Erinnerungen", notify.permission() === "granted" ? "erlaubt" : "Kalender oder Push")}${sw("sound", s.settings.sound, "Klänge")}</div>
   <div class="group"><h3>Regeln</h3><label class="srow"><span><b>Der Tag beginnt um</b><small>Davor zählt noch gestern</small></span><select data-c="dayStart">${[0, 1, 2, 3, 4, 5].map((h) => `<option value="${h}" ${s.settings.dayStart === h ? "selected" : ""}>${h} Uhr</option>`).join("")}</select></label>
     <label class="srow"><span><b>Ein Punkt je</b><small>beim verdienten Geld</small></span><select data-c="euroPer">${[1, 2, 5, 10, 20, 50].map((v) => `<option value="${v}" ${s.settings.euroPer === v ? "selected" : ""}>${v} €</option>`).join("")}</select></label>
     <label class="srow"><span><b>Höchstens am Tag</b><small>Punkte aus Geld</small></span><select data-c="euroCap">${[20, 50, 100, 200].map((v) => `<option value="${v}" ${s.settings.euroCap === v ? "selected" : ""}>${v}</option>`).join("")}</select></label>
@@ -56,6 +57,14 @@ function reminders() {
     <li><b>Schlüssel erzeugen und kopieren</b><button class="btn ${pushText ? "ghost" : ""} sm" data-a="pushMake">${pushText ? "Kopiert. Nochmal kopieren" : "Erzeugen und kopieren"}</button>${pushText ? `<textarea readonly rows="3" class="code" aria-label="Schlüsseltext">${esc(pushText)}</textarea>` : ""}</li>
     <li><b>Bei GitHub einfügen</b><span>Name: <code>FALTER_PUSH</code>, bei Secret den kopierten Text einsetzen, dann „Add secret“.</span><a class="btn sm" href="${REPO}/settings/secrets/actions/new" target="_blank" rel="noopener">GitHub öffnen</a></li></ol><p class="sub">Danach schickt GitHub dir die Nachrichten, meist innerhalb einer halben Stunde nach der eingestellten Zeit, bei viel Betrieb auch später. Der Text ist wie ein Passwort: niemandem schicken, nirgends sonst einfügen. Neue Zeiten? Text neu kopieren und das Secret ersetzen.</p>`}${pushErr ? `<p class="hint">${icon("warning")}${esc(pushErr)}</p>` : ""}</section>`;
 }
+/* ---------- App-Logo ---------- */
+const logoLink = () => `${location.origin}${location.pathname}?logo=${logoOf(app.s.settings.logo).id}`;
+function logos() {
+  const cur = logoOf(app.s.settings.logo).id;
+  return `<div class="logos">${LOGOS.map((l) => `<button data-a="logo|${l.id}" class="${cur === l.id ? "on" : ""}" aria-pressed="${cur === l.id}">${logoSvg(l.id)}<b>${l.name}</b></button>`).join("")}</div>
+  <section class="way"><h3>${icon("device-mobile")}Auch auf dem Home-Bildschirm</h3><p>In der App gilt dein Logo sofort. Das Symbol auf dem Home-Bildschirm legt das iPhone beim Hinzufügen fest, dafür musst du Falter neu hinzufügen.</p><p class="hint">${icon("warning")}Das neue Symbol startet leer. Lösch das alte erst, wenn deine Sicherung im neuen geladen ist, sonst ist alles weg.</p>
+    <ol class="steps"><li><b>Sicherung speichern</b><button class="btn sm" data-a="export">Sicherung speichern</button></li><li><b>Link kopieren</b><button class="btn sm" data-a="logoCopy">Link kopieren</button></li><li><b>In Safari einfügen</b><span>Dann Teilen, „Zum Home-Bildschirm“.</span></li><li><b>Neue App öffnen</b><span>Beim Start auf „Ich habe schon eine Sicherung“ tippen und die Datei wählen.</span></li><li><b>Alles da? Altes Symbol löschen</b><span>Push-Nachrichten danach einmal neu einrichten.</span></li></ol></section>`;
+}
 const copy = async (t) => { try { await navigator.clipboard.writeText(t); return true; } catch { return false; } };
 
 on({
@@ -68,6 +77,9 @@ on({
   goalSet: (g) => { app.commit((s) => setGoal(s, app.today, +g)); sfx("tick"); }, goalRange: (_, el) => { el.nextElementSibling.textContent = el.value; }, goalSave: (_, el) => app.commit((s) => setGoal(s, app.today, +el.value)),
   themes: () => sheet("themes", () => `<div class="themes">${THEMES.map((t) => { const lock = t.secret && app.ev.topTier < 6; return `<button data-theme="${t.id}" data-a="theme|${t.id}" class="th-card${app.s.settings.theme === t.id ? " on" : ""}${lock ? " locked" : ""}" ${lock ? `aria-disabled="true"` : ""}><span class="demo"><b>87</b><i>${bloom("t" + t.id, "", 0)}</i></span><strong>${t.name}</strong><small>${lock ? "Gesperrt. " : ""}${t.text}</small></button>`; }).join("")}</div>`, { title: "Farbwelt", tall: true }),
   theme: (id) => { app.commit((s) => { s.settings.theme = id; }); applyTheme(id); sfx("tick"); },
+  logos: () => sheet("logos", logos, { title: "App-Logo", tall: true }),
+  logo: (id) => { app.commit((s) => { s.settings.logo = id; }); applyLogo(id); sfx("tick"); },
+  logoCopy: async () => ((await copy(logoLink())) ? toast("Link kopiert. Jetzt in Safari einfügen.", { ic: "copy" }) : toast(logoLink(), { ic: "copy", ms: 15000 })),
   /* Gewohnheiten */
   habits: (k) => { kind = k || "pos"; sheet("habits", habitList, { title: "Gewohnheiten", tall: true }); }, hkind: (k) => { kind = k; refreshSheets(); },
   habitNew: (k) => { draft = { id: uid(), name: "", k: k || kind, p: k === "neg" ? 15 : 10, icon: k === "neg" ? "skull" : "star", a: "wille", max: 1, isNew: true }; openForm(); },

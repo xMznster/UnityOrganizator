@@ -12,10 +12,16 @@
   <meta name="apple-mobile-web-app-title" content="Falter">
   <meta name="format-detection" content="telephone=no">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="apple-touch-icon" href="icons/icon-180.png">
-  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/logos/falter.png">
+  <link rel="icon" href="icons/logos/falter.png">
   <link rel="preload" href="fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <script>
+    // Logo vor dem ersten Zeichnen: ?logo=… (Link aus den Einstellungen) oder die gemerkte Wahl.
+    let logo = "falter"; try { logo = new URLSearchParams(location.search).get("logo") || localStorage.getItem("falter.logo") || logo; } catch (e) {}
+    if (!/^[a-z]+$/.test(logo)) logo = "falter"; window.FALTER_LOGO = logo;
+    document.querySelector('link[rel="apple-touch-icon"]').href = document.querySelector('link[rel="icon"]').href = `icons/logos/${logo}.png`;
+  </script>
   <script>try { document.documentElement.dataset.theme = localStorage.getItem("falter.theme") || "mohn"; } catch (e) {}</script>
 </head>
 <body>
@@ -27,6 +33,7 @@
   <div id="ceremony" role="dialog" aria-live="assertive"></div>
   <div id="toasts" aria-live="polite"></div>
   <div id="splash" aria-hidden="true"><img src="icons/splash.svg" alt=""></div>
+  <script>if (window.FALTER_LOGO !== "falter") { const i = document.querySelector("#splash img"); i.src = `icons/logos/${window.FALTER_LOGO}.png`; i.className = "lg"; }</script>
   <input type="file" id="file" hidden data-c="file" aria-hidden="true" tabindex="-1">
   <noscript>Falter braucht JavaScript.</noscript>
   <script type="module" src="js/app.js"></script>

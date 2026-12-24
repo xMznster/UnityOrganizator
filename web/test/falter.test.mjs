@@ -69,6 +69,12 @@ test("Jahreswechsel: Das Jahr kommt nach seinem Dezember, nichts fehlt", () => {
   const l = S.dueClosings(s, S.evaluate(s, "2027-01-01")).map((c) => c.claim); assert.equal(l.at(-1), "y:2026"); assert.ok(l.indexOf("m:2026-11") < l.indexOf("m:2026-12") && l.includes("w:2026-12-21"));
 });
 
+test("Bonus: Die Aufschlüsselung ergibt immer genau den Sprung", () => {
+  let some = 0; for (let k = 0; k < 30; k++) { const s = M.createState(START), d = M.addDays(START, k); for (let i = 0; i < k; i++) tap(s, M.addDays(START, i), ids(s, "pos").slice(0, 8));
+    for (const id of [...GOOD, ...ids(s, "pos").filter((x) => !GOOD.includes(x))]) { const h = s.habits.find((x) => x.id === id); if (!h) continue; const a = S.evaluate(s, d).day; tap(s, d, [id]); const b = S.evaluate(s, d).day, g = S.gainParts(a, b, h.p); assert.equal(h.p + g.parts.reduce((n, x) => n + x[1], 0), b.total - a.total); some += g.parts.length; } }
+  assert.ok(some > 50);
+});
+
 test("Katalog: IDs eindeutig, Dimensionen verweisen auf Vorhandenes und sind im Paket günstiger", () => {
   for (const l of [C.ITEMS, C.DIMS, ...Object.values(C.ENV_LISTS)]) assert.equal(new Set(l.map((x) => x.id)).size, l.length);
   const cats = new Set(C.CATS.map((c) => c.id)); for (const i of C.ITEMS) { assert.ok(cats.has(i.cat), i.id); assert.ok(i.cost > 0 && i.max >= 1, i.id); }
@@ -96,7 +102,7 @@ test("Nachrichten: immer Titel und Text, keine Gewohnheiten, passende Serie", ()
 test("Service Worker: Dateiliste ist vollständig und stimmt mit den Dateien überein", () => {
   const src = fs.readFileSync(new URL("sw.js", root), "utf8"), list = [...src.slice(src.indexOf("ASSETS = ["), src.indexOf("];")).matchAll(/"([^"]+)"/g)].map((m) => m[1]).filter((x) => x !== "./");
   for (const f of list) assert.ok(fs.existsSync(new URL(f, root)), f);
-  for (const d of ["js", "js/views", "js/world", "fonts", "vendor", "icons"]) for (const f of fs.readdirSync(new URL(d + "/", root))) if (/\.(js|woff2|svg|png)$/.test(f)) assert.ok(list.includes(`${d}/${f}`), `${d}/${f} fehlt in sw.js`);
+  for (const d of ["js", "js/views", "js/world", "fonts", "vendor", "icons", "icons/logos"]) for (const f of fs.readdirSync(new URL(d + "/", root))) if (/\.(js|woff2|svg|png)$/.test(f)) assert.ok(list.includes(`${d}/${f}`), `${d}/${f} fehlt in sw.js`);
   assert.match(src, /const VERSION = "fal-[^"]+";/);
 });
 
