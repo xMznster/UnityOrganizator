@@ -144,6 +144,14 @@ export const FALTER = [
 /* ---------- Auswertung ---------- */
 export const comboBonus = (n) => (n >= 10 ? 0.35 : n >= 8 ? 0.25 : n >= 6 ? 0.15 : n >= 4 ? 0.05 : 0);
 export const nextCombo = (n) => [4, 6, 8, 10].find((x) => x > n) || null;
+/** Woher kommt der Sprung zwischen zwei Ständen desselben Tages? p = was auf der Kachel steht. */
+export function gainParts(a, b, p) {
+  const parts = b.quests.filter((q) => q.done && !a.quests.some((x) => x.id === q.id && x.done)).map((q) => [`Aufgabe „${q.name}“`, q.p]);
+  if (b.clean > a.clean) parts.push(["Weiße Weste", b.clean - a.clean]);
+  const all = b.total - a.total, rest = all - p - parts.reduce((n, x) => n + x[1], 0);
+  if (rest) parts.unshift([rest > 0 ? "Multiplikator" : "Abzug", rest]);
+  return { all, parts };
+}
 export const CLEAN_BONUS = 15;
 export const JOURNAL = { win: 6, winMax: 5, note: 8 };
 export const STREAK_CAP = 20;

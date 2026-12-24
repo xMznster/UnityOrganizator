@@ -8,6 +8,7 @@ import * as store from "./store.js";
 import * as notify from "./notify.js";
 import { sfx, setSound } from "./sfx.js";
 import { applyTheme } from "./themes.js";
+import { applyLogo } from "./logos.js";
 import * as today from "./views/today.js";
 import * as garden from "./views/garden.js";
 import * as rank from "./views/rank.js";
@@ -26,12 +27,12 @@ function reckon() { app.today = dayNow(app.s.settings.dayStart); app.ev = evalua
 /** Kleine Zusammenfassung für den Service Worker. Enthält bewusst keine Namen von Gewohnheiten. */
 function summary() {
   const { s, ev } = app, d = ev.day, m = ev.months[monthKey(app.today)], b = ev.weeks[monday(app.today)].boss;
-  return { d: app.today, name: s.profile.name, total: d.total, goal: d.goal, met: d.met, slips: d.negN, streak: ev.streak, harvest: harvestOf(s), harvested: d.harvested, boss: b.dead ? null : b.name, next: m.rank.next?.name || null, missing: m.rank.missing, dayStart: s.settings.dayStart };
+  return { d: app.today, name: s.profile.name, total: d.total, goal: d.goal, met: d.met, slips: d.negN, streak: ev.streak, harvest: harvestOf(s), harvested: d.harvested, boss: b.dead ? null : b.name, next: m.rank.next?.name || null, missing: m.rank.missing, dayStart: s.settings.dayStart, logo: s.settings.logo };
 }
 app.commit = (fn) => { const before = app.ev, r = fn(app.s); reckon(); moments(before); store.save(app.s, app.sum); app.syncWorld(); app.render(); return r; };
 /** Ändert den Zustand, ohne neu zu zeichnen (beim Tippen in Textfeldern). */
 app.quiet = (fn) => { fn(app.s); reckon(); store.save(app.s, app.sum); };
-app.replace = (s) => { app.s = s; app.sel = ""; reckon(); app.sel = app.today; s.seen.level = app.ev.level.n; s.seen.falter = Object.keys(app.ev.falter); applyTheme(s.settings.theme); store.save(s, app.sum); app.syncWorld(); app.go(s.seen.intro ? "heute" : "intro"); };
+app.replace = (s) => { app.s = s; app.sel = ""; reckon(); app.sel = app.today; s.seen.level = app.ev.level.n; s.seen.falter = Object.keys(app.ev.falter); applyTheme(s.settings.theme); applyLogo(s.settings.logo); store.save(s, app.sum); app.syncWorld(); app.go(s.seen.intro ? "heute" : "intro"); };
 
 function moments(before) {
   const { s, ev } = app; if (!s.seen.intro) return; const k = monthKey(app.today);

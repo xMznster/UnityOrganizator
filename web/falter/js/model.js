@@ -130,7 +130,7 @@ export function createState(date = today()) {
       env: structuredClone(DEFAULT_ENV),
     },
     seen: { intro: false, level: 1, falter: [], month: null, week: null, year: null },
-    settings: { theme: "mohn", sound: true, dayStart: 3, euroPer: 5, euroCap: 50, quality: "auto", times: ["08:00", "13:30", "21:00"], push: null },
+    settings: { theme: "mohn", logo: "falter", sound: true, dayStart: 3, euroPer: 5, euroCap: 50, quality: "auto", times: ["08:00", "13:30", "21:00"], push: null },
   };
 }
 

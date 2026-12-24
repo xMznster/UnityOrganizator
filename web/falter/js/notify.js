@@ -12,7 +12,7 @@ export const message = (sum, now) => self.falterMessage(sum, now);
 const reg = () => Promise.race([navigator.serviceWorker.ready, new Promise((_, no) => setTimeout(() => no(new Error("Der Service Worker ist noch nicht bereit. Lade die App einmal neu.")), 6000))]);
 
 export async function allow() { if (!supported()) return "unsupported"; return Notification.requestPermission(); }
-export async function test(sum) { const m = message(sum), r = await reg(); await r.showNotification(m.title, { body: m.body, icon: "icons/icon-192.png", badge: "icons/icon-192.png", tag: "falter", data: { url: "./" } }); }
+export async function test(sum) { const m = message(sum), r = await reg(); await r.showNotification(m.title, { body: m.body, icon: `icons/logos/${sum.logo || "falter"}.png`, badge: "icons/icon-192.png", tag: "falter", data: { url: "./" } }); }
 
 /** Meldet das Gerät für Push an und liefert den Text für das GitHub-Secret. Der private Schlüssel wird nur auf dem Gerät erzeugt. */
 export async function pushConfig(times) {

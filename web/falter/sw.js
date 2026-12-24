@@ -4,9 +4,10 @@ const VERSION = "fal-1.0.0";
 const ASSETS = [
   "./", "index.html", "styles.css", "manifest.webmanifest",
   "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "icons/splash.svg",
+  "icons/logos/falter.png", "icons/logos/faust.png", "icons/logos/hantel.png", "icons/logos/gipfel.png", "icons/logos/flamme.png", "icons/logos/blitz.png", "icons/logos/schwert.png", "icons/logos/schild.png", "icons/logos/krone.png", "icons/logos/ziel.png", "icons/logos/schaedel.png", "icons/logos/haken.png",
   "fonts/bagel-fat-one.woff2", "fonts/big-shoulders-display.woff2", "fonts/caprasimo.woff2", "fonts/chonburi.woff2", "fonts/dela-gothic-one.woff2", "fonts/gasoek-one.woff2", "fonts/limelight.woff2", "fonts/martian-mono.woff2", "fonts/onest.woff2", "fonts/pixelify-sans.woff2",
   "vendor/three.core.min.js", "vendor/three.module.min.js",
-  "js/app.js", "js/catalog.js", "js/ctx.js", "js/emblems.js", "js/falter.js", "js/icons.js", "js/messages.js", "js/model.js", "js/notify.js", "js/score.js", "js/sfx.js", "js/store.js", "js/themes.js", "js/ui.js",
+  "js/app.js", "js/catalog.js", "js/ctx.js", "js/emblems.js", "js/falter.js", "js/icons.js", "js/logos.js", "js/messages.js", "js/model.js", "js/notify.js", "js/score.js", "js/sfx.js", "js/store.js", "js/themes.js", "js/ui.js",
   "js/views/ceremony.js", "js/views/garden.js", "js/views/intro.js", "js/views/journal.js", "js/views/me.js", "js/views/rank.js", "js/views/settings.js", "js/views/today.js",
   "js/world/creatures.js", "js/world/items.js", "js/world/kit.js", "js/world/sky.js", "js/world/world.js",
 ];
@@ -32,8 +33,8 @@ const summary = () => new Promise((ok) => {
   r.onsuccess = () => { try { const db = r.result, q = db.transaction("kv").objectStore("kv").get("summary"); q.onsuccess = () => { db.close(); ok(q.result || null); }; q.onerror = () => { db.close(); ok(null); }; } catch { ok(null); } };
 });
 self.addEventListener("push", (e) => e.waitUntil((async () => {
-  const m = self.falterMessage(await summary(), new Date());
-  await self.registration.showNotification(m.title, { body: m.body, icon: "icons/icon-192.png", badge: "icons/icon-192.png", tag: "falter", renotify: true, data: { url: "./" } });
+  const x = await summary(), m = self.falterMessage(x, new Date());
+  await self.registration.showNotification(m.title, { body: m.body, icon: `icons/logos/${x?.logo || "falter"}.png`, badge: "icons/icon-192.png", tag: "falter", renotify: true, data: { url: "./" } });
   try { await self.navigator.setAppBadge?.(1); } catch {}
 })()));
 self.addEventListener("notificationclick", (e) => {
