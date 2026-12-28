@@ -5,6 +5,7 @@ import crypto from "node:crypto";
 import * as M from "../falter/js/model.js";
 import * as S from "../falter/js/score.js";
 import * as C from "../falter/js/catalog.js";
+import * as F from "../falter/js/farm.js";
 import { PATHS } from "../falter/js/icons.js";
 import "../falter/js/messages.js";
 import { encrypt, vapid, due, config } from "../../tools/falter-push/send.mjs";
@@ -118,4 +119,39 @@ test("Push: Anmeldung ist gültig signiert, Zeiten treffen auch bei Zeitumstellu
   const T = ["08:00", "21:00"], z = "Europe/Berlin"; assert.deepEqual(due(T, z, Date.parse("2026-07-01T05:49:00Z"), Date.parse("2026-07-01T06:09:00Z")), ["08:00"]); assert.deepEqual(due(T, z, Date.parse("2026-12-01T06:49:00Z"), Date.parse("2026-12-01T07:09:00Z")), ["08:00"]); assert.deepEqual(due(T, z, Date.parse("2026-12-01T07:09:00Z"), Date.parse("2026-12-01T07:29:00Z")), []);
   assert.deepEqual(due(T, z, Date.parse("2026-12-01T07:00:00Z"), Date.parse("2026-12-01T07:01:00Z")), ["08:00"]); assert.deepEqual(due(T, z, Date.parse("2026-12-01T06:40:00Z"), Date.parse("2026-12-01T07:00:00Z")), [], "genau zum Start zählt erst im nächsten Lauf");
   assert.throws(() => config("{"), /unvollständig/); assert.throws(() => config("{}"), /passt nicht/);
+});
+
+test("Betriebe: Zeit, Lager, Helfer und Schub rechnen richtig", () => {
+  const f = F.newFarm(), t = 1e12; f.t = t; f.lvl.f_beet = 10; const r = F.totalRate(f); assert.ok(Math.abs(r - 1) < 1e-9);
+  let l = F.live(f, t + 60000); assert.ok(Math.abs(l.buf.f_beet - 60) < 1e-6); assert.equal(l.n, 0); assert.equal(f.t, t);
+  l = F.live(f, t + 1e9); assert.ok(Math.abs(l.wait - 7200) < 1e-6); assert.equal(l.fill.f_beet, 1);
+  F.settle(f, t + 1000); F.settle(f, t + 60000); assert.ok(Math.abs(F.reap(f) - 60) < 1e-6); assert.equal(F.settle(f, t), 0); // Uhr zurückgestellt
+  f.hf.f_beet = 1; f.t = t; f.boost = { x: 5, until: t + 10000 }; assert.ok(Math.abs(F.live(f, t + 20000).made - 60) < 1e-6);
+  f.boost.until = 0; assert.ok(Math.abs(F.live(f, t + 1e10).made - 8 * 3600) < 1e-3);
+});
+
+test("Betriebe: Kaufen zieht genau den Preis ab, nie ins Minus, Belohnung nur einmal", () => {
+  const f = F.newFarm(); assert.equal(F.buy(f, "f_beet"), false); F.earn(f, 5000); const b = F.BETRIEBE[0], m = F.maxBuy(f, b), c = F.buyCost(f, b, m);
+  assert.ok(c <= f.n && F.buyCost(f, b, m + 1) > f.n); assert.ok(F.buy(f, "f_beet", m)); assert.equal(f.n, 5000 - c); assert.equal(F.lvl(f, "f_beet"), m);
+  assert.ok(F.reward(f, START, "lesen", 1, 10) > 0); assert.equal(F.reward(f, START, "lesen", 1, 10), 0); assert.ok(F.reward(f, START, "lesen", 2, 10) > 0);
+  F.earn(f, 1e12); F.market(f, START); assert.equal(F.deliver(f, 2, false), 0); assert.equal(F.deliver(f, 0, false), 10); assert.equal(F.deliver(f, 0, true), 0);
+});
+
+test("Betriebe: Disziplin treibt an, Unkraut bremst, Schwärmen lässt den Rest in Ruhe", () => {
+  const s = M.createState(START); tap(s, START, GOOD); const ev = S.evaluate(s, START), f = s.farm, lazy = F.drive(f).x; f.ctx = C.farmCtx(s, ev); assert.ok(F.drive(f).x > lazy + 0.5); assert.ok(F.drive(f, { ...f.ctx, weeds: 5 }).x < F.drive(f).x);
+  const w = ev.wallet; f.pts = 25; assert.equal(S.evaluate(s, START).wallet, w + 25); assert.equal(S.evaluate(s, START).months["2026-03"].points, ev.months["2026-03"].points);
+  F.earn(f, 1e12); f.lvl.f_beet = 30; const days = JSON.stringify(s.days), q = F.swarm(f, 1e12); assert.ok(q > 0); assert.equal(f.q, q); assert.deepEqual(f.lvl, {}); assert.equal(JSON.stringify(s.days), days); assert.equal(F.swarm(f, 1e12), 0);
+});
+
+test("Betriebe: Alte Spielstände bleiben erhalten, kaputte Werte werden abgefangen", () => {
+  const s = M.createState(START); tap(s, START, GOOD); s.spent = 77; const old = JSON.parse(JSON.stringify(s)); delete old.farm; const r = M.normalize(old, START);
+  assert.deepEqual({ ...r, farm: 0 }, { ...s, farm: 0 }); assert.deepEqual(r.farm, F.newFarm()); assert.equal(S.evaluate(r, START).wallet, S.evaluate(s, START).wallet);
+  const f = F.normalizeFarm({ n: "viel", all: -3, lvl: { f_beet: 1e99, quatsch: 4, f_stock: "x" }, up: ["a", "lager1", "lager1"], kr: 7, boost: null, got: [], mkt: { done: "x" }, ctx: { attrs: 3 }, pos: { f_beet: { x: "a" } } }); assert.ok(Number.isFinite(F.totalRate(f)) && F.live(f).n === 0); assert.deepEqual(f.up, ["lager1"]);
+  for (const b of F.BETRIEBE) f.lvl[b.id] = 60; f.pos.f_beet = { x: 1, z: 2, r: 1, c: "#ff0000" }; f.ctx = C.farmCtx(r, S.evaluate(r, START)); assert.deepEqual(F.normalizeFarm(JSON.parse(JSON.stringify(f))), f);
+});
+
+test("Betriebe: Verweise, Symbole und Zahlen", () => {
+  for (const x of [...F.FORSCHUNG, ...F.KRONEN]) assert.ok(!x.icon || PATHS[x.icon], x.icon); for (const b of F.BETRIEBE) { assert.ok(C.WEATHERS.some((w) => w.id === b.weather) && M.ATTRS[b.attr] && C.TINTS[b.tint][b.c]); assert.equal(C.itemDef(b.id), b); }
+  for (const l of [F.FORSCHUNG, F.KRONEN, F.ABZEICHEN, F.BETRIEBE]) assert.equal(new Set(l.map((x) => x.id)).size, l.length);
+  assert.deepEqual([0, 5.25, 999, 12345, 1e6, 1.239e9, 1e12, 1e15].map(F.fmt), ["0", "5,3", "999", "12.345", "1 Mio.", "1,23 Mrd.", "1 Bio.", "1 Brd."]);
 });

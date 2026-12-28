@@ -1,9 +1,9 @@
 // Falter – Start, Zustand, Navigation. Ansichten liegen in js/views, die Insel in js/world.
 import { app } from "./ctx.js";
-import { patch, setThumbs, refreshSheets, on, toast, $, closeAll, icon, calm } from "./ui.js";
+import { patch, setThumbs, refreshSheets, on, act, toast, $, closeAll, icon, calm } from "./ui.js";
 import { createState, normalize, today as dayNow, monthKey, monday, yearKey } from "./model.js";
 import { evaluate, dueClosings, FALTER } from "./score.js";
-import { harvestOf, ITEMS, DIMS } from "./catalog.js";
+import { harvestOf, farmCtx, ITEMS, DIMS } from "./catalog.js";
 import * as store from "./store.js";
 import * as notify from "./notify.js";
 import { sfx, setSound } from "./sfx.js";
@@ -11,6 +11,8 @@ import { applyTheme } from "./themes.js";
 import { applyLogo } from "./logos.js";
 import * as today from "./views/today.js";
 import * as garden from "./views/garden.js";
+import * as farm from "./views/farm.js";
+import { settle, market, badges, titel } from "./farm.js";
 import * as rank from "./views/rank.js";
 import * as journal from "./views/journal.js";
 import * as me from "./views/me.js";
@@ -29,10 +31,15 @@ function summary() {
   const { s, ev } = app, d = ev.day, m = ev.months[monthKey(app.today)], b = ev.weeks[monday(app.today)].boss;
   return { d: app.today, name: s.profile.name, total: d.total, goal: d.goal, met: d.met, slips: d.negN, streak: ev.streak, harvest: harvestOf(s), harvested: d.harvested, boss: b.dead ? null : b.name, next: m.rank.next?.name || null, missing: m.rank.missing, dayStart: s.settings.dayStart, logo: s.settings.logo };
 }
-app.commit = (fn) => { const before = app.ev, r = fn(app.s); reckon(); moments(before); store.save(app.s, app.sum); app.syncWorld(); app.render(); return r; };
+/** Betriebe auf den neuen Stand bringen: Antrieb, Tagesmarkt, Abzeichen. */
+function works(t0) {
+  const { s, ev } = app, f = s.farm; f.ctx = farmCtx(s, ev); if (f.gift) market(f, app.today); if (!s.seen.intro) return; const a = badges(f), t = titel(f);
+  if (t0 != null && t.i > t0) { sfx("up"); app.world?.party(); toast(`Dein Betrieb ist jetzt: ${t.name}`, { ic: "crown", tone: "good", ms: 4500 }); } else if (a.length) toast(`Abzeichen: ${a.map((x) => x.name).join(", ")}. Ertrag +${a.length * 3} %.`, { ic: "medal", tone: "good" });
+}
+app.commit = (fn) => { const before = app.ev, t0 = titel(app.s.farm).i; settle(app.s.farm); const r = fn(app.s); reckon(); works(t0); moments(before); store.save(app.s, app.sum); app.syncWorld(); app.render(); return r; };
 /** Ändert den Zustand, ohne neu zu zeichnen (beim Tippen in Textfeldern). */
 app.quiet = (fn) => { fn(app.s); reckon(); store.save(app.s, app.sum); };
-app.replace = (s) => { app.s = s; app.sel = ""; reckon(); app.sel = app.today; s.seen.level = app.ev.level.n; s.seen.falter = Object.keys(app.ev.falter); applyTheme(s.settings.theme); applyLogo(s.settings.logo); store.save(s, app.sum); app.syncWorld(); app.go(s.seen.intro ? "heute" : "intro"); };
+app.replace = (s) => { app.s = s; app.sel = ""; settle(s.farm); reckon(); works(); app.sel = app.today; s.seen.level = app.ev.level.n; s.seen.falter = Object.keys(app.ev.falter); applyTheme(s.settings.theme); applyLogo(s.settings.logo); store.save(s, app.sum); app.syncWorld(); app.go(s.seen.intro ? "heute" : "intro"); };
 
 function moments(before) {
   const { s, ev } = app; if (!s.seen.intro) return; const k = monthKey(app.today);
@@ -63,11 +70,11 @@ function gate() { if (!app.world) return; const hid = spacer && view.scrollTop >
 /* ---------- Zeichnen ---------- */
 app.render = () => {
   const v = app.view; patch(view, VIEWS[v].render()); view.className = `v-${v}`; document.body.dataset.view = v; const d = app.ev.day;
-  patch(nav, NAV.map(([id, ic, name]) => `<button data-a="go|${id}" class="${v === id ? "on" : ""}" ${v === id ? `aria-current="page"` : ""}>${icon(ic)}<span>${name}</span>${id === "ich" && app.ev.talents ? `<i class="dot"></i>` : id === "heute" && v !== "heute" && d.met && !d.harvested ? `<i class="dot"></i>` : ""}</button>`).join("")); nav.hidden = v === "intro";
+  patch(nav, NAV.map(([id, ic, name]) => `<button data-a="go|${id}" class="${v === id ? "on" : ""}" ${v === id ? `aria-current="page"` : ""}>${icon(ic)}<span>${name}</span>${id === "ich" && app.ev.talents ? `<i class="dot"></i>` : (id === "heute" && v !== "heute" && d.met && !d.harvested) || (id === "garten" && v !== "garten" && (farm.badge() || !app.s.farm.gift)) ? `<i class="dot"></i>` : ""}</button>`).join("")); nav.hidden = v === "intro";
   refreshSheets(); layout(); const n = $("#note"); if (n && document.activeElement !== n) { n.style.height = "auto"; n.style.height = `${Math.min(420, n.scrollHeight + 2)}px`; }
 };
 app.go = (v, sub) => {
-  if (sub && v === "rang") rank.setTab(sub); if (v !== app.view) { scrolls[app.view] = view.scrollTop; if (app.view === "garten") garden.leave(); if (v === "buch") journal.reset(); app.view = v; view.replaceChildren(); app.render(); view.scrollTop = v === "heute" || v === "ich" ? 0 : scrolls[v] || 0; view.classList.add("enter"); setTimeout(() => view.classList.remove("enter"), 400); gate(); if (v !== "intro") try { history.replaceState(null, "", v === "heute" ? "./" : `./#${v}`); } catch {} } else { app.render(); if (!sub) view.scrollTo({ top: 0, behavior: calm() ? "auto" : "smooth" }); }
+  if (sub && v === "rang") rank.setTab(sub); if (v !== app.view) { scrolls[app.view] = view.scrollTop; if (app.view === "garten") garden.leave(); if (v === "buch") journal.reset(); app.view = v; view.replaceChildren(); app.render(); view.scrollTop = v === "heute" || v === "ich" ? 0 : scrolls[v] || 0; view.classList.add("enter"); if (v === "garten") farm.hello(); setTimeout(() => view.classList.remove("enter"), 400); gate(); if (v !== "intro") try { history.replaceState(null, "", v === "heute" ? "./" : `./#${v}`); } catch {} } else { app.render(); if (!sub) view.scrollTo({ top: 0, behavior: calm() ? "auto" : "smooth" }); }
 };
 on({ go: (v) => { closeAll(); sfx("tick"); app.go(v); }, stage: (_, el, e) => app.world?.tap(e.clientX, e.clientY) });
 view.addEventListener("scroll", gate, { passive: true }); addEventListener("resize", layout);
@@ -85,18 +92,18 @@ async function startWorld() {
   try {
     const { World } = await import("./world/world.js"); const w = (app.world = new World($("#world"), { quality: app.s.settings.quality })); setThumbs((t, l, c) => w.thumb(t, l, c));
     w.on("gardener", () => { sfx("tick"); if (app.view !== "garten" || !garden.state.edit) say(today.coachLine()); }).on("boss", () => { sfx("hit"); const b = app.ev.weeks[monday(app.today)].boss; toast(`${b.name}: „${b.line}“ Noch ${b.hp} Leben.`, { ic: "bug" }); }).on("lost", () => toast("Die 3D-Ansicht macht kurz Pause.", { ic: "info" })).on("restored", () => location.reload());
-    garden.onWorld(w); app.syncWorld(); gate(); layout();
+    garden.onWorld(w); w.on("reap", (t) => act("freap", t)); app.syncWorld(); gate(); layout();
   } catch (e) { console.error(e); document.body.classList.add("no3d"); if (app.s.seen.intro) toast("3D läuft auf diesem Gerät nicht. Alles andere geht trotzdem.", { ic: "warning", ms: 6000 }); }
 }
-function tickDay() { if (dayNow(app.s.settings.dayStart) !== app.today) { const was = app.sel === app.today; reckon(); if (was) app.sel = app.today; moments(null); app.syncWorld(); app.render(); } }
+function tickDay() { if (dayNow(app.s.settings.dayStart) !== app.today) { const was = app.sel === app.today; settle(app.s.farm); reckon(); works(); store.save(app.s, app.sum); if (was) app.sel = app.today; moments(null); app.syncWorld(); app.render(); } }
 async function boot() {
   store.setErrorHandler(() => toast("Speichern hat nicht geklappt. Ist der Speicher voll? Sichere deine Daten in den Einstellungen.", { ic: "warning", ms: 8000 }));
   let s = null; try { const raw = await store.load(); if (raw) s = normalize(raw); } catch (e) { console.error(e); const l = await store.backups().catch(() => []); for (const b of l) try { s = normalize(b.s); break; } catch {} }
-  app.s = s || createState(); app.today = dayNow(app.s.settings.dayStart); app.sel = app.today; setSound(app.s.settings.sound); applyTheme(app.s.settings.theme); reckon();
-  const hash = location.hash.slice(1); app.view = app.s.seen.intro ? (VIEWS[hash] && hash !== "intro" ? hash : "heute") : "intro"; app.render(); document.body.classList.add("ready"); await startWorld(); if (app.s.seen.intro) closings();
+  app.s = s || createState(); app.today = dayNow(app.s.settings.dayStart); app.sel = app.today; setSound(app.s.settings.sound); applyTheme(app.s.settings.theme); const away = farm.catchUp(); reckon(); works();
+  const hash = location.hash.slice(1); app.view = app.s.seen.intro ? (VIEWS[hash] && hash !== "intro" ? hash : "heute") : "intro"; app.render(); document.body.classList.add("ready"); await startWorld(); if (app.s.seen.intro) { closings(); store.save(app.s, app.sum); if (app.view === "garten") farm.hello(); farm.welcome(away); }
   $("#splash").classList.add("out"); setTimeout(() => $("#splash").remove(), 600); navigator.storage?.persist?.().catch(() => {}); notify.badge(0);
   if (store.volatile() || window.FALTER_PREVIEW) toast(window.FALTER_PREVIEW ? "Vorschau: Hier wird nichts dauerhaft gespeichert." : "Privates Fenster: Hier wird nichts dauerhaft gespeichert.", { ic: "warning", ms: 7000 });
-  setInterval(tickDay, 30000); document.addEventListener("visibilitychange", async () => { if (document.hidden) { store.flush(); const d = app.ev.day; notify.badge(d.met || !app.s.seen.intro ? 0 : 1); } else { notify.badge(0); const s2 = await store.newer().catch(() => null); if (s2) { app.s = normalize(s2); reckon(); app.syncWorld(); app.render(); } tickDay(); } }); addEventListener("pagehide", () => store.flush());
+  setInterval(tickDay, 30000); setInterval(farm.tick, 250); document.addEventListener("visibilitychange", async () => { if (document.hidden) { store.flush(); const d = app.ev.day; notify.badge(d.met || !app.s.seen.intro ? 0 : 1); } else { notify.badge(0); const s2 = await store.newer().catch(() => null); if (s2) { app.s = normalize(s2); } const away = farm.catchUp(); if (s2) { reckon(); app.syncWorld(); app.render(); } tickDay(); app.quiet(() => {}); farm.welcome(away); } }); addEventListener("pagehide", () => store.flush());
 }
 if ("serviceWorker" in navigator && location.protocol !== "file:" && !window.FALTER_PREVIEW) addEventListener("load", async () => {
   try {

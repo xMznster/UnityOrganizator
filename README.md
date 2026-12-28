@@ -38,6 +38,7 @@ Eigenständige App (PWA) im selben Repository: **https://xmznster.github.io/Unit
 
 - **Tag:** gute Dinge und Ausrutscher abhaken (alles selbst anlegbar, eigene Punkte), Erfolgsmomente, Notiz, Stimmung, verdientes Geld, Aufgaben, Multiplikator aus Serie, Kombo und Rückenwind
 - **Garten:** 3D-Insel mit 79 Objekten (ausbaubar, umfärbbar), Himmel, Wetter, Gestirne, Gräser und 13 Dimensionen. Bezahlt wird mit Punkten, für die Ränge zählen sie trotzdem weiter
+- **Betriebe:** zwölf ausbaubare Betriebe auf der Insel machen mit der Zeit Nektar, auch bei geschlossener App. Helfer, 86 Forschungen, Markt, Goldbienen, Schwärmen mit Dauerbonus. Das Tempo hängt vom Tagesfortschritt und der Serie ab, Ränge bleiben davon unberührt
 - **Ränge:** Woche (Windrad, zählt Beständigkeit), Monat (Ranke von Eisen bis „The One and Only One“), Jahr (Baum mit Jahresringen, schrumpft nie)
 - **Figur:** Level, Talente, fünf Eigenschaften, Garderobe, Faltersammlung
 - **Erinnerungen:** als Kalendertermine oder als echte Push-Nachricht über den Workflow `falter-push.yml` (Einrichtung in der App unter Ich → Einstellungen → Erinnerungen)
