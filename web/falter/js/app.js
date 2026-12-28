@@ -59,7 +59,7 @@ app.syncWorld = () => {
 };
 const MODE = { heute: "today", garten: "garden", ich: "me", rang: "off", buch: "off", intro: "today" };
 function layout() {
-  const st = $(".stage", view); spacer = st ? st.offsetHeight : 0; if (!app.world) return; const H = innerHeight, box = $("#sheets .half .sheet"), nb = document.body.classList.contains("nonav") ? 0 : nav.offsetHeight, dock = $(".dock", view);
+  const st = $(".stage", view); spacer = st ? st.offsetHeight : 0; if (!app.world) return; const H = document.body.clientHeight, box = $("#sheets .half .sheet"), nb = document.body.classList.contains("nonav") ? 0 : nav.offsetHeight, dock = $(".dock", view);
   if (innerWidth > H && H <= 500) app.world.setFrame(app.view === "garten" || !spacer ? 1 : (spacer + 26) / H, Math.max(nav.offsetWidth * (nb ? 1 : 0), box ? box.offsetWidth : 0, dock ? dock.offsetWidth + nav.offsetWidth : 0));
   else app.world.setFrame(app.view === "garten" ? (box ? Math.max(0.3, (H - box.offsetHeight) / H) : (H - nb - (dock ? dock.offsetHeight * 0.75 : 0)) / H) : box ? Math.max(0.3, (H - box.offsetHeight + 10) / H) : spacer ? (spacer + 26) / H : 1);
   gate();
