@@ -23,6 +23,18 @@
     document.querySelector('link[rel="apple-touch-icon"]').href = document.querySelector('link[rel="icon"]').href = `icons/logos/${logo}.png`;
   </script>
   <script>try { document.documentElement.dataset.theme = localStorage.getItem("falter.theme") || "mohn"; } catch (e) {}</script>
+  <script>
+    // iOS 26 meldet Apps vom Home-Bildschirm eine Höhe ohne Statusleiste, unten bliebe ein leerer Streifen.
+    // Dort füllt die App immer den ganzen Bildschirm, also gilt die echte Bildschirmhöhe.
+    (() => {
+      if (navigator.standalone !== true || !/iPhone|iPod/.test(navigator.userAgent)) return;
+      const root = document.documentElement, fit = () => {
+        const quer = matchMedia("(orientation: landscape)").matches, a = Math.min(screen.width, screen.height), b = Math.max(screen.width, screen.height);
+        root.style.setProperty("--full", `${quer ? a : b}px`); root.classList.add("voll");
+      };
+      fit(); addEventListener("resize", fit); addEventListener("orientationchange", () => setTimeout(fit, 300)); addEventListener("pageshow", fit);
+    })();
+  </script>
 </head>
 <body>
   <canvas id="world" aria-label="Deine Garteninsel in 3D"></canvas>
