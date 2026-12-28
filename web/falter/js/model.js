@@ -1,4 +1,5 @@
 // Falter – Datenmodell: Zustand, Vorlagen, Datumsrechnung. Reine Funktionen, ohne DOM (siehe web/test/falter.test.mjs).
+import { newFarm, normalizeFarm } from "./farm.js";
 
 export const SCHEMA = 1;
 export const EDIT_DAYS = 3;          // so viele Tage rückwirkend darf nachgetragen werden
@@ -129,6 +130,7 @@ export function createState(date = today()) {
       own: { sky: ["heimat"], weather: ["klar", "wolken"], orb: ["sonne", "keins"], floats: ["voegel"], grass: ["wiese"], rock: ["erde"], dim: ["heimat"] },
       env: structuredClone(DEFAULT_ENV),
     },
+    farm: newFarm(),
     seen: { intro: false, level: 1, falter: [], month: null, week: null, year: null },
     settings: { theme: "mohn", logo: "falter", sound: true, dayStart: 3, euroPer: 5, euroCap: 50, quality: "auto", times: ["08:00", "13:30", "21:00"], push: null },
   };
@@ -182,9 +184,10 @@ export function normalize(raw, date = today()) {
   s.spent = num(raw.spent, -1e9, 1e9, 0);
   const g = raw.garden || {};
   s.garden = { ...base.garden, ...g, own: { ...base.garden.own, ...g.own }, env: { ...base.garden.env, ...g.env, custom: { ...base.garden.env.custom, ...g.env?.custom } } };
-  s.garden.size = Math.round(num(g.size, 0, 5, 0));
+  s.garden.size = Math.round(num(g.size, 0, 6, 0));
   s.garden.items = (Array.isArray(s.garden.items) ? s.garden.items : []).filter((i) => i && typeof i.type === "string")
     .map((i) => ({ id: str(i.id, 40) || uid(), type: i.type, lvl: Math.round(num(i.lvl, 1, 5, 1)), x: num(i.x, -20, 20, 0), z: num(i.z, -20, 20, 0), r: Math.round(num(i.r, 0, 3, 0)), c: /^#[0-9a-f]{6}$/i.test(i.c) ? i.c : Math.round(num(i.c, 0, 30, 0)) }));
+  s.farm = normalizeFarm(raw.farm);
   s.seen = { ...base.seen, ...raw.seen };
   s.settings = { ...base.settings, ...raw.settings };
   return s;

@@ -284,7 +284,7 @@ export function evaluate(s, today, now = Date.now()) {
     today, days, day: days[today], months, weeks, years, streak, best: c.best, xp, level: lvl, title: titleOf(lvl.n),
     attrs: Object.fromEntries(Object.entries(attrXp).map(([k, v]) => [k, attrLevel(v)])),
     talents: Math.max(0, lvl.n - 1 - s.perks.length),
-    lifetime: net, harvest, claimed, wallet: Math.round(START_CAPITAL + net + harvest + claimed - s.spent),
+    lifetime: net, harvest, claimed, wallet: Math.round(START_CAPITAL + net + harvest + claimed + (s.farm?.pts || 0) - s.spent),
     weeds, falter: found, counters: c, habitStats, jokersLeft, topTier: c.tier,
   };
 }

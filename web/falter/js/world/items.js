@@ -1,5 +1,6 @@
 // Falter – alle Pflanzen, Bauten, Deko und Exoten als prozedurale Modelle. Jede Funktion: (k: Kit, L: Level 1–5, c: Farbe).
 import { Kit, tone, mix } from "./kit.js";
+import { WORKS } from "./works.js";
 
 const HOLZ = "#96643f", DUNKEL = "#5f3d28", STEIN = "#bdb7ad", GRAU = "#8b8f98", CREME = "#f6eedd", GRUEN = "#4d9440", GOLD = "#ffc83a", SCHWARZ = "#23222b", WEISS = "#fbf8f0";
 const ball = (x, y, z, sx, sy = sx, sz = sx, r) => ({ t: "ball", p: [x, y, z], s: [sx, sy, sz], r });
@@ -297,7 +298,7 @@ const cache = new Map();
 /** Fertiges Kit (gecacht) für Typ, Level, Farbe. */
 export function build(type, lvl, color, seed = 0) {
   const key = `${type}|${lvl}|${color}|${seed}`;
-  if (!cache.has(key)) { const k = new Kit(`${type}${seed}`); (B[type] || B.kugel)(k, lvl, color); cache.set(key, k); }
+  if (!cache.has(key)) { const k = new Kit(`${type}${seed}`); (WORKS[type] || B[type] || B.kugel)(k, lvl, color); cache.set(key, k); }
   return cache.get(key);
 }
-export const hasModel = (t) => !!B[t];
+export const hasModel = (t) => !!(B[t] || WORKS[t]);

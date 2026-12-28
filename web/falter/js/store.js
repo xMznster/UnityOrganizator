@@ -15,16 +15,25 @@ export async function put(entries) {
 export async function keys() { await open(); return mem ? [...mem.keys()] : req(db.transaction(ST).objectStore(ST).getAllKeys()); }
 export const volatile = () => !!mem;
 
-export async function load() { const r = await get("state"); if (r) last = r.t; return r?.s || null; }
+/** Notfach: Beim Verlassen wird sofort in localStorage geschrieben, weil IndexedDB dafür zu langsam sein kann. */
+const FAST = "falter.last"; let busy = null, first = null;
+const stash = (r) => { try { localStorage.setItem(FAST, JSON.stringify(r)); } catch {} };
+const unstash = () => { try { return JSON.parse(localStorage.getItem(FAST)); } catch { return null; } };
+export async function load() { let r = (first = (await get("state")) || null); const f = unstash(); if (f?.s && f.t > (r?.t || 0)) r = f; if (r) last = r.t; return r?.s || null; }
 /** Neuerer Stand aus einem anderen Fenster? */
 export async function newer() { const r = await get("state"); if (r && r.t > last) { last = r.t; return r.s; } return null; }
 let onError = () => {}; export const setErrorHandler = (f) => (onError = f);
-async function write() {
-  const { s, sum } = pending; pending = null; const t = Date.now(); last = t;
-  try { const rec = { t, s: structuredClone(s) }, b = `backup:${day(0)}`; const e = { state: rec, summary: sum }; if (!write.day || write.day !== b) { const prev = await get("state"); if (prev) e[b] = prev; write.day = b; const old = (await keys()).filter((k) => String(k).startsWith("backup:")).sort().slice(0, -7); for (const k of old) e[k] = undefined; } await put(e); }
-  catch (e) { onError(e); }
+let chain = Promise.resolve();
+/** Immer nacheinander, sonst kann ein älterer Stand einen neueren überholen. */
+const write = () => { clearTimeout(timer); timer = 0; return (chain = chain.then(writeNow)); };
+async function writeNow() {
+  if (!pending) return; const { s, sum } = pending; pending = null; const t = Date.now(); last = t; busy = { t, s };
+  try {
+    const rec = { t, s: structuredClone(s) }, b = `backup:${day(0)}`, prev = writeNow.day !== b ? first : null; await put({ state: rec, summary: sum }); first = rec; if ((unstash()?.t || 0) <= t) try { localStorage.removeItem(FAST); } catch {} if (busy?.t === t) busy = null;
+    if (writeNow.day !== b) { writeNow.day = b; const e = prev ? { [b]: prev } : {}, old = (await keys()).filter((k) => String(k).startsWith("backup:") && k !== b).sort().slice(0, -6); for (const k of old) e[k] = undefined; await put(e); }
+  } catch (e) { onError(e); }
 }
 /** Speichert kurz nach der letzten Änderung; flush() sofort (beim Verlassen). */
-export function save(s, sum) { pending = { s, sum }; clearTimeout(timer); timer = setTimeout(write, 250); }
-export function flush() { if (pending) { clearTimeout(timer); return write(); } }
+export function save(s, sum) { pending = { s, sum }; timer ||= setTimeout(write, 250); }
+export function flush() { if (pending) stash({ t: Date.now(), s: pending.s }); else if (busy) stash(busy); return pending ? write() : chain; }
 export async function backups() { return Promise.all((await keys()).filter((k) => String(k).startsWith("backup:")).sort().reverse().map(async (k) => ({ d: k.slice(7), ...(await get(k)) }))); }

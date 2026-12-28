@@ -7,6 +7,13 @@ import { itemDef, TINTS, SIZES, GRASSES, ROCKS, inside, treeSpot, occupancy, cel
 import { rng, hash, clamp } from "../model.js";
 
 export const colorOf = (item) => { if (typeof item.c === "string") return item.c; const p = TINTS[itemDef(item.type).tint]; return p[item.c] ?? p[0]; };
+let dropT = null;
+function dropTex() {
+  if (dropT) return dropT; const c = document.createElement("canvas"); c.width = c.height = 128; const g = c.getContext("2d");
+  g.fillStyle = "#fffaf0"; g.beginPath(); g.arc(64, 64, 60, 0, 7); g.fill(); g.lineWidth = 5; g.strokeStyle = "#5a3210"; g.stroke();
+  g.fillStyle = "#f5a300"; g.beginPath(); g.moveTo(64, 20); g.bezierCurveTo(74, 44, 95, 58, 95, 78); g.arc(64, 78, 31, 0, Math.PI); g.bezierCurveTo(33, 58, 54, 44, 64, 20); g.fill(); g.fillStyle = "#ffe08a"; g.beginPath(); g.ellipse(52, 78, 6, 13, 0.4, 0, 7); g.fill();
+  dropT = new THREE.CanvasTexture(c); dropT.colorSpace = THREE.SRGBColorSpace; return dropT;
+}
 const EXP = 2.6;
 const lerp = (a, b, t) => a + (b - a) * t;
 const ease = (t) => 1 + 2.2 * Math.pow(t - 1, 3) + 1.2 * Math.pow(t - 1, 2);
@@ -114,10 +121,32 @@ export class World {
     }
     for (const [id, o] of this.map) if (!seen.has(id)) { this.items.remove(o); this.map.delete(id); }
     for (const [id, a] of this.animals) if (!seen.has(id)) { this.live.remove(a.g); this.animals.delete(id); }
-    this.perches = []; const b = new THREE.Box3();
+    this.syncWorks(); this.perches = []; const b = new THREE.Box3();
     for (const o of this.map.values()) { const d = itemDef(o.userData.item.type); if (["busch", "blume", "baum"].includes(d.cat)) { o.updateMatrixWorld(true); b.setFromObject(o); this.perches.push({ x: o.position.x, z: o.position.z, y: Math.min(2.6, b.max.y * 0.97) }); } }
     this.ready = true;
   }
+  /* ---------- Betriebe: Honigtropfen über vollen Lagern, Helferbienen ---------- */
+  syncWorks() {
+    this.works ||= new Map(); const b = new THREE.Box3();
+    for (const [id, w] of this.works) if (!this.map.has(id)) { this.live.remove(w.drop, w.bee); this.works.delete(id); }
+    for (const [id, o] of this.map) {
+      const it = o.userData.item; if (!itemDef(it.type)?.farm) continue; let w = this.works.get(id);
+      if (!w) { const drop = new THREE.Sprite((this.dropMat ||= new THREE.SpriteMaterial({ map: dropTex(), depthTest: false, transparent: true, fog: false }))); drop.renderOrder = 8; drop.visible = false; const bee = assemble(build("helfer", 1, "", 0)); bee.visible = false; this.live.add(drop, bee); w = { drop, bee, ph: hash(id) % 7 }; this.works.set(id, w); }
+      w.o = o; w.type = it.type; if (w.key !== o.userData.key) { w.key = o.userData.key; const s = o.scale.x; o.scale.setScalar(1); b.setFromObject(o); o.scale.setScalar(s); w.h = Math.min(2.4, Math.max(0.6, b.max.y - o.position.y)); }
+    }
+  }
+  /** fill: {typ: 0..1}, auto: {typ: Stufe des Helfers} */
+  setWorks(fill, auto) { this.wFill = fill; this.wAuto = auto; }
+  stepWorks(t, dt) {
+    for (const w of this.works?.values() || []) {
+      const p = w.o.position, f = this.wFill?.[w.type] || 0, on = this.mode === "garden" && !this.edit && f >= 0.04, a = t * 0.9 + w.ph;
+      w.drop.visible = on; if (on) { const s = (0.34 + 0.3 * f) * clamp(this.view.dist / 13, 0.75, 2.6) * (f >= 1 ? 1 + Math.sin(t * 5) * 0.07 : 1); w.drop.position.set(p.x, w.h + 0.42 + Math.sin(t * 1.8 + w.ph) * 0.06, p.z); w.drop.scale.setScalar(s); }
+      w.bee.visible = !!this.wAuto?.[w.type]; if (w.bee.visible) { const d = 0.55 + itemDef(w.type).size[1] * 0.2; w.bee.position.set(p.x + Math.cos(a) * d, w.h * 0.7 + 0.25 + Math.sin(t * 2.2 + w.ph) * 0.1, p.z + Math.sin(a) * d); w.bee.rotation.y = -a; w.bee.scale.setScalar(1.25); for (const [o, fn] of w.bee.userData.anims) fn(o, t, this.w); }
+    }
+  }
+  /** Bildschirmposition eines Betriebs, für schwebende Zahlen. */
+  workXY(type) { for (const w of this.works?.values() || []) if (w.type === type) { const p = w.o.position.clone(); p.y = w.h + 0.4; p.project(this.cam); if (p.z > 1) return null; return { x: ((p.x + 1) / 2) * this.W, y: ((1 - p.y) / 2) * this.H }; } return null; }
+  gather(type) { for (const w of this.works?.values() || []) if (w.type === type) this.puff(w.o.position, ["#f5a300", "#ffd86a", "#fff3c4"], { n: 22, spread: 0.6, rise: 1.7, size: 0.13, grav: 0.8, dur: 1.1, y: 0.3 }); }
   seat(o, it) { const c = center(it); o.position.set(c.x, 0, c.z); o.rotation.y = -it.r * Math.PI / 2; }
   pop(o) { o.userData.pop = 0.0001; this.puff(o.position, "#fff3d8"); }
 
@@ -168,7 +197,7 @@ export class World {
     for (let i = 0; i < max; i++) {
       const x = (r() * 2 - 1) * R, z = (r() * 2 - 1) * R, k = r(), a = r() * 6.28; if (!inside(R, x, z, 0.1)) continue;
       const cx = Math.round(x), cz = Math.round(z), it = this.occ.get(`${cx},${cz}`);
-      if (it) { const d = itemDef(it.type), fx = Math.abs(x - cx), fz = Math.abs(z - cz); if (!d) { if (Math.hypot(x - cx, z - cz) < 0.52) continue; } else if (d.cat === "bau" || ["gym", "trampolin", "feuer"].includes(d.id)) continue; else if (d.cat === "blume" ? Math.hypot(fx, fz) < 0.44 : d.flat ? k < 0.72 : Math.hypot(fx, fz) < 0.16) continue; }
+      if (it) { const d = itemDef(it.type), fx = Math.abs(x - cx), fz = Math.abs(z - cz); if (!d) { if (Math.hypot(x - cx, z - cz) < 0.52) continue; } else if (d.cat === "bau" || d.farm || ["gym", "trampolin", "feuer"].includes(d.id)) continue; else if (d.cat === "blume" ? Math.hypot(fx, fz) < 0.44 : d.flat ? k < 0.72 : Math.hypot(fx, fz) < 0.16) continue; }
       const patch = 0.5 + 0.3 * Math.sin(x * 0.8 + 1) * Math.cos(z * 0.9) + 0.25 * Math.sin(x * 2.3 + z * 1.9), h = (0.13 + 0.12 * k + 0.07 * patch) * (1 - 0.5 * clamp((Math.max(Math.abs(x), Math.abs(z)) / R - 0.88) / 0.12, 0, 1));
       p.set(x, -0.015, z); q.setFromAxisAngle(up, a); s.set(0.9 + k * 0.6, h, 0.9 + k * 0.6); m.setMatrixAt(n, M.compose(p, q, s));
       if (this.gd.check) c.copy((cx + cz) % 2 ? this.gA : this.gB); else c.lerpColors(this.gB, this.gA, clamp(patch * 0.8 + k * 0.35, 0, 1)); m.setColorAt(n++, c);
@@ -248,6 +277,7 @@ export class World {
     this.ground2(x, y); const hit = (list) => this.ray.intersectObjects(list, true).filter((h) => h.object.isMesh)[0]; const own = (o) => { while (o && !o.userData.item) o = o.parent; return o?.userData.item; };
     // kleine bewegliche Ziele großzügig treffen
     const near = (o, r, h = 0.4) => { const p = o.position.clone(); p.y += h; return this.ray.ray.distanceToPoint(p) < r; };
+    for (const w of this.works?.values() || []) if (w.drop.visible && near(w.drop, Math.max(0.36, w.drop.scale.x * 0.6), 0)) { this.emit("reap", w.type); return; }
     if (this.gard && near(this.gard.g, 0.5, 0.55)) { this.gard.wave(); this.emit("gardener"); return; }
     for (const f of this.flies) if (near(f.g, 0.4, 0)) { this.emit("falter", f.id); return; }
     if (this.boss?.g.visible && near(this.boss.g, 1.3, 0)) { this.boss.hit(); this.emit("boss"); return; }
@@ -289,6 +319,7 @@ export class World {
     const t = (this.t += dt), w = this.w; U.time.value = t; w.dt = dt; if (!this.state) return; this.sky.update(t, dt); w.night = U.night.value; this.aim(dt);
     const run = (g) => { for (const [o, f] of g.userData.anims || []) f(o, t, w); const p = g.userData.pop; if (p) { const q = Math.min(1, p + dt * 2.1); g.userData.pop = q >= 1 ? 0 : q; const s = q >= 1 ? 1 : Math.max(0.01, ease(q)); g.scale.setScalar(s); } };
     for (const o of this.items.children) run(o); for (const a of this.animals.values()) { run(a.g); a.update(t, dt); } this.gard?.update(t, dt, this.cam.position); for (const f of this.flies) f.update(t, dt); this.boss?.update(t, dt, this.state.boss?.hp ?? 0);
+    this.stepWorks(t, dt);
     for (const m of this.chips || []) { m.position.y = m.userData.y + Math.sin(t * 0.5 + m.userData.y * 3) * 0.14; m.rotation.y = t * 0.06; } if (this.edit) this.edit.o.position.y = 0.12 + Math.sin(t * 4) * 0.04;
     this.fx = this.fx.filter((f) => { f.t += dt / f.d; f.m.uniforms.uT.value = Math.min(1, f.t); if (f.t >= 1) { this.fxG.remove(f.p); f.p.geometry.dispose(); f.m.dispose(); return false; } return true; });
   }

@@ -7,9 +7,11 @@ import { uid, clamp, monthName, monthKey } from "../model.js";
 import { TIERS, FALTER } from "../score.js";
 import * as C from "../catalog.js";
 import { colorOf } from "../world/world.js";
+import * as farm from "./farm.js";
 
 const ui = { cat: "busch", tab: "dim", sel: null, edit: null, photo: false };
 export const state = ui;
+app.pickItem = (id) => { ui.sel = id; app.render(); };
 const lockText = (l) => (l.tier ? `Ab ${TIERS[l.tier].name} im Monat` : `Ab Level ${l.lvl}`);
 const thumb = (type, lvl, color) => `<span class="th" data-thumb="${type}|${lvl}|${color}"></span>`;
 const pay = (cost) => { if (app.ev.wallet >= cost) return true; sfx("no"); toast(`Dir fehlen ${(cost - app.ev.wallet).toLocaleString("de-DE")} Punkte. Heute schon alles abgehakt?`, { ic: "lock-simple" }); return false; };
@@ -17,9 +19,9 @@ const pay = (cost) => { if (app.ev.wallet >= cost) return true; sfx("no"); toast
 export function render() {
   const { s, ev } = app; if (ui.photo) return `<button class="photo-exit" data-a="photoOff">Tippen zum Zurückkehren</button>`;
   const e = ui.edit, n = s.garden.items.length;
-  return `<header class="top g"><div class="dt"><b>Dein Garten</b><span>${plural(n, "Objekt", "Objekte")}, Ernte ${C.harvestOf(s)} am Tag</span></div><button class="wallet${ev.wallet < 0 ? " debt" : ""}" data-a="walletInfo" aria-label="Guthaben">${seedMark}<b data-num="${ev.wallet}">${ev.wallet.toLocaleString("de-DE")}</b></button></header>
-  ${e ? editBar(e) : ui.sel ? itemCard() : `<nav class="tools">
-    <button data-a="shop">${icon("shopping-bag")}<span>Laden</span></button><button data-a="atelier">${icon("planet")}<span>Himmel</span></button><button data-a="islandGrow">${icon("island")}<span>Insel</span></button><button data-a="photo">${icon("camera")}<span>Foto</span></button><button data-a="center">${icon("crosshair")}<span>Mitte</span></button></nav>`}`;
+  return `<header class="top g"><div class="dt"><b>Dein Garten</b><span>${plural(n, "Objekt", "Objekte")}, Ernte ${C.harvestOf(s)} am Tag</span></div><button class="wallet${ev.wallet < 0 ? " debt" : ""}" data-a="walletInfo" aria-label="Guthaben">${seedMark}<b data-num="${ev.wallet}">${ev.wallet.toLocaleString("de-DE")}</b></button></header>${e ? "" : farm.hud()}
+  ${e ? editBar(e) : ui.sel ? itemCard() : `${farm.reapBar()}<nav class="tools">
+    <button data-a="farm">${icon("house-line")}<span>Betriebe</span>${farm.badge() ? `<i class="dot"></i>` : ""}</button>    <button data-a="shop">${icon("shopping-bag")}<span>Laden</span></button><button data-a="atelier">${icon("planet")}<span>Himmel</span></button><button data-a="islandGrow">${icon("island")}<span>Insel</span></button><button data-a="photo">${icon("camera")}<span>Foto</span></button><button data-a="center">${icon("crosshair")}<span>Mitte</span></button></nav>`}`;
 }
 
 /* ---------- Platzieren ---------- */
@@ -40,7 +42,7 @@ function place(type, near) {
 
 /* ---------- Ausgewähltes Objekt ---------- */
 function itemCard() {
-  const it = app.s.garden.items.find((i) => i.id === ui.sel); if (!it) { ui.sel = null; return render(); } const def = C.itemDef(it.type), up = C.upgradeCost(app.s, it), col = colorOf(it);
+  const it = app.s.garden.items.find((i) => i.id === ui.sel); if (!it) { ui.sel = null; return render(); } const def = C.itemDef(it.type); if (def.farm) return farm.card(it); const up = C.upgradeCost(app.s, it), col = colorOf(it);
   return `<section class="dock item"><button class="round sm x" data-a="unsel" aria-label="Schließen">${icon("x")}</button><div class="dh">${thumb(it.type, it.lvl, col)}<div><b>${def.name}</b><span>${def.text}</span><span class="lv" aria-label="Stufe ${it.lvl} von ${def.max}">${Array.from({ length: def.max }, (_, i) => `<i class="${i < it.lvl ? "on" : ""}"></i>`).join("")}</span></div></div>
     ${up ? `<button class="btn wide" data-a="upgrade">${thumb(it.type, it.lvl + 1, col)}<span>Ausbauen auf Stufe ${it.lvl + 1}</span>${price(up)}</button>` : def.max > 1 ? `<p class="sub">Voll ausgebaut.</p>` : ""}
     <div class="row3"><button class="btn ghost" data-a="move">${def.walk ? "Farbe" : "Versetzen"}</button><button class="btn ghost" data-a="again">Noch einen</button><button class="btn ghost" data-a="sell">Verkaufen</button></div></section>`;

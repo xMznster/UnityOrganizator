@@ -7,9 +7,9 @@ const ASSETS = [
   "icons/logos/falter.png", "icons/logos/faust.png", "icons/logos/hantel.png", "icons/logos/gipfel.png", "icons/logos/flamme.png", "icons/logos/blitz.png", "icons/logos/schwert.png", "icons/logos/schild.png", "icons/logos/krone.png", "icons/logos/ziel.png", "icons/logos/schaedel.png", "icons/logos/haken.png",
   "fonts/bagel-fat-one.woff2", "fonts/big-shoulders-display.woff2", "fonts/caprasimo.woff2", "fonts/chonburi.woff2", "fonts/dela-gothic-one.woff2", "fonts/gasoek-one.woff2", "fonts/limelight.woff2", "fonts/martian-mono.woff2", "fonts/onest.woff2", "fonts/pixelify-sans.woff2",
   "vendor/three.core.min.js", "vendor/three.module.min.js",
-  "js/app.js", "js/catalog.js", "js/ctx.js", "js/emblems.js", "js/falter.js", "js/icons.js", "js/logos.js", "js/messages.js", "js/model.js", "js/notify.js", "js/score.js", "js/sfx.js", "js/store.js", "js/themes.js", "js/ui.js",
-  "js/views/ceremony.js", "js/views/garden.js", "js/views/intro.js", "js/views/journal.js", "js/views/me.js", "js/views/rank.js", "js/views/settings.js", "js/views/today.js",
-  "js/world/creatures.js", "js/world/items.js", "js/world/kit.js", "js/world/sky.js", "js/world/world.js",
+  "js/app.js", "js/catalog.js", "js/ctx.js", "js/emblems.js", "js/falter.js", "js/farm.js", "js/icons.js", "js/logos.js", "js/messages.js", "js/model.js", "js/notify.js", "js/score.js", "js/sfx.js", "js/store.js", "js/themes.js", "js/ui.js",
+  "js/views/ceremony.js", "js/views/farm.js", "js/views/garden.js", "js/views/intro.js", "js/views/journal.js", "js/views/me.js", "js/views/rank.js", "js/views/settings.js", "js/views/today.js",
+  "js/world/creatures.js", "js/world/items.js", "js/world/kit.js", "js/world/sky.js", "js/world/works.js", "js/world/world.js",
 ];
 
 self.addEventListener("install", (e) => e.waitUntil(caches.open(VERSION).then((c) => c.addAll(ASSETS.map((u) => new Request(u, { cache: "reload" }))))));

@@ -1,5 +1,6 @@
 // Falter – Gartenkatalog: was man pflanzen, bauen, halten und am Himmel aufhängen kann. Nur Daten und Preise, kein 3D.
 import { perkRank } from "./score.js";
+import { BETRIEBE, betrieb } from "./farm.js";
 
 /* ---------- Farbtöne, die sich an jedem Objekt umstellen lassen ---------- */
 export const TINTS = {
@@ -109,7 +110,7 @@ export const ITEMS = [
   I("exot", "diamantrose", "Diamantrose", 1500, [1, 1], "glow", 1, "Nur für Diamant im Monat.", { tier: 5, c: 6 }),
   I("exot", "thron", "Thron des Einen", 3000, [2, 2], "glow", 1, "Es kann nur einen geben.", { tier: 6, c: 2 }),
 ];
-export const itemDef = (id) => ITEMS.find((i) => i.id === id);
+export const itemDef = (id) => ITEMS.find((i) => i.id === id) || betrieb(id);
 
 /* ---------- Himmel ---------- */
 // top, mid, low = Verlauf; sun = Lichtfarbe, amb = Schattenfarbe, s = Lichtstärke, st = Sterne 0..1, cl = Wolkenfarbe
@@ -248,6 +249,7 @@ export const SIZES = [
   { r: 7.8, cost: 2600 },
   { r: 9.0, cost: 5000 },
   { r: 10.4, cost: 9000 },
+  { r: 11.8, cost: 16000 },
 ];
 
 /* ---------- Platz auf der Insel ---------- */
@@ -299,6 +301,10 @@ export const sellValue = (item) => Math.floor(investedIn(item) * 0.6);
 export const gardenValue = (s) => Math.round(s.garden.items.reduce((sum, i) => sum + investedIn(i), 0) + SIZES.slice(1, s.garden.size + 1).reduce((a, b) => a + b.cost, 0));
 /** Ernte pro Tag, an dem das Tagesziel erreicht ist: 1,2 % vom Wert aller Objekte. */
 export const harvestOf = (s) => Math.max(1, Math.round(s.garden.items.reduce((sum, i) => sum + investedIn(i), 0) * 0.012 * (1 + 0.1 * perkRank(s, "ernte"))));
+
+/** Was die Betriebe über Disziplin und Garten wissen müssen. */
+export const farmCtx = (s, ev) => ({ prog: Math.min(1.5, Math.max(0, ev.day.total / ev.day.goal)), streak: ev.streak, weeds: ev.weeds, beauty: gardenValue(s), weather: s.garden.env.weather, attrs: Object.fromEntries(Object.entries(ev.attrs).map(([k, a]) => [k, a.n])) });
+export { BETRIEBE };
 
 export const ENV_LISTS = { sky: SKIES, weather: WEATHERS, orb: ORBS, floats: FLOATS, grass: GRASSES, rock: ROCKS };
 export const envDef = (kind, id) => ENV_LISTS[kind].find((x) => x.id === id) || ENV_LISTS[kind][0];
