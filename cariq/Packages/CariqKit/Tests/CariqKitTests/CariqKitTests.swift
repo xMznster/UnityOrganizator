@@ -236,9 +236,7 @@ private func play(_ player: inout PlayerProgress, _ catalog: Catalog, _ focus: F
 
     /// The catalogue that ships with the app.
     @Test func shippedCatalogue() throws {
-        let folder = URL(filePath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
-            .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().appending(path: "App/Resources/Catalog")
-        let catalog = try Catalog(data: Data(contentsOf: folder.appending(path: "catalog.json")))
+        let catalog = try shipped()
         #expect(catalog.vehicles.count >= 100)
         for vehicle in catalog.vehicles {
             let g = vehicle.generation
@@ -246,9 +244,155 @@ private func play(_ player: inout PlayerProgress, _ catalog: Catalog, _ focus: F
             #expect(!g.sources.isEmpty, "\(g.id) has no source")
             #expect(g.productionStart > 1900 && g.productionStart <= (g.productionEnd ?? 9999), "\(g.id)")
             for photo in g.photos {
-                #expect(FileManager.default.fileExists(atPath: folder.appending(path: "photos/\(photo.file)").path), "\(photo.file)")
+                #expect(FileManager.default.fileExists(atPath: catalogFolder.appending(path: "photos/\(photo.file)").path), "\(photo.file)")
                 #expect(!photo.author.isEmpty && !photo.license.isEmpty, "\(photo.file) lacks a credit")
             }
         }
+    }
+
+    @Test func shippedEngines() throws {
+        let catalog = try shipped()
+        #expect(catalog.powertrains.count > 1000)
+        for vehicle in catalog.vehicles {
+            let variants = catalog.variants(of: vehicle.id)
+            #expect(variants.isEmpty == (vehicle.generation.engineSource == nil), "\(vehicle.id)")
+            for v in variants {
+                let p = v.powertrain, e = v.engine
+                #expect((20...1500).contains(p.powerKW), "\(p.id)")
+                #expect(e.manufacturerID == vehicle.manufacturer.id, "\(p.id)")
+                #expect((e.displacementCC == nil) == (e.fuel == .electric), "\(p.id)")
+                #expect((500...8500).contains(e.displacementCC ?? 1000), "\(p.id)")
+                if let start = p.productionStart {
+                    #expect(start >= vehicle.generation.productionStart && start <= (p.productionEnd ?? 9999), "\(p.id)")
+                }
+                if let layout = e.layout { #expect(layout.hasSuffix(String(e.cylinders ?? 0)), "\(p.id)") }
+            }
+        }
+        // Figures known from elsewhere, so a parser change that shifts columns cannot slip through.
+        func kW(_ car: String, _ badge: String) -> [Int] {
+            catalog.variants(of: car).filter { $0.badge == badge }.map(\.powertrain.powerKW)
+        }
+        #expect(kW("bmw-3er-e46", "M3") == [252])
+        #expect(kW("volkswagen-golf-v", "3.2 R32") == [184])
+        #expect(kW("audi-a4-b5", "RS4") == [280])
+        #expect(kW("ferrari-f40-f120", "F40") == [352])
+        #expect(kW("mercedes-c-klasse-w204", "C 63 AMG") == [336])
+        #expect(kW("porsche-carrera-gt-980", "Carrera GT") == [450])
+    }
+}
+
+private let catalogFolder = URL(filePath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+    .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().appending(path: "App/Resources/Catalog")
+
+private func shipped() throws -> Catalog {
+    try Catalog(data: Data(contentsOf: catalogFolder.appending(path: "catalog.json")))
+}
+
+@Suite struct TopicTests {
+    /// Every car in the pool must yield a fair question, whatever the dice say.
+    @Test func engineQuestionsHaveOneRightAnswer() throws {
+        let catalog = try shipped()
+        let builder = RoundBuilder(catalog: catalog)
+        let pool = builder.pool(for: .engines, progress: PlayerProgress(), day: today)
+        #expect(pool.count > 90)
+        var kinds: Set<String> = []
+        for (n, vehicle) in pool.enumerated() {
+            for seed in 0..<12 {
+                var rng = SeededGenerator(seed: UInt64(n * 100 + seed))
+                guard let q = EngineQuestions(catalog: catalog).question(0, about: vehicle, using: &rng) else {
+                    Issue.record("no question about \(vehicle.id)")
+                    continue
+                }
+                #expect(q.options.count == 4 && Set(q.options.map(\.title)).count == 4, "\(vehicle.id) \(q.options)")
+                #expect(q.options.contains { $0.id == q.answerID }, "\(vehicle.id)")
+                let variants = catalog.variants(of: vehicle.id)
+                switch q.kind {
+                case .strongest:
+                    kinds.insert("strongest")
+                    #expect(q.options.first { $0.id == q.answerID }!.powerPS == q.options.compactMap(\.powerPS).max(), "\(vehicle.id)")
+                    for option in q.options {
+                        #expect(Set(variants.filter { $0.badge == option.title }.map(\.powertrain.powerPS)) == [option.powerPS!], "\(vehicle.id)")
+                    }
+                case .engine(let topic, let variant):
+                    kinds.insert("\(topic)")
+                    let same = variants.filter { $0.badge == variant.badge }
+                    let wrong = Set(q.options.map(\.id)).subtracting([q.answerID])
+                    switch topic {
+                    case .power: #expect(same.allSatisfy { String($0.powertrain.powerPS) == q.answerID })
+                    case .displacement: #expect(same.allSatisfy { String($0.engine.displacementCC!) == q.answerID })
+                    case .layout: #expect(same.allSatisfy { $0.engine.layout == q.answerID })
+                    case .code: #expect(same.allSatisfy { wrong.isDisjoint(with: $0.engine.codes) })
+                    }
+                default: Issue.record("unexpected kind")
+                }
+            }
+        }
+        #expect(kinds == ["strongest", "power", "displacement", "code", "layout"])
+    }
+
+    @Test func faceliftQuestionsMatchThePhoto() throws {
+        let catalog = try shipped()
+        var answers: [String: Int] = [:]
+        for seed in 0..<40 {
+            var rng = SeededGenerator(seed: UInt64(seed))
+            let round = RoundBuilder(catalog: catalog).build(.facelift, progress: PlayerProgress(), day: today, using: &rng)
+            #expect(round.count == RoundBuilder.length)
+            for q in round {
+                #expect(q.photo.facelift == (q.answerID == Question.afterFacelift))
+                answers[q.answerID, default: 0] += 1
+            }
+        }
+        #expect(answers.count == 2 && answers.values.allSatisfy { $0 > 80 }, "\(answers)")
+    }
+
+    @Test func topicsKeepTheirOwnRecord() throws {
+        let catalog = try shipped()
+        var p = PlayerProgress()
+        for _ in 0..<6 {
+            let r = play(&p, catalog, .engines)
+            #expect(r.total == RoundBuilder.length && r.unlocked.isEmpty)
+        }
+        #expect(p.unlocked.isEmpty, "knowing an engine is not recognising the car")
+        #expect(p.score(of: .engines).answered == 48 && p.score(of: .mixed).answered == 0 && p.score(of: .facelift).answered == 0)
+        #expect(p.days[today]?.topicRounds == ["engines": 6])
+        #expect(RoundBuilder(catalog: catalog).dueVehicles(p, on: today + 90).isEmpty)
+        for focus in Focus.topics { #expect(Focus(storageKey: focus.storageKey) == focus) }
+        let challenge = DailyChallenge(id: "topic", kind: .topicRound(.engines), goal: 1, xp: 1, credits: 1)
+        #expect(challenge.progress(in: p.days[today]!) == 1)
+    }
+
+    @Test func difficultyChangesTheQuestions() throws {
+        let catalog = try shipped()
+        func round(_ difficulty: Difficulty, _ focus: Focus, known: Bool) -> [Question] {
+            var p = PlayerProgress()
+            p.difficulty = difficulty
+            if known { for car in catalog.vehicles { p.mastery[car.id] = Mastery(due: today); p.mastery[car.id]!.record(correct: true, on: today + -1) } }
+            return (0..<10).flatMap { seed in
+                var rng = SeededGenerator(seed: UInt64(seed))
+                return RoundBuilder(catalog: catalog).build(focus, progress: p, day: today, using: &rng)
+            }
+        }
+        #expect(round(.advanced, .mixed, known: false).allSatisfy { $0.kind == .manufacturer })
+        #expect(round(.expert, .mixed, known: false).allSatisfy { $0.kind == .generation && $0.options.allSatisfy { $0.subtitle == nil } && $0.xp == 18 })
+        #expect(round(.expert, .mixed, known: true).contains { !$0.kind.isRecognition })
+        #expect(round(.advanced, .mixed, known: true).allSatisfy { $0.kind == .generation })
+        for q in round(.beginner, .mixed, known: true) {
+            for option in q.options where option.id != q.answerID {
+                #expect(catalog.vehicle(option.id)!.manufacturer.id != q.vehicle.manufacturer.id)
+            }
+        }
+        for q in round(.beginner, .manufacturer("bmw"), known: true) {
+            for option in q.options where option.id != q.answerID {
+                let other = catalog.vehicle(option.id)!
+                #expect(other.manufacturer.id == "bmw" && other.model.id != q.vehicle.model.id)
+            }
+        }
+    }
+
+    /// Days saved by the first version of the app have no topic counter.
+    @Test func readsOldDays() throws {
+        let old = #"{"xp":5,"answered":1,"correct":1,"rounds":0,"perfectRounds":0,"manufacturerRounds":{},"claimedChallenges":[]}"#
+        let stats = try JSONDecoder().decode(DayStats.self, from: Data(old.utf8))
+        #expect(stats.xp == 5 && stats.topicRounds == nil)
     }
 }

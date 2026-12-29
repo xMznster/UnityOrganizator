@@ -87,6 +87,8 @@ public struct Generation: Codable, Identifiable, Hashable, Sendable {
     public var sources: [SourceReference]
     public var verification: VerificationStatus
     public var verificationNote: String?
+    /// Where the powertrains of this car come from. `nil` when none are listed.
+    public var engineSource: SourceReference?
 }
 
 public struct Photo: Codable, Hashable, Sendable {
@@ -111,42 +113,46 @@ public enum Induction: String, Codable, Sendable {
     case naturallyAspirated, turbo, biturbo, supercharged, twincharged, quadTurbo, none
 }
 
-/// An engine family or code. Output is deliberately missing: it belongs to a `Powertrain`,
-/// because the same engine code has different figures depending on car, year and market.
+public enum Drive: String, Codable, Sendable {
+    case front, rear, all
+}
+
+/// An engine as a technical object. Output is deliberately missing: it belongs to a `Powertrain`,
+/// because the same engine has different figures depending on car and year. Everything the source does not state is `nil`.
 public struct Engine: Codable, Identifiable, Hashable, Sendable {
     public var id: String
     public var manufacturerID: String
-    public var name: String
+    /// Engine codes under which the source lists it, e.g. "BKD" or "S54 B32".
     public var codes: [String]
+    /// Engine family, e.g. "VW EA888".
+    public var family: String?
     public var displacementCC: Int?
     public var cylinders: Int?
+    /// Arrangement and cylinder count: R4, V6, VR6, B6 (boxer), W16.
     public var layout: String?
     public var fuel: FuelType
-    public var induction: Induction
-    public var sources: [SourceReference]
-    public var verification: VerificationStatus
+    public var induction: Induction?
 }
 
-/// One engine in one car, for one period and one market.
+/// One engine in one car. Figures are the best ones the source gives across bodies and gearboxes.
 public struct Powertrain: Codable, Identifiable, Hashable, Sendable {
     public var id: String
     public var generationID: String
     public var engineID: String
     public var badge: String
-    public var bodyStyles: [BodyStyle]
-    public var productionStart: Int
+    /// Driven wheels as standard.
+    public var drive: Drive?
+    /// `nil` when the source gives no years for this variant.
+    public var productionStart: Int?
     public var productionEnd: Int?
-    public var market: String
-    public var powerKW: Int?
+    public var powerKW: Int
     public var torqueNm: Int?
     public var zeroToHundred: Double?
     public var topSpeedKmh: Int?
-    public var kerbWeightKg: Int?
-    public var sources: [SourceReference]
     public var verification: VerificationStatus
 
     /// Metric horsepower, derived so that kW and PS can never disagree.
-    public var powerPS: Int? { powerKW.map { Int((Double($0) * 1.359_621_6).rounded()) } }
+    public var powerPS: Int { Int((Double(powerKW) * 1.359_621_6).rounded()) }
 }
 
 /// The file format of `catalog.json`.

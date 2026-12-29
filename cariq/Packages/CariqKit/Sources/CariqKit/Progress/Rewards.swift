@@ -20,6 +20,8 @@ public struct DailyChallenge: Identifiable, Hashable, Sendable {
         case correctAnswers
         case perfectRound
         case manufacturerRound(String)
+        /// A round about engines or facelifts.
+        case topicRound(Focus)
     }
 
     public let id: String
@@ -33,6 +35,7 @@ public struct DailyChallenge: Identifiable, Hashable, Sendable {
         case .correctAnswers: stats.correct
         case .perfectRound: stats.perfectRounds
         case .manufacturerRound(let id): stats.manufacturerRounds[id] ?? 0
+        case .topicRound(let focus): stats.topicRounds?[focus.storageKey] ?? 0
         }
         return min(value, goal)
     }
@@ -45,7 +48,11 @@ public struct DailyChallenge: Identifiable, Hashable, Sendable {
         var result = [
             DailyChallenge(id: "correct", kind: .correctAnswers, goal: goal, xp: goal * 3, credits: goal * 2),
         ]
-        if let maker = makers.randomElement(using: &rng) {
+        let topics = Focus.topics.filter { !RoundBuilder(catalog: catalog).pool(for: $0, progress: PlayerProgress(), day: day).isEmpty }
+        // Every other day the second challenge is about a topic instead of a brand.
+        if day.number.isMultiple(of: 2), let topic = topics.randomElement(using: &rng) {
+            result.append(DailyChallenge(id: "topic", kind: .topicRound(topic), goal: 1, xp: 40, credits: 30))
+        } else if let maker = makers.randomElement(using: &rng) {
             result.append(DailyChallenge(id: "maker", kind: .manufacturerRound(maker.id), goal: 1, xp: 30, credits: 25))
         }
         result.append(DailyChallenge(id: "perfect", kind: .perfectRound, goal: 1, xp: 50, credits: 40))

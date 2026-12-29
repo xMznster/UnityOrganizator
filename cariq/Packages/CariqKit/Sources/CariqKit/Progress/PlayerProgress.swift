@@ -34,6 +34,8 @@ public struct DayStats: Codable, Hashable, Sendable {
     /// Finished rounds per manufacturer focus.
     public var manufacturerRounds: [String: Int] = [:]
     public var claimedChallenges: Set<String> = []
+    /// Finished engine and facelift rounds. Optional because stored days from the first version do not have it.
+    public var topicRounds: [String: Int]?
 
     public init() {}
 }
@@ -49,6 +51,8 @@ public struct PlayerProgress: Codable, Hashable, Sendable {
     /// Position in the seven-day reward cycle that was claimed last (0…6).
     public var lastRewardStep: Int?
     public var lastFocus: String?
+    public var difficulty = Difficulty.advanced
+    /// Keyed by `Question.masteryKey`: the car's ID for recognising it, with a prefix for the other topics.
     public var mastery: [String: Mastery] = [:]
     public var unlocked: [String: Date] = [:]
     public var days: [Day: DayStats] = [:]
@@ -59,6 +63,13 @@ public struct PlayerProgress: Codable, Hashable, Sendable {
     public var answered: Int { days.values.reduce(0) { $0 + $1.answered } }
     public var correct: Int { days.values.reduce(0) { $0 + $1.correct } }
     public var accuracy: Double? { answered == 0 ? nil : Double(correct) / Double(answered) }
+
+    /// Right and all answers of one topic; for `.mixed` everything about recognising cars.
+    public func score(of focus: Focus) -> (correct: Int, answered: Int) {
+        let own = mastery.filter { key, _ in focus.isTopic ? key.hasPrefix(focus.storageKey + "/") : !key.contains("/") }.values
+        let correct = own.reduce(0) { $0 + $1.correct }
+        return (correct, correct + own.reduce(0) { $0 + $1.wrong })
+    }
 
     /// The streak as it stands today; a missed day already counts as broken before the next answer.
     public func currentStreak(on day: Day) -> Int {

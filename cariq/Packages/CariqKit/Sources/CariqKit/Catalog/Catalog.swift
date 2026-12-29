@@ -31,6 +31,14 @@ public struct Vehicle: Identifiable, Hashable, Sendable {
     public func hash(into hasher: inout Hasher) { hasher.combine(id) }
 }
 
+/// A powertrain together with its engine.
+public struct EngineVariant: Identifiable, Hashable, Sendable {
+    public let powertrain: Powertrain
+    public let engine: Engine
+    public var id: String { powertrain.id }
+    public var badge: String { powertrain.badge }
+}
+
 public enum CatalogError: Error, Equatable {
     case unsupportedSchema(Int)
     case duplicateID(String)
@@ -47,6 +55,8 @@ public struct Catalog: Sendable {
 
     private let vehicleByID: [String: Vehicle]
     private let vehiclesByManufacturer: [String: [Vehicle]]
+    private let engineByID: [String: Engine]
+    private let variantsByVehicle: [String: [EngineVariant]]
 
     public init(data: Data) throws {
         try self.init(file: JSONDecoder().decode(CatalogFile.self, from: data))
@@ -70,13 +80,15 @@ public struct Catalog: Sendable {
         }
         let byID = try Self.index(vehicles)
         _ = try Self.index(file.powertrains)
+        var variants: [String: [EngineVariant]] = [:]
         for powertrain in file.powertrains {
             guard byID[powertrain.generationID] != nil else {
                 throw CatalogError.brokenLink(from: powertrain.id, to: powertrain.generationID)
             }
-            guard engineIDs[powertrain.engineID] != nil else {
+            guard let engine = engineIDs[powertrain.engineID] else {
                 throw CatalogError.brokenLink(from: powertrain.id, to: powertrain.engineID)
             }
+            variants[powertrain.generationID, default: []].append(EngineVariant(powertrain: powertrain, engine: engine))
         }
 
         version = file.version
@@ -85,11 +97,18 @@ public struct Catalog: Sendable {
         powertrains = file.powertrains
         self.vehicles = vehicles
         vehicleByID = byID
+        engineByID = engineIDs
+        variantsByVehicle = variants
         vehiclesByManufacturer = Dictionary(grouping: vehicles, by: \.manufacturer.id)
     }
 
     public func vehicle(_ id: String) -> Vehicle? { vehicleByID[id] }
     public func vehicles(of manufacturerID: String) -> [Vehicle] { vehiclesByManufacturer[manufacturerID] ?? [] }
+    func variant(_ powertrain: Powertrain) -> EngineVariant? {
+        engineByID[powertrain.engineID].map { EngineVariant(powertrain: powertrain, engine: $0) }
+    }
+    /// All known engines of a car, in the order of the source.
+    public func variants(of vehicleID: String) -> [EngineVariant] { variantsByVehicle[vehicleID] ?? [] }
     public func manufacturer(_ id: String) -> Manufacturer? { manufacturers.first { $0.id == id } }
 
     private static func index<T: Identifiable>(_ items: [T]) throws -> [String: T] where T.ID == String {

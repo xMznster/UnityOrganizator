@@ -6,13 +6,29 @@ public struct Question: Identifiable, Hashable, Sendable {
         case manufacturer
         /// Which model and generation is it?
         case generation
+        /// Does the photo show the car before or after its facelift?
+        case facelift
+        /// Something about one engine of the car.
+        case engine(EngineTopic, EngineVariant)
+        /// Which of four versions has the most power?
+        case strongest
+
+        /// Only recognising a car on a photo moves it towards the garage.
+        public var isRecognition: Bool { self == .manufacturer || self == .generation }
     }
+
+    public enum EngineTopic: Hashable, Sendable, CaseIterable { case power, displacement, code, layout }
 
     public struct Option: Identifiable, Hashable, Sendable {
         public let id: String
+        /// A name, an engine code or a bare number; the app adds units.
         public let title: String
-        public let subtitle: String?
+        public var subtitle: String?
+        /// Output of this version, to be shown once the question is answered.
+        public var powerPS: Int?
     }
+
+    public static let beforeFacelift = "before", afterFacelift = "after"
 
     public let id: Int
     public let kind: Kind
@@ -20,8 +36,35 @@ public struct Question: Identifiable, Hashable, Sendable {
     public let photo: Photo
     public let options: [Option]
     public let answerID: String
+    public var difficulty = Difficulty.advanced
 
-    public var xp: Int { kind == .manufacturer ? 8 : 12 }
+    public var xp: Int {
+        let base = switch kind {
+        case .manufacturer: 8
+        case .facelift: 10
+        case .generation: 12
+        case .engine, .strongest: 15
+        }
+        return difficulty == .expert ? base * 3 / 2 : base
+    }
+
+    /// Each kind of knowledge about a car is repeated on its own schedule.
+    public var masteryKey: String {
+        switch kind {
+        case .manufacturer, .generation: vehicle.id
+        case .facelift: Focus.facelift.masteryKey(for: vehicle)
+        case .engine, .strongest: Focus.engines.masteryKey(for: vehicle)
+        }
+    }
+}
+
+public enum Difficulty: String, Codable, CaseIterable, Sendable {
+    /// Clearly different answers, brands before models.
+    case beginner
+    /// Brands for unknown cars, then the closest relatives as answers.
+    case advanced
+    /// Always the exact model, no years as a hint, engine and facelift questions mixed in, more XP.
+    case expert
 }
 
 /// What a learning round is about.
@@ -30,11 +73,15 @@ public enum Focus: Hashable, Sendable {
     case manufacturer(String)
     /// Cars whose repetition is due.
     case review
+    case facelift
+    case engines
 
     public var storageKey: String {
         switch self {
         case .mixed: "mixed"
         case .review: "review"
+        case .facelift: "facelift"
+        case .engines: "engines"
         case .manufacturer(let id): "maker:\(id)"
         }
     }
@@ -43,9 +90,19 @@ public enum Focus: Hashable, Sendable {
         switch storageKey {
         case "mixed": self = .mixed
         case "review": self = .review
+        case "facelift": self = .facelift
+        case "engines": self = .engines
         case let key where key.hasPrefix("maker:"): self = .manufacturer(String(key.dropFirst(6)))
         default: return nil
         }
+    }
+
+    /// Topics that are not about recognising cars. They keep their own record.
+    public static let topics: [Focus] = [.engines, .facelift]
+    public var isTopic: Bool { Self.topics.contains(self) }
+
+    public func masteryKey(for vehicle: Vehicle) -> String {
+        isTopic ? "\(storageKey)/\(vehicle.id)" : vehicle.id
     }
 }
 
@@ -60,7 +117,7 @@ public struct RoundBuilder: Sendable {
                       using rng: inout some RandomNumberGenerator) -> [Question] {
         let pool = pool(for: focus, progress: progress, day: day)
         func priority(_ vehicle: Vehicle) -> Int {
-            guard let mastery = progress.mastery[vehicle.id] else { return 1 }
+            guard let mastery = progress.mastery[focus.masteryKey(for: vehicle)] else { return 1 }
             return mastery.due <= day ? 0 : 2 + (mastery.due - day)
         }
         var picked = Array(
@@ -75,7 +132,9 @@ public struct RoundBuilder: Sendable {
         return picked.enumerated().compactMap { index, vehicle in
             let turn = used[vehicle.id, default: 0]
             used[vehicle.id] = turn + 1
-            return question(index, vehicle: vehicle, turn: turn, focus: focus, progress: progress, using: &rng)
+            var question = question(index, vehicle: vehicle, turn: turn, focus: focus, progress: progress, using: &rng)
+            question?.difficulty = progress.difficulty
+            return question
         }
     }
 
@@ -84,6 +143,8 @@ public struct RoundBuilder: Sendable {
         case .mixed: catalog.vehicles
         case .manufacturer(let id): catalog.vehicles(of: id)
         case .review: dueVehicles(progress, on: day)
+        case .facelift: catalog.vehicles.filter { !faceliftPhotos($0).isEmpty }
+        case .engines: catalog.vehicles.filter { EngineQuestions(catalog: catalog).canAsk(about: $0) }
         }
         return cars.filter { !$0.generation.photos.isEmpty }
     }
@@ -93,14 +154,26 @@ public struct RoundBuilder: Sendable {
     }
 
     private func question(_ index: Int, vehicle: Vehicle, turn: Int, focus: Focus, progress: PlayerProgress,
-                          using rng: inout some RandomNumberGenerator) -> Question {
-        let photos = vehicle.generation.photos
+                          using rng: inout some RandomNumberGenerator) -> Question? {
         let known = progress.mastery[vehicle.id]?.correct ?? 0
+        let engines = EngineQuestions(catalog: catalog)
+        switch focus {
+        case .facelift: return facelift(index, vehicle: vehicle, using: &rng)
+        case .engines: return engines.question(index, about: vehicle, using: &rng)
+        case .mixed where progress.difficulty == .expert && known > 0 && Int.random(in: 0..<3, using: &rng) == 0:
+            // A due car keeps its place in the queue, this question does not count as recognising it.
+            if let extra = Bool.random(using: &rng) ? facelift(index, vehicle: vehicle, using: &rng)
+                : engines.question(index, about: vehicle, using: &rng) { return extra }
+        default: break
+        }
+
+        let photos = vehicle.generation.photos
+        let firstContact = known == 0 && turn == 0
         // First contact shows the front; later any view can come up.
-        let photo = known == 0 && turn == 0 ? vehicle.heroPhoto! : photos.randomElement(using: &rng)!
+        let photo = firstContact ? vehicle.heroPhoto! : photos.randomElement(using: &rng)!
 
         // An unknown car starts with the easy question, unless the round already gives the brand away.
-        var easy = known == 0 && turn == 0
+        var easy = firstContact && progress.difficulty != .expert
         if case .manufacturer = focus { easy = false }
 
         if easy {
@@ -110,18 +183,40 @@ public struct RoundBuilder: Sendable {
                 .sorted { ($0.country == vehicle.manufacturer.country ? 0 : 1) < ($1.country == vehicle.manufacturer.country ? 0 : 1) }
             let options = ([vehicle.manufacturer] + others.prefix(3)).shuffled(using: &rng)
             return Question(id: index, kind: .manufacturer, vehicle: vehicle, photo: photo,
-                            options: options.map { .init(id: $0.id, title: $0.name, subtitle: nil) },
-                            answerID: vehicle.manufacturer.id)
+                            options: options.map { .init(id: $0.id, title: $0.name) }, answerID: vehicle.manufacturer.id)
         }
 
+        var oneBrand = false
+        if case .manufacturer = focus { oneBrand = true }
+        func score(_ other: Vehicle) -> Int {
+            progress.difficulty == .beginner ? contrast(other, vehicle, oneBrand: oneBrand) : similarity(other, vehicle)
+        }
         let distractors = catalog.vehicles.filter { $0.id != vehicle.id }
             .shuffled(using: &rng)
-            .sorted { similarity($0, vehicle) > similarity($1, vehicle) }
+            .sorted { score($0) > score($1) }
             .prefix(3)
         let options = ([vehicle] + distractors).shuffled(using: &rng)
         return Question(id: index, kind: .generation, vehicle: vehicle, photo: photo,
-                        options: options.map { .init(id: $0.id, title: $0.fullName, subtitle: $0.years) },
+                        options: options.map {
+                            .init(id: $0.id, title: $0.fullName, subtitle: progress.difficulty == .expert ? nil : $0.years)
+                        },
                         answerID: vehicle.id)
+    }
+
+    /// Photos that show clearly which side of the facelift the car is on.
+    private func faceliftPhotos(_ vehicle: Vehicle) -> [Photo] {
+        vehicle.generation.faceliftYear == nil ? [] : vehicle.generation.photos.filter { $0.facelift != nil }
+    }
+
+    private func facelift(_ index: Int, vehicle: Vehicle, using rng: inout some RandomNumberGenerator) -> Question? {
+        let photos = faceliftPhotos(vehicle)
+        // Both answers equally likely, however many photos there are of each.
+        let wanted = Bool.random(using: &rng)
+        guard let photo = photos.filter({ $0.facelift == wanted }).randomElement(using: &rng) ?? photos.randomElement(using: &rng)
+        else { return nil }
+        return Question(id: index, kind: .facelift, vehicle: vehicle, photo: photo,
+                        options: [.init(id: Question.beforeFacelift, title: ""), .init(id: Question.afterFacelift, title: "")],
+                        answerID: photo.facelift == true ? Question.afterFacelift : Question.beforeFacelift)
     }
 
     /// The closer the relation, the better the distractor.
@@ -129,6 +224,11 @@ public struct RoundBuilder: Sendable {
         (a.model.id == b.model.id ? 4 : 0)
             + (a.manufacturer.id == b.manufacturer.id ? 2 : 0)
             + (a.generation.segment == b.generation.segment ? 1 : 0)
+    }
+
+    /// For beginners: another model, and unless the whole round is about one brand, another brand.
+    private func contrast(_ a: Vehicle, _ b: Vehicle, oneBrand: Bool) -> Int {
+        (a.model.id != b.model.id ? 4 : 0) + ((a.manufacturer.id == b.manufacturer.id) == oneBrand ? 2 : 0)
     }
 }
 
@@ -154,9 +254,9 @@ extension PlayerProgress {
         stats.answered += 1
         result.total += 1
 
-        var item = mastery[question.vehicle.id] ?? Mastery(due: day)
+        var item = mastery[question.masteryKey] ?? Mastery(due: day)
         item.record(correct: isCorrect, on: day)
-        mastery[question.vehicle.id] = item
+        mastery[question.masteryKey] = item
 
         if isCorrect {
             stats.correct += 1
@@ -166,7 +266,7 @@ extension PlayerProgress {
             result.correct += 1
             result.xp += question.xp
             result.credits += Economy.creditsPerCorrect
-            if unlocked[question.vehicle.id] == nil,
+            if question.kind.isRecognition, unlocked[question.vehicle.id] == nil,
                item.correct >= question.vehicle.generation.rarity.recognitionsToUnlock {
                 unlocked[question.vehicle.id] = now
                 result.unlocked.append(question.vehicle.id)
@@ -181,6 +281,7 @@ extension PlayerProgress {
         var stats = days[day] ?? DayStats()
         stats.rounds += 1
         if case .manufacturer(let id) = focus { stats.manufacturerRounds[id, default: 0] += 1 }
+        if focus.isTopic { stats.topicRounds = (stats.topicRounds ?? [:]).merging([focus.storageKey: 1], uniquingKeysWith: +) }
         if result.isPerfect {
             stats.perfectRounds += 1
             stats.xp += Economy.perfectRoundXP

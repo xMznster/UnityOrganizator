@@ -1,16 +1,18 @@
 """Step 2: turn vehicles.py + photo_picks.py into the app resource App/Resources/Catalog.
 
 - compares production years with the Wikipedia infobox and derives the verification status
+- adds engines and powertrains from the technical tables (engines.py)
 - downloads the chosen photos (1280 px standard size), stores them as WebP
 - reads author and licence from each file page; a photo without a free licence is refused
 
 usage: build_catalog.py <work dir containing candidates.json>
 """
 import datetime, html, io, json, os, re, sys
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from PIL import Image
 import commons
 from photo_picks import picks
+from engines import variants
 from vehicles import BRANDS, vehicles
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../App/Resources/Catalog")
@@ -121,6 +123,40 @@ LOGOS = {
 }
 
 
+slug = lambda s: re.sub(r"[^a-z0-9]+", "-", s.lower().replace("ü", "ue").replace("+", "plus")).strip("-")
+
+
+def add_powertrain(file, engines, v, p):
+    """Splits one variant into the engine, which several cars may share, and its use in this car."""
+    engine = dict(manufacturerID=v["brand"], codes=p["codes"], family=p["family"], displacementCC=p["cc"], cylinders=p["cylinders"],
+                  layout=p["layout"], fuel=p["fuel"], induction=p["induction"])
+    engine = {k: x for k, x in engine.items() if x is not None}
+    key = json.dumps(engine, sort_keys=True)
+    if key not in engines:
+        name = slug(f"{v['brand']} {p['codes'][0] if p['codes'] else p['fuel']} {p['cc'] or ''}")
+        taken = {e["id"] for e in engines.values()}
+        engines[key] = dict(id=next(i for i in [name] + [f"{name}-{n}" for n in range(2, 999)] if i not in taken), **engine)
+    base = slug(f"{v['id']} {p['badge']} {p['kw']}")
+    taken = {x["id"] for x in file["powertrains"]}
+    row = dict(id=next(i for i in [base] + [f"{base}-{n}" for n in range(2, 99)] if i not in taken), generationID=v["id"], engineID=engines[key]["id"],
+               badge=p["badge"], drive=p["drive"], productionStart=p["start"], productionEnd=p["end"], powerKW=p["kw"], torqueNm=p["nm"],
+               zeroToHundred=p["sprint"], topSpeedKmh=p["speed"], verification="verified" if p["verified"] else "partial")
+    file["powertrains"].append({k: x for k, x in row.items() if x is not None})
+
+
+def write(file):
+    """One entry per line for the large tables keeps the file small and its history readable."""
+    with open(f"{OUT}/catalog.json", "w") as out:
+        out.write("{\n")
+        for n, (key, value) in enumerate(file.items()):
+            out.write(f"{',' if n else ' '}{json.dumps(key)}: ")
+            if isinstance(value, list):
+                out.write("[\n" + ",\n".join(json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in value) + "\n]\n")
+            else:
+                out.write(json.dumps(value) + "\n")
+        out.write("}\n")
+
+
 def main():
     work = sys.argv[1]
     found = json.load(open(f"{work}/candidates.json"))
@@ -139,30 +175,40 @@ def main():
     for (vid, _), e in zip(jobs, entries):
         photos.setdefault(vid, []).append(e)
 
-    source = lambda article: dict(title=f"Wikipedia: {article}", url=page_url(article, "en.wikipedia.org"), retrieved=TODAY)
+    with ProcessPoolExecutor(4) as ex:
+        technical = dict(zip([v["id"] for v in vehicles()], ex.map(variants, vehicles())))
+
+    def source(article, language="en"):
+        return dict(title=f"Wikipedia: {article}", url=page_url(article, f"{language}.wikipedia.org"), retrieved=TODAY)
+
     file = dict(schema=1, version=datetime.date.today().isoformat(), manufacturers=[], models=[], generations=[], engines=[], powertrains=[])
     for b, (name, country, founded, article) in BRANDS.items():
         m = dict(id=b, name=name, country=country, founded=founded, sources=[source(article)])
         if logos[b]:
             m["logo"] = logos[b]
         file["manufacturers"].append(m)
-    models = {}
+    models, engines = {}, {}
     for v in vehicles():
         if v["id"] not in photos:
             print("no photo, left out:", v["id"])
             continue
-        slug = lambda s: re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
         mid = f"{v['brand']}-{slug(v['model'])}"
         models.setdefault(mid, dict(id=mid, manufacturerID=v["brand"], name=v["model"]))
         state, note = status[v["id"]]
         g = dict(id=v["id"], modelID=mid, code=v["generation"], productionStart=v["start"], productionEnd=v["end"], faceliftYear=v["facelift"],
                  bodyStyles=v["bodies"], segment=v["segment"], rarity=v["rarity"], photos=photos[v["id"]],
                  sources=[source(v["article"])], verification=state, verificationNote=note)
+        origin, found, _ = technical[v["id"]]
+        if found:
+            g["engineSource"] = source(origin[1], origin[0])
+        for p in found:
+            add_powertrain(file, engines, v, p)
         file["generations"].append({k: x for k, x in g.items() if x is not None})
         if state != "verified":
             print(f"{state:10} {v['id']:34} {v['start']}-{v['end']}  source: {sorted(set(production_spans(v['article'])), key=str)[:14]}")
     file["models"] = list(models.values())
-    json.dump(file, open(f"{OUT}/catalog.json", "w"), ensure_ascii=False, indent=1)
+    file["engines"] = list(engines.values())
+    write(file)
     used = {e["file"] for e in entries} | {l["file"] for l in logos.values() if l}
     for f in set(os.listdir(f"{OUT}/photos")) - used:
         os.remove(f"{OUT}/photos/{f}")

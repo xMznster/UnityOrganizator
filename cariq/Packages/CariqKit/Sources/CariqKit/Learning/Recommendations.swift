@@ -80,6 +80,10 @@ public struct LearningPlanner: Sendable {
         if let close = all.filter({ $0.fraction >= 0.5 && $0.recognised < $0.total }).max(by: { $0.fraction < $1.fraction }) {
             add(.manufacturer(close.id), .almostDone(missing: close.total - close.recognised))
         }
+        // New topics once the first cars are known, before then brands are the better start.
+        if all.reduce(0, { $0 + $1.recognised }) >= 5 {
+            for topic in Focus.topics where player.score(of: topic).answered == 0 { add(topic, .untouched) }
+        }
         var rng = SeededGenerator(seed: UInt64(bitPattern: Int64(day.number)) ^ 0xCA12)
         for maker in all.filter({ $0.answered == 0 && $0.total >= 3 }).shuffled(using: &rng) where result.count < limit {
             add(.manufacturer(maker.id), .untouched)
