@@ -71,7 +71,7 @@ public struct PlayerProgress: Codable, Hashable, Sendable {
 
     /// Right and all answers of one topic; for `.mixed` everything about recognising cars.
     public func score(of focus: Focus) -> (correct: Int, answered: Int) {
-        let own = (focus.isTopic ? mastery.filter { $0.key.hasPrefix(focus.storageKey + "/") } : carMastery).values
+        let own = (focus.isTopic ? mastery.filter { $0.key.hasPrefix(focus.keyPrefix) } : carMastery).values
         let correct = own.reduce(0) { $0 + $1.correct }
         return (correct, correct + own.reduce(0) { $0 + $1.wrong })
     }

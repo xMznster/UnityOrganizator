@@ -12,9 +12,9 @@ struct LearnView: View {
                 VStack(alignment: .leading, spacing: Theme.sectionGap) {
                     if query.isEmpty {
                         level
+                        technology
                         topics
                         brands
-                        PlannedModules()
                     } else {
                         results
                     }
@@ -27,6 +27,7 @@ struct LearnView: View {
             .searchable(text: $query, prompt: "Marke, Modell oder Baureihe")
             .navigationDestination(for: Manufacturer.self) { ManufacturerView(manufacturer: $0) }
             .navigationDestination(for: Vehicle.self) { VehicleDetailView(vehicle: $0) }
+            .navigationDestination(for: Lesson.self) { LessonView(lesson: $0) }
         }
     }
 
@@ -41,9 +42,36 @@ struct LearnView: View {
         }
     }
 
+    private var technology: some View {
+        let lessons = app.catalog.lessons
+        let done = lessons.filter { $0.isComplete(for: app.progress) }.count
+        return VStack(alignment: .leading, spacing: Theme.gap) {
+            HStack(alignment: .firstTextBaseline) {
+                SectionHeader(title: "Technik", detail: "\(done) von \(lessons.count)")
+                NavigationLink("Alle ansehen") { LessonListView() }.font(.subheadline).accessibilityIdentifier("allLessons")
+            }
+            ScrollView(.horizontal) {
+                LazyHStack(spacing: Theme.gap) {
+                    // What is still open comes first.
+                    ForEach(lessons.filter { !$0.isComplete(for: app.progress) } + lessons.filter { $0.isComplete(for: app.progress) }) { lesson in
+                        NavigationLink(value: lesson) { LessonTile(lesson: lesson).frame(width: 220) }
+                            .buttonStyle(PressableStyle())
+                            .accessibilityIdentifier("lesson-\(lesson.id)")
+                    }
+                }
+                .scrollTargetLayout()
+            }
+            .frame(height: 163)
+            .scrollIndicators(.hidden)
+            .scrollTargetBehavior(.viewAligned)
+            .contentMargins(.horizontal, Theme.margin, for: .scrollContent)
+            .padding(.horizontal, -Theme.margin)
+        }
+    }
+
     private var topics: some View {
         VStack(alignment: .leading, spacing: Theme.gap) {
-            SectionHeader(title: "Themen")
+            SectionHeader(title: "Quiz")
             VStack(spacing: 0) {
                 ForEach(Focus.topics, id: \.self) { topic in
                     Button { startRound(topic) } label: { row(topic) }
@@ -59,7 +87,7 @@ struct LearnView: View {
     private func row(_ topic: Focus) -> some View {
         let score = app.progress.score(of: topic)
         return HStack(spacing: 14) {
-            PhotoView(photo: app.planner.cover(for: topic, player: app.progress, on: app.today)?.heroPhoto, maxPixel: 400)
+            PhotoView(photo: app.planner.cover(for: topic, player: app.progress, on: app.today), maxPixel: 400)
                 .frame(width: 86, height: 62)
                 .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
             VStack(alignment: .leading, spacing: 3) {
@@ -138,32 +166,6 @@ struct VehicleGrid: View {
                     .buttonStyle(PressableStyle())
                     .accessibilityIdentifier("vehicle-\(car.id)")
             }
-        }
-    }
-}
-
-/// What the brief asks for but does not work yet. Listed openly, not tappable.
-private struct PlannedModules: View {
-    private let modules = [
-        ("gearshape.2", "Technik", "Turbo, Getriebe, Antrieb, Abgasanlage"),
-        ("speaker.wave.2", "Motorgeräusche", "Es fehlen Aufnahmen mit klarer Lizenz"),
-    ]
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: Theme.gap) {
-            SectionHeader(title: "Noch nicht verfügbar")
-            VStack(alignment: .leading, spacing: 18) {
-                ForEach(modules, id: \.1) { symbol, title, text in
-                    HStack(alignment: .top, spacing: 14) {
-                        Image(systemName: symbol).foregroundStyle(Theme.tertiary).frame(width: 28)
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(title).font(.body.weight(.medium)).foregroundStyle(Theme.secondary)
-                            Text(text).font(.footnote).foregroundStyle(Theme.tertiary)
-                        }
-                    }
-                }
-            }
-            .card()
         }
     }
 }

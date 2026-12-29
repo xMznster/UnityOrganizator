@@ -147,6 +147,9 @@ private struct PhotoCreditsView: View {
             } header: {
                 Text("Alle Fotos stammen von Wikimedia Commons und wurden verkleinert.").textCase(nil)
             }
+            Section("Technik") {
+                ForEach(app.catalog.lessons) { credit($0.title, $0.photo) }
+            }
             Section("Markenlogos") {
                 ForEach(app.catalog.manufacturers) { maker in
                     if let logo = maker.logo { credit(maker.name, logo) }

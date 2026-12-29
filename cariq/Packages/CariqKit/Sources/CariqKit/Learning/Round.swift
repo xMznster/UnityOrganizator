@@ -14,6 +14,8 @@ public struct Question: Identifiable, Hashable, Sendable {
         case strongest
         /// Which of two cars wins? The options are the cars.
         case compare(Metric)
+        /// Question number `item` of a technical lesson.
+        case lesson(Lesson, item: Int)
 
         /// Only recognising a car on a photo moves it towards the garage.
         public var isRecognition: Bool { self == .manufacturer || self == .generation }
@@ -37,7 +39,8 @@ public struct Question: Identifiable, Hashable, Sendable {
 
     public let id: Int
     public let kind: Kind
-    public let vehicle: Vehicle
+    /// The car it is about; technical questions have none.
+    public let vehicle: Vehicle?
     public let photo: Photo
     public let options: [Option]
     public let answerID: String
@@ -46,7 +49,7 @@ public struct Question: Identifiable, Hashable, Sendable {
     public var xp: Int {
         let base = switch kind {
         case .manufacturer: 8
-        case .facelift, .compare: 10
+        case .facelift, .compare, .lesson: 10
         case .generation: 12
         case .engine, .strongest: 15
         }
@@ -55,11 +58,13 @@ public struct Question: Identifiable, Hashable, Sendable {
 
     /// Each kind of knowledge about a car is repeated on its own schedule.
     public var masteryKey: String {
-        switch kind {
-        case .manufacturer, .generation: vehicle.id
-        case .facelift: Focus.facelift.masteryKey(for: vehicle)
-        case .engine, .strongest: Focus.engines.masteryKey(for: vehicle)
-        case .compare: Focus.compare.masteryKey(for: vehicle)
+        let car = vehicle?.id ?? ""
+        return switch kind {
+        case .manufacturer, .generation: car
+        case .facelift: Focus.facelift.masteryKey(car)
+        case .engine, .strongest: Focus.engines.masteryKey(car)
+        case .compare: Focus.compare.masteryKey(car)
+        case .lesson(let lesson, let item): lesson.masteryKey(item)
         }
     }
 }
@@ -83,6 +88,9 @@ public enum Focus: Hashable, Sendable {
     case engines
     /// Two cars side by side.
     case compare
+    /// Questions from all technical lessons.
+    case technology
+    case lesson(String)
 
     public var storageKey: String {
         switch self {
@@ -91,6 +99,8 @@ public enum Focus: Hashable, Sendable {
         case .facelift: "facelift"
         case .engines: "engines"
         case .compare: "compare"
+        case .technology: "technology"
+        case .lesson(let id): "lesson:\(id)"
         case .manufacturer(let id): "maker:\(id)"
         }
     }
@@ -102,18 +112,42 @@ public enum Focus: Hashable, Sendable {
         case "facelift": self = .facelift
         case "engines": self = .engines
         case "compare": self = .compare
+        case "technology": self = .technology
+        case let key where key.hasPrefix("lesson:"): self = .lesson(String(key.dropFirst(7)))
         case let key where key.hasPrefix("maker:"): self = .manufacturer(String(key.dropFirst(6)))
         default: return nil
         }
     }
 
     /// Topics that are not about recognising cars. They keep their own record.
-    public static let topics: [Focus] = [.engines, .compare, .facelift]
-    public var isTopic: Bool { Self.topics.contains(self) }
-
-    public func masteryKey(for vehicle: Vehicle) -> String {
-        isTopic ? "\(storageKey)/\(vehicle.id)" : vehicle.id
+    public static let topics: [Focus] = [.technology, .engines, .compare, .facelift]
+    public var isTopic: Bool {
+        switch self {
+        case .mixed, .manufacturer, .review: false
+        case .facelift, .engines, .compare, .technology, .lesson: true
+        }
     }
+
+    /// Start of every mastery key that belongs to this topic.
+    var keyPrefix: String {
+        switch self {
+        case .mixed, .manufacturer, .review: ""
+        case .lesson(let id): "technology/\(id)/"
+        case .facelift, .engines, .compare, .technology: storageKey + "/"
+        }
+    }
+
+    func masteryKey(_ vehicleID: String) -> String { keyPrefix + vehicleID }
+}
+
+extension Lesson {
+    func masteryKey(_ item: Int) -> String { Focus.lesson(id).keyPrefix + String(item) }
+
+    /// How many of its questions have been answered correctly at least once.
+    public func known(by player: PlayerProgress) -> Int {
+        questions.indices.filter { (player.mastery[masteryKey($0)]?.correct ?? 0) > 0 }.count
+    }
+    public func isComplete(for player: PlayerProgress) -> Bool { known(by: player) == questions.count }
 }
 
 public struct RoundBuilder: Sendable {
@@ -125,9 +159,14 @@ public struct RoundBuilder: Sendable {
     /// Cars due for repetition first, then new ones, then whatever comes up next.
     public func build(_ focus: Focus, progress: PlayerProgress, day: Day,
                       using rng: inout some RandomNumberGenerator) -> [Question] {
+        switch focus {
+        case .technology: return lessonRound(catalog.lessons, progress: progress, day: day, using: &rng)
+        case .lesson(let id): return lessonRound(catalog.lesson(id).map { [$0] } ?? [], progress: progress, day: day, using: &rng)
+        default: break
+        }
         let pool = pool(for: focus, progress: progress, day: day)
         func priority(_ vehicle: Vehicle) -> Int {
-            guard let mastery = progress.mastery[focus.masteryKey(for: vehicle)] else { return 1 }
+            guard let mastery = progress.mastery[focus.masteryKey(vehicle.id)] else { return 1 }
             return mastery.due <= day ? 0 : 2 + (mastery.due - day)
         }
         var picked = Array(
@@ -148,11 +187,39 @@ public struct RoundBuilder: Sendable {
         }
     }
 
+    private func lessonRound(_ lessons: [Lesson], progress: PlayerProgress, day: Day,
+                             using rng: inout some RandomNumberGenerator) -> [Question] {
+        func priority(_ key: String) -> Int {
+            guard let mastery = progress.mastery[key] else { return 1 }
+            return mastery.due <= day ? 0 : 2 + (mastery.due - day)
+        }
+        let picked = lessons.flatMap { lesson in lesson.questions.indices.map { (lesson: lesson, item: $0) } }
+            .shuffled(using: &rng)
+            .sorted { priority($0.lesson.masteryKey($0.item)) < priority($1.lesson.masteryKey($1.item)) }
+            .prefix(Self.length)
+        return picked.enumerated().map { index, pick in
+            let item = pick.lesson.questions[pick.item]
+            let options = ([item.answer] + item.wrong).shuffled(using: &rng).map { Question.Option(id: $0, title: $0) }
+            return Question(id: index, kind: .lesson(pick.lesson, item: pick.item), vehicle: nil, photo: pick.lesson.photo,
+                            options: options, answerID: item.answer, difficulty: progress.difficulty)
+        }
+    }
+
+    /// Whether the catalogue has anything to ask about this.
+    func isAvailable(_ focus: Focus, day: Day) -> Bool {
+        switch focus {
+        case .technology: !catalog.lessons.isEmpty
+        case .lesson(let id): catalog.lesson(id) != nil
+        default: !pool(for: focus, progress: PlayerProgress(), day: day).isEmpty
+        }
+    }
+
     func pool(for focus: Focus, progress: PlayerProgress, day: Day) -> [Vehicle] {
-        let cars = switch focus {
+        let cars: [Vehicle] = switch focus {
         case .mixed: catalog.vehicles
         case .manufacturer(let id): catalog.vehicles(of: id)
         case .review: dueVehicles(progress, on: day)
+        case .technology, .lesson: []
         case .facelift: catalog.vehicles.filter { !faceliftPhotos($0).isEmpty }
         case .engines: catalog.vehicles.filter { EngineQuestions(catalog: catalog).canAsk(about: $0) }
         case .compare: catalog.vehicles.filter { CompareQuestions(catalog: catalog).canAsk(about: $0) }
@@ -284,10 +351,10 @@ extension PlayerProgress {
             result.correct += 1
             result.xp += question.xp
             result.credits += Economy.creditsPerCorrect
-            if question.kind.isRecognition, unlocked[question.vehicle.id] == nil,
-               item.correct >= question.vehicle.generation.rarity.recognitionsToUnlock {
-                unlocked[question.vehicle.id] = now
-                result.unlocked.append(question.vehicle.id)
+            if question.kind.isRecognition, let vehicle = question.vehicle, unlocked[vehicle.id] == nil,
+               item.correct >= vehicle.generation.rarity.recognitionsToUnlock {
+                unlocked[vehicle.id] = now
+                result.unlocked.append(vehicle.id)
             }
         }
         days[day] = stats

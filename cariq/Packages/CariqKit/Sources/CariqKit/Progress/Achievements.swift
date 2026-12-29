@@ -6,6 +6,7 @@ public struct Achievement: Identifiable, Hashable, Sendable {
         case recognisedCars, garage, legends, completeBrands
         case correctAnswers, perfectRounds, streak
         case topic(Focus)
+        case lessons
 
         var key: String {
             switch self {
@@ -17,6 +18,7 @@ public struct Achievement: Identifiable, Hashable, Sendable {
             case .perfectRounds: "perfect"
             case .streak: "streak"
             case .topic(let focus): focus.storageKey
+            case .lessons: "lessons"
             }
         }
     }
@@ -36,6 +38,7 @@ public struct Achievement: Identifiable, Hashable, Sendable {
         (.correctAnswers, [50, 500, 2500]),
         (.perfectRounds, [1, 10, 50]),
         (.streak, [3, 7, 30]),
+        (.lessons, [1, 10, 20]),
         (.topic(.engines), [20, 150]),
         (.topic(.compare), [20, 150]),
         (.topic(.facelift), [20, 100]),
@@ -56,6 +59,7 @@ public struct Achievement: Identifiable, Hashable, Sendable {
         case .perfectRounds: player.days.values.reduce(0) { $0 + $1.perfectRounds }
         case .streak: player.bestStreak
         case .topic(let focus): player.score(of: focus).correct
+        case .lessons: catalog.lessons.filter { $0.isComplete(for: player) }.count
         }
     }
 }

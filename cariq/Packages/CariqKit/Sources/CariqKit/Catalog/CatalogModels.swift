@@ -92,7 +92,7 @@ public struct Generation: Codable, Identifiable, Hashable, Sendable {
 }
 
 public struct Photo: Codable, Hashable, Sendable {
-    public enum View: String, Codable, Sendable { case front, rear, logo }
+    public enum View: String, Codable, Sendable { case front, rear, logo, detail }
 
     /// File name inside the photo folder.
     public var file: String
@@ -155,6 +155,33 @@ public struct Powertrain: Codable, Identifiable, Hashable, Sendable {
     public var powerPS: Int { Int((Double(powerKW) * 1.359_621_6).rounded()) }
 }
 
+/// A short text about one piece of technology with questions to go with it.
+public struct Lesson: Codable, Identifiable, Hashable, Sendable {
+    public enum Category: String, Codable, CaseIterable, Sendable { case engine, boost, exhaust, gearbox, drive, chassis }
+
+    public struct Section: Codable, Hashable, Sendable {
+        public var heading: String
+        public var text: String
+    }
+
+    public struct Item: Codable, Hashable, Sendable {
+        public var prompt: String
+        public var answer: String
+        public var wrong: [String]
+        public var explanation: String
+    }
+
+    public var id: String
+    public var category: Category
+    public var title: String
+    public var summary: String
+    public var sections: [Section]
+    /// Progress is stored by position: append new questions, never reorder.
+    public var questions: [Item]
+    public var photo: Photo
+    public var sources: [SourceReference]
+}
+
 /// The file format of `catalog.json`.
 public struct CatalogFile: Codable, Sendable {
     public static let supportedSchema = 1
@@ -166,4 +193,6 @@ public struct CatalogFile: Codable, Sendable {
     public var generations: [Generation]
     public var engines: [Engine]
     public var powertrains: [Powertrain]
+    /// Optional: catalogues from before the lessons have none.
+    public var lessons: [Lesson]?
 }

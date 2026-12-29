@@ -139,6 +139,34 @@ final class CariqUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Richtig, +18 XP"].waitForExistence(timeout: 5))
     }
 
+    func testLesson() {
+        XCTAssertTrue(app.buttons["continueLearning"].waitForExistence(timeout: 20))
+        tab("Lernen")
+        app.descendants(matching: .any)["allLessons"].firstMatch.tap()
+        XCTAssertTrue(app.staticTexts["Aufladung"].waitForExistence(timeout: 5))
+        shot("30-lessons")
+        app.navigationBars.buttons.firstMatch.tap()
+        let tile = app.descendants(matching: .any)["lesson-turbolader"].firstMatch
+        XCTAssertTrue(tile.waitForExistence(timeout: 5))
+        tile.tap()
+        XCTAssertTrue(app.buttons["startLesson"].waitForExistence(timeout: 5))
+        shot("31-lesson")
+        app.swipeUp()
+        shot("32-lesson-text")
+        app.buttons["startLesson"].tap()
+        for i in 0..<4 {
+            XCTAssertTrue(app.buttons["option-right"].waitForExistence(timeout: 5))
+            app.buttons["option-right"].tap()
+            XCTAssertTrue(app.buttons["next"].waitForExistence(timeout: 5))
+            if i == 0 { shot("33-lesson-question") }
+            app.buttons["next"].tap()
+        }
+        XCTAssertTrue(app.staticTexts["4 von 4 richtig"].waitForExistence(timeout: 5))
+        shot("34-lesson-summary")
+        app.buttons["finishRound"].tap()
+        XCTAssertTrue(app.buttons["Noch einmal abfragen"].waitForExistence(timeout: 5))
+    }
+
     func testBrowseAndTabs() {
         XCTAssertTrue(app.buttons["continueLearning"].waitForExistence(timeout: 20))
         tab("Lernen")

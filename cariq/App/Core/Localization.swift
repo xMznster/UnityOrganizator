@@ -84,6 +84,8 @@ extension Focus {
         case .review: "Wiederholen"
         case .engines: "Motor-Experte"
         case .compare: "Vergleiche"
+        case .technology: "Technik-Quiz"
+        case .lesson(let id): catalog.lesson(id)?.title ?? id
         case .facelift: "Facelift oder nicht?"
         case .manufacturer(let id): catalog.manufacturer(id)?.name ?? id
         }
@@ -160,11 +162,12 @@ extension EngineVariant {
 extension Question {
     /// The car, where the question is not about recognising it.
     var context: String? {
-        switch kind {
+        let name = vehicle?.fullName ?? ""
+        return switch kind {
         case .manufacturer, .generation, .compare: nil
-        case .facelift, .strongest: vehicle.fullName
-        case .engine(_, let variant):
-            vehicle.fullName.contains(variant.badge) ? vehicle.fullName : "\(vehicle.fullName), \(variant.badge)"
+        case .lesson(let lesson, _): lesson.title
+        case .facelift, .strongest: name
+        case .engine(_, let variant): name.contains(variant.badge) ? name : "\(name), \(variant.badge)"
         }
     }
 
@@ -175,6 +178,7 @@ extension Question {
         case .facelift: "Vor oder nach dem Facelift?"
         case .strongest: "Welche Version hat am meisten PS?"
         case .compare(let metric): metric.prompt
+        case .lesson(let lesson, let item): lesson.questions[item].prompt
         case .engine(.power, _): "Wie viel PS hat diese Version?"
         case .engine(.displacement, _): "Wie viel Hubraum hat der Motor?"
         case .engine(.code, _): "Welcher Motorcode passt?"
@@ -184,7 +188,7 @@ extension Question {
 
     func title(of option: Option) -> String {
         switch kind {
-        case .manufacturer, .generation, .strongest, .compare, .engine(.code, _): option.title
+        case .manufacturer, .generation, .strongest, .compare, .lesson, .engine(.code, _): option.title
         case .facelift: option.id == Self.afterFacelift ? "Nach dem Facelift" : "Vor dem Facelift"
         case .engine(.power, _): (Int(option.title)?.grouped ?? option.title) + " PS"
         case .engine(.displacement, _): (Int(option.title)?.grouped ?? option.title) + " cm³"
@@ -195,16 +199,17 @@ extension Question {
     /// Shown below the verdict.
     func explanation(correct: Bool) -> String? {
         switch kind {
-        case .manufacturer: correct ? "\(vehicle.fullName), \(vehicle.years)" : nil
+        case .manufacturer: correct ? vehicle.map { "\($0.fullName), \($0.years)" } : nil
         case .generation, .strongest, .compare: nil
-        case .facelift: vehicle.generation.faceliftYear.map { "Das Facelift kam \($0)." }
+        case .lesson(let lesson, let item): lesson.questions[item].explanation
+        case .facelift: vehicle?.generation.faceliftYear.map { "Das Facelift kam \($0)." }
         case .engine(_, let variant): variant.summary
         }
     }
 
     func verdict(correct: Bool) -> String {
         if correct { return "Richtig, +\(xp) XP" }
-        if kind.isRecognition { return "Das ist der \(vehicle.fullName), \(vehicle.years)." }
+        if kind.isRecognition, let vehicle { return "Das ist der \(vehicle.fullName), \(vehicle.years)." }
         return "Richtig wäre: \(options.first { $0.id == answerID }.map(title) ?? "")"
     }
 }
@@ -216,6 +221,8 @@ extension Focus {
         case .engines: "Leistung, Hubraum, Bauform und Motorcode"
         case .compare: "Zwei Autos: Welches ist stärker oder schneller?"
         case .facelift: "Erkenne die Modellpflege am Foto"
+        case .technology: "Turbo, Getriebe, Antrieb, Abgas und mehr"
+        case .lesson: "Fragen zu dieser Lektion"
         case .mixed, .manufacturer, .review: ""
         }
     }
@@ -225,7 +232,21 @@ extension Focus {
         case .engines: "engine.combustion"
         case .compare: "arrow.left.and.right"
         case .facelift: "arrow.triangle.2.circlepath"
+        case .technology, .lesson: "gearshape.2"
         case .mixed, .manufacturer, .review: "car.side"
+        }
+    }
+}
+
+extension Lesson.Category {
+    var title: String {
+        switch self {
+        case .engine: "Motor"
+        case .boost: "Aufladung"
+        case .exhaust: "Abgas"
+        case .gearbox: "Getriebe"
+        case .drive: "Antrieb"
+        case .chassis: "Fahrwerk und Bremsen"
         }
     }
 }
@@ -250,6 +271,7 @@ extension Achievement {
         case .topic(.compare): "\(goal) Vergleiche richtig"
         case .topic(.facelift): "\(goal) Facelifts richtig"
         case .topic: "\(goal) Fragen richtig"
+        case .lessons: goal == 1 ? "Erste Lektion geschafft" : "\(goal) Lektionen geschafft"
         }
     }
 
@@ -263,6 +285,7 @@ extension Achievement {
         case .perfectRounds: "seal"
         case .streak: "flame"
         case .topic(let focus): focus.symbol
+        case .lessons: "book"
         }
     }
 }

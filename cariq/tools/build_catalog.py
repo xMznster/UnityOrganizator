@@ -2,6 +2,7 @@
 
 - compares production years with the Wikipedia infobox and derives the verification status
 - adds engines and powertrains from the technical tables (engines.py)
+- adds the lessons (lessons.py) after checking their facts against the source articles
 - downloads the chosen photos (1280 px standard size), stores them as WebP
 - reads author and licence from each file page; a photo without a free licence is refused
 
@@ -12,7 +13,8 @@ from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from PIL import Image
 import commons
 from photo_picks import picks
-from engines import variants
+from engines import plain_text, variants
+from lessons import lessons
 from vehicles import BRANDS, vehicles
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../App/Resources/Catalog")
@@ -144,6 +146,16 @@ def add_powertrain(file, engines, v, p):
     file["powertrains"].append({k: x for k, x in row.items() if x is not None})
 
 
+def lesson(l):
+    texts = [plain_text(a, "de.wikipedia.org") for a in l["articles"]]
+    for check in l.pop("checks"):
+        if not any(re.search(check, t) for t in texts):
+            raise SystemExit(f"lesson {l['id']}: {check!r} is not in {l['articles']}")
+    l["photo"] = photo(l["photo"], "detail", None, "lesson-" + l["id"])
+    l["sources"] = [dict(title=f"Wikipedia: {a}", url=page_url(a, "de.wikipedia.org"), retrieved=TODAY) for a in l.pop("articles")]
+    return l
+
+
 def write(file):
     """One entry per line for the large tables keeps the file small and its history readable."""
     with open(f"{OUT}/catalog.json", "w") as out:
@@ -208,8 +220,9 @@ def main():
             print(f"{state:10} {v['id']:34} {v['start']}-{v['end']}  source: {sorted(set(production_spans(v['article'])), key=str)[:14]}")
     file["models"] = list(models.values())
     file["engines"] = list(engines.values())
+    file["lessons"] = [lesson(l) for l in lessons()]
     write(file)
-    used = {e["file"] for e in entries} | {l["file"] for l in logos.values() if l}
+    used = {e["file"] for e in entries} | {l["photo"]["file"] for l in file["lessons"]} | {l["file"] for l in logos.values() if l}
     for f in set(os.listdir(f"{OUT}/photos")) - used:
         os.remove(f"{OUT}/photos/{f}")
     print(len(file["generations"]), "vehicles,", len(entries), "photos,", sum(1 for l in logos.values() if l), "logos")

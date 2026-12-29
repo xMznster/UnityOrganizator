@@ -21,8 +21,8 @@ public struct Recommendation: Identifiable, Hashable, Sendable {
 
     public let focus: Focus
     public let reason: Reason
-    /// The car whose photo represents the session.
-    public let cover: Vehicle
+    /// Represents the session.
+    public let cover: Photo
     public var id: String { focus.storageKey }
 }
 
@@ -52,14 +52,21 @@ public struct LearningPlanner: Sendable {
         switch focus {
         case .manufacturer(let id) where catalog.vehicles(of: id).isEmpty: return .mixed
         case .review: return .mixed
+        // A finished lesson leads on to all of them.
+        case .lesson: return .technology
         default: return focus
         }
     }
 
-    public func cover(for focus: Focus, player: PlayerProgress, on day: Day) -> Vehicle? {
+    public func cover(for focus: Focus, player: PlayerProgress, on day: Day) -> Photo? {
+        switch focus {
+        case .technology: return catalog.lessons.isEmpty ? nil : catalog.lessons[abs(day.number) % catalog.lessons.count].photo
+        case .lesson(let id): return catalog.lesson(id)?.photo
+        default: break
+        }
         let pool = RoundBuilder(catalog: catalog).pool(for: focus, progress: player, day: day)
         guard !pool.isEmpty else { return nil }
-        return pool[abs(day.number) % pool.count]
+        return pool[abs(day.number) % pool.count].heroPhoto
     }
 
     public func recommendations(for player: PlayerProgress, on day: Day, limit: Int = 5) -> [Recommendation] {

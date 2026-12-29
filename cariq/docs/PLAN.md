@@ -3,9 +3,9 @@
 | | Meilenstein | Stand |
 |---|---|---|
 | 1 | Fundament, Navigation, Designsystem, Startbildschirm | fertig |
-| 2 | Fahrzeugdatenbank, Detailseiten, Lernkategorien | begonnen: 122 Autos mit Fotos, Detailseiten, 1.481 Motorversionen für alle 122. Es fehlen Technik-Lektionen |
+| 2 | Fahrzeugdatenbank, Detailseiten, Lernkategorien | begonnen: 122 Autos mit Fotos, Detailseiten, 1.481 Motorversionen für alle 122, 20 Technik-Lektionen mit 80 Fragen. Es fehlen Tuning, Geschichte, Motorsport |
 | 3 | Quiz-Engine, Fragetypen, Schwierigkeit | begonnen: Autos erkennen, Motor-Experte, Vergleiche, Facelift oder nicht, drei Stufen, Wiederholung je Thema. Es fehlen die übrigen Modi |
-| 4 | XP, Level, Erfolge, Serie | begonnen: XP, Level, Titel, 26 Erfolge, Serie, Tagesaufgaben, Tagesbonus. Es fehlen Wochenmissionen |
+| 4 | XP, Level, Erfolge, Serie | begonnen: XP, Level, Titel, 29 Erfolge, Serie, Tagesaufgaben, Tagesbonus. Es fehlen Wochenmissionen |
 | 5 | Garage | begonnen: Freischalten, Filter. Es fehlt das Freischalten über Lernziele |
 | 6 | Werkstatt-Tycoon | offen, der Tab sagt das |
 | 7 | Feinschliff, Barrierefreiheit, Leistung | laufend |
@@ -31,6 +31,5 @@ Aus Meilenstein 2 bis 5 ist so viel vorgezogen, dass auf dem Startbildschirm jed
 
 ## Als Nächstes
 
-1. Technik-Lektionen: Turbo, Getriebe, Antrieb, Abgas
-2. Werkstatt mit Ausbau, Kosten und Kundenaufträgen
-3. Endlos-Modus und Wochenmissionen
+1. Werkstatt mit Ausbau, Kosten und Kundenaufträgen
+2. Endlos-Modus und Wochenmissionen

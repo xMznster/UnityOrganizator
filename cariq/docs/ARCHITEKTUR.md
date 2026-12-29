@@ -52,6 +52,9 @@ Eine Motorfrage wird nur gestellt, wenn der Katalog genau eine richtige Antwort 
 mehreren Leistungen, also fragt niemand danach. Motor- und Facelift-Wissen zählt getrennt (`engines/…`, `facelift/…`) und
 schaltet keine Autos frei.
 
+**Lektionen** stehen als Text in `tools/lessons.py` und landen im Katalog. Zu jeder gehören Ausdrücke, die im Quellartikel vorkommen
+müssen; fehlt einer, bricht der Katalogbau ab. So fällt auf, wenn eine Zahl nicht (mehr) belegt ist.
+
 `Catalog` prüft beim Laden Schema-Version, doppelte IDs und fehlende Verknüpfungen. `catalog.json` ist versioniert und kann
 später durch eine heruntergeladene Fassung ersetzt werden, der Bildordner ebenso.
 

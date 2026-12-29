@@ -194,8 +194,8 @@ private func play(_ player: inout PlayerProgress, _ catalog: Catalog, _ focus: F
         p.mastery["a-m-1"] = later
         var rng = SeededGenerator(seed: 3)
         let round = RoundBuilder(catalog: catalog).build(.mixed, progress: p, day: today, using: &rng)
-        #expect(round.first?.vehicle.id == "c-m-2")
-        #expect(!round.contains { $0.vehicle.id == "a-m-1" })
+        #expect(round.first?.vehicle!.id == "c-m-2")
+        #expect(!round.contains { $0.vehicle!.id == "a-m-1" })
     }
 
     @Test func planner() throws {
@@ -380,15 +380,43 @@ private func shipped() throws -> Catalog {
         #expect(round(.advanced, .mixed, known: true).allSatisfy { $0.kind == .generation })
         for q in round(.beginner, .mixed, known: true) {
             for option in q.options where option.id != q.answerID {
-                #expect(catalog.vehicle(option.id)!.manufacturer.id != q.vehicle.manufacturer.id)
+                #expect(catalog.vehicle(option.id)!.manufacturer.id != q.vehicle!.manufacturer.id)
             }
         }
         for q in round(.beginner, .manufacturer("bmw"), known: true) {
             for option in q.options where option.id != q.answerID {
                 let other = catalog.vehicle(option.id)!
-                #expect(other.manufacturer.id == "bmw" && other.model.id != q.vehicle.model.id)
+                #expect(other.manufacturer.id == "bmw" && other.model.id != q.vehicle!.model.id)
             }
         }
+    }
+
+    @Test func lessons() throws {
+        let catalog = try shipped()
+        #expect(catalog.lessons.count == 20)
+        for lesson in catalog.lessons {
+            #expect(!lesson.sections.isEmpty && !lesson.sources.isEmpty && lesson.questions.count >= 4, "\(lesson.id)")
+            #expect(FileManager.default.fileExists(atPath: catalogFolder.appending(path: "photos/\(lesson.photo.file)").path), "\(lesson.id)")
+            for item in lesson.questions {
+                #expect(Set([item.answer] + item.wrong).count == 4, "\(lesson.id): \(item.prompt)")
+                #expect(!item.explanation.isEmpty)
+            }
+        }
+        var p = PlayerProgress()
+        let first = catalog.lessons[0]
+        let r = play(&p, catalog, .lesson(first.id))
+        #expect(r.total == first.questions.count && r.unlocked.isEmpty)
+        #expect(first.isComplete(for: p) && !catalog.lessons[1].isComplete(for: p))
+        #expect(p.score(of: .technology).correct == first.questions.count && p.score(of: .lesson(first.id)).correct == first.questions.count)
+        #expect(p.score(of: .mixed).answered == 0)
+        #expect(p.collectAchievements(catalog: catalog, at: Date()).map(\.id).contains("lessons-1"))
+        #expect(LearningPlanner(catalog: catalog).next(for: p, on: today) == .technology)
+        #expect(Focus(storageKey: Focus.lesson(first.id).storageKey) == .lesson(first.id))
+        // The next mixed round brings new questions, not the ones just answered.
+        var rng = SeededGenerator(seed: 1)
+        let mixed = RoundBuilder(catalog: catalog).build(.technology, progress: p, day: today, using: &rng)
+        #expect(mixed.count == RoundBuilder.length)
+        #expect(mixed.allSatisfy { p.mastery[$0.masteryKey] == nil })
     }
 
     @Test func comparisonsHaveOneWinner() throws {

@@ -52,6 +52,7 @@ public struct Catalog: Sendable {
     public let vehicles: [Vehicle]
     public let engines: [Engine]
     public let powertrains: [Powertrain]
+    public let lessons: [Lesson]
 
     private let vehicleByID: [String: Vehicle]
     private let vehiclesByManufacturer: [String: [Vehicle]]
@@ -95,6 +96,8 @@ public struct Catalog: Sendable {
         manufacturers = file.manufacturers
         engines = file.engines
         powertrains = file.powertrains
+        lessons = file.lessons ?? []
+        _ = try Self.index(lessons)
         self.vehicles = vehicles
         vehicleByID = byID
         engineByID = engineIDs
@@ -104,6 +107,7 @@ public struct Catalog: Sendable {
 
     public func vehicle(_ id: String) -> Vehicle? { vehicleByID[id] }
     public func vehicles(of manufacturerID: String) -> [Vehicle] { vehiclesByManufacturer[manufacturerID] ?? [] }
+    public func lesson(_ id: String) -> Lesson? { lessons.first { $0.id == id } }
     func variant(_ powertrain: Powertrain) -> EngineVariant? {
         engineByID[powertrain.engineID].map { EngineVariant(powertrain: powertrain, engine: $0) }
     }

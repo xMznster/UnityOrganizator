@@ -88,7 +88,7 @@ private struct ContinueCard: View {
         }
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background { PhotoView(photo: cover?.heroPhoto).photoScrim() }
+        .background { PhotoView(photo: cover).photoScrim() }
         .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
     }
 }
@@ -205,7 +205,7 @@ private struct RecommendationShelf: View {
             Shelf {
                 ForEach(items) { item in
                     Button { startRound(item.focus) } label: {
-                        PhotoView(photo: item.cover.heroPhoto, maxPixel: 800)
+                        PhotoView(photo: item.cover, maxPixel: 800)
                             .frame(width: 240, height: 168)
                             .photoScrim()
                             .overlay(alignment: .bottomLeading) {

@@ -150,7 +150,8 @@ private struct QuestionView: View {
                 .layoutPriority(1)
                 .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
                 .accessibilityElement()
-                .accessibilityLabel(question.photo.view == .rear ? "Foto des Autos von hinten" : "Foto des Autos von vorn")
+                .accessibilityLabel(question.photo.view == .detail ? "Foto zum Thema"
+                                    : question.photo.view == .rear ? "Foto des Autos von hinten" : "Foto des Autos von vorn")
 
             VStack(alignment: .leading, spacing: 4) {
                 if let context = question.context { Text(context).font(.subheadline).foregroundStyle(Theme.secondary) }
