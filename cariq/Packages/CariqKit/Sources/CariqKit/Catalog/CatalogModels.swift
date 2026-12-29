@@ -84,6 +84,8 @@ public struct Generation: Codable, Identifiable, Hashable, Sendable {
     public var segment: Segment
     public var rarity: Rarity
     public var photos: [Photo]
+    /// Close-ups cut out of `photos`; they share author, licence and `pageURL` with the whole picture.
+    public var details: [Photo]?
     public var sources: [SourceReference]
     public var verification: VerificationStatus
     public var verificationNote: String?
@@ -92,7 +94,7 @@ public struct Generation: Codable, Identifiable, Hashable, Sendable {
 }
 
 public struct Photo: Codable, Hashable, Sendable {
-    public enum View: String, Codable, Sendable { case front, rear, logo, detail }
+    public enum View: String, Codable, Sendable { case front, rear, logo, detail, headlight, grille, taillight }
 
     /// File name inside the photo folder.
     public var file: String

@@ -6,6 +6,8 @@ public struct Question: Identifiable, Hashable, Sendable {
         case manufacturer
         /// Which model and generation is it?
         case generation
+        /// Whose headlight, grille or rear light is this?
+        case detail
         /// Does the photo show the car before or after its facelift?
         case facelift
         /// Something about one engine of the car.
@@ -46,11 +48,16 @@ public struct Question: Identifiable, Hashable, Sendable {
     public let answerID: String
     public var difficulty = Difficulty.advanced
 
+    /// The whole car behind a close-up, to be shown once the question is answered.
+    public var wholePhoto: Photo? {
+        kind == .detail ? vehicle?.generation.photos.first { $0.pageURL == photo.pageURL } : nil
+    }
+
     public var xp: Int {
         let base = switch kind {
         case .manufacturer: 8
         case .facelift, .compare, .lesson: 10
-        case .generation: 12
+        case .generation, .detail: 12
         case .engine, .strongest: 15
         }
         return difficulty == .expert ? base * 3 / 2 : base
@@ -68,6 +75,7 @@ public struct Question: Identifiable, Hashable, Sendable {
         let car = vehicle?.id ?? ""
         return switch kind {
         case .manufacturer, .generation: car
+        case .detail: Focus.details.masteryKey(car)
         case .facelift: Focus.facelift.masteryKey(car)
         case .engine, .strongest: Focus.engines.masteryKey(car)
         case .compare: Focus.compare.masteryKey(car)
@@ -92,6 +100,8 @@ public enum Focus: Hashable, Sendable {
     /// Cars whose repetition is due.
     case review
     case facelift
+    /// Cars by their headlights, grilles and rear lights.
+    case details
     case engines
     /// Two cars side by side.
     case compare
@@ -108,6 +118,7 @@ public enum Focus: Hashable, Sendable {
         case .mixed: "mixed"
         case .review: "review"
         case .facelift: "facelift"
+        case .details: "details"
         case .engines: "engines"
         case .compare: "compare"
         case .technology: "technology"
@@ -123,6 +134,7 @@ public enum Focus: Hashable, Sendable {
         case "mixed": self = .mixed
         case "review": self = .review
         case "facelift": self = .facelift
+        case "details": self = .details
         case "engines": self = .engines
         case "compare": self = .compare
         case "technology": self = .technology
@@ -134,11 +146,11 @@ public enum Focus: Hashable, Sendable {
     }
 
     /// Topics that are not about recognising cars. They keep their own record.
-    public static let topics: [Focus] = [.technology, .engines, .compare, .facelift]
+    public static let topics: [Focus] = [.technology, .details, .engines, .compare, .facelift]
     public var isTopic: Bool {
         switch self {
         case .mixed, .manufacturer, .review, .job, .endless: false
-        case .facelift, .engines, .compare, .technology, .lesson: true
+        case .facelift, .details, .engines, .compare, .technology, .lesson: true
         }
     }
 
@@ -147,7 +159,7 @@ public enum Focus: Hashable, Sendable {
         switch self {
         case .mixed, .manufacturer, .review, .job, .endless: ""
         case .lesson(let id): "technology/\(id)/"
-        case .facelift, .engines, .compare, .technology: storageKey + "/"
+        case .facelift, .details, .engines, .compare, .technology: storageKey + "/"
         }
     }
 
@@ -303,6 +315,7 @@ public struct RoundBuilder: Sendable {
         case .review: dueVehicles(progress, on: day)
         case .technology, .lesson, .job: []
         case .facelift: catalog.vehicles.filter { !faceliftPhotos($0).isEmpty }
+        case .details: catalog.vehicles.filter { $0.generation.details?.isEmpty == false }
         case .engines: catalog.vehicles.filter { EngineQuestions(catalog: catalog).canAsk(about: $0) }
         case .compare: catalog.vehicles.filter { CompareQuestions(catalog: catalog).canAsk(about: $0) }
         }
@@ -319,12 +332,14 @@ public struct RoundBuilder: Sendable {
         let engines = EngineQuestions(catalog: catalog), compare = CompareQuestions(catalog: catalog)
         switch focus {
         case .facelift: return facelift(index, vehicle: vehicle, using: &rng)
+        case .details: return detail(index, vehicle: vehicle, difficulty: progress.difficulty, using: &rng)
         case .engines: return engines.question(index, about: vehicle, using: &rng)
         case .compare: return compare.question(index, about: vehicle, difficulty: progress.difficulty, using: &rng)
         case .mixed where progress.difficulty == .expert && known > 0 && Int.random(in: 0..<3, using: &rng) == 0:
             // A due car keeps its place in the queue, this question does not count as recognising it.
-            let extra = switch Int.random(in: 0..<3, using: &rng) {
+            let extra = switch Int.random(in: 0..<4, using: &rng) {
             case 0: facelift(index, vehicle: vehicle, using: &rng)
+            case 2: detail(index, vehicle: vehicle, difficulty: .expert, using: &rng)
             case 1: compare.question(index, about: vehicle, difficulty: .expert, using: &rng)
             default: engines.question(index, about: vehicle, using: &rng)
             }
@@ -364,6 +379,21 @@ public struct RoundBuilder: Sendable {
         return Question(id: index, kind: .generation, vehicle: vehicle, photo: photo,
                         options: options.map {
                             .init(id: $0.id, title: $0.fullName, subtitle: progress.difficulty == .expert ? nil : $0.years)
+                        },
+                        answerID: vehicle.id)
+    }
+
+    /// Whose light or grille is this? Relatives as answers: the badge on a grille would otherwise give it away.
+    private func detail(_ index: Int, vehicle: Vehicle, difficulty: Difficulty, using rng: inout some RandomNumberGenerator) -> Question? {
+        guard let photo = vehicle.generation.details?.randomElement(using: &rng) else { return nil }
+        let others = catalog.vehicles.filter { $0.id != vehicle.id }.shuffled(using: &rng).sorted {
+            difficulty == .beginner
+                ? contrast($0, vehicle, oneBrand: photo.view == .grille) > contrast($1, vehicle, oneBrand: photo.view == .grille)
+                : similarity($0, vehicle) > similarity($1, vehicle)
+        }.prefix(3)
+        return Question(id: index, kind: .detail, vehicle: vehicle, photo: photo,
+                        options: ([vehicle] + others).shuffled(using: &rng).map {
+                            .init(id: $0.id, title: $0.fullName, subtitle: difficulty == .expert ? nil : $0.years)
                         },
                         answerID: vehicle.id)
     }
@@ -439,6 +469,7 @@ extension PlayerProgress {
             result.xp += question.xp
             result.credits += Economy.creditsPerCorrect
             if question.kind.isRecognition, let vehicle = question.vehicle, unlocked[vehicle.id] == nil,
+               SpecialGoal.all[vehicle.id] == nil,
                item.correct >= vehicle.generation.rarity.recognitionsToUnlock {
                 unlocked[vehicle.id] = now
                 result.unlocked.append(vehicle.id)

@@ -37,7 +37,7 @@ Manufacturer 1─n VehicleModel 1─n Generation 1─n Photo
 | Manufacturer | Name, Land, Gründung, Logo, Quellen |
 | VehicleModel | Hersteller, Name |
 | Generation | Baureihe, Bauzeit, Facelift-Jahr, Karosserien, Klasse, Seltenheit, Quellen, Prüfstatus |
-| Photo | Datei, Ansicht, vor oder nach Facelift, Urheber, Lizenz, Seite |
+| Photo | Datei, Ansicht, vor oder nach Facelift, Urheber, Lizenz, Seite. `Generation.details` sind Ausschnitte daraus, die Bereiche stehen in `tools/details.py`. Felgen fehlen mit Absicht: Sie sind Ausstattung und verraten das Auto nicht |
 | Engine | Kennbuchstaben, Familie, Hubraum, Bauform, Zylinder, Kraftstoff, Aufladung |
 | Powertrain | Generation, Motor, Bezeichnung, Antrieb, Zeitraum, kW, Nm, 0–100, Spitze, Prüfstatus. Die Quelle steht einmal an der Generation |
 
@@ -49,7 +49,7 @@ beiden gleich, ist der Status `verified`, sonst `partial`. Passen kW und PS eine
 Tabelle stehen als Liste im Werkzeug; dort muss jeder Wert im Artikeltext vorkommen, sonst wird er nicht übernommen.
 
 Eine Motorfrage wird nur gestellt, wenn der Katalog genau eine richtige Antwort zulässt. Den „2.0 TDI“ im Golf V gab es mit
-mehreren Leistungen, also fragt niemand danach. Motor- und Facelift-Wissen zählt getrennt (`engines/…`, `facelift/…`) und
+mehreren Leistungen, also fragt niemand danach. Motor- und Facelift-Wissen zählt getrennt (`engines/…`, `facelift/…`, `details/…`) und
 schaltet keine Autos frei.
 
 **Lektionen** stehen als Text in `tools/lessons.py` und landen im Katalog. Zu jeder gehören Ausdrücke, die im Quellartikel vorkommen

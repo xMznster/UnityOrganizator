@@ -135,6 +135,12 @@ struct VehicleDetailView: View {
         return VStack(alignment: .leading, spacing: 14) {
             if app.progress.unlocked[vehicle.id] != nil {
                 Label("Steht in deiner Garage", systemImage: "checkmark").foregroundStyle(Theme.correct)
+            } else if let goal = SpecialGoal.all[vehicle.id] {
+                let (value, target) = goal.progress(in: app.progress, catalog: app.catalog)
+                Text("Dieses Auto bekommst du für ein Lernziel.").foregroundStyle(Theme.text)
+                condition(goal.title(in: app.catalog), isMet: value >= target, detail: "\(value) von \(target)")
+                ProgressTrack(fraction: Double(value) / Double(max(target, 1)))
+                condition("Erkenne ihn einmal auf einem Foto", isMet: app.progress.hasRecognised(vehicle), detail: nil)
             } else {
                 Text("\(count) von \(needed) Mal erkannt, dann steht er in deiner Garage.").foregroundStyle(Theme.text)
                 ProgressTrack(fraction: Double(count) / Double(needed))
@@ -144,6 +150,17 @@ struct VehicleDetailView: View {
         }
         .font(.subheadline)
         .card()
+    }
+
+    private func condition(_ text: String, isMet: Bool, detail: String?) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 10) {
+            Image(systemName: isMet ? "checkmark.circle.fill" : "circle").foregroundStyle(isMet ? Theme.correct : Theme.tertiary)
+            Text(text).foregroundStyle(Theme.text)
+            Spacer()
+            if let detail { Text(detail).monospacedDigit().foregroundStyle(Theme.secondary) }
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityValue(isMet ? "erreicht" : "offen")
     }
 
     private var source: some View {

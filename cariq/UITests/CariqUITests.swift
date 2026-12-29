@@ -112,6 +112,10 @@ final class CariqUITests: XCTestCase {
         app.buttons["topic-compare"].tap()
         playRound(wrongAt: 1, shots: "26-compare")
 
+        XCTAssertTrue(app.buttons["topic-details"].waitForExistence(timeout: 5))
+        app.buttons["topic-details"].tap()
+        playRound(wrongAt: 1, shots: "28-details")
+
         XCTAssertTrue(app.buttons["Profi"].waitForExistence(timeout: 5))
         app.buttons["Profi"].tap()
         shot("22-learn-expert")
@@ -244,6 +248,13 @@ final class CariqUITests: XCTestCase {
         shot("17-engines")
         tab("Garage")
         shot("15-garage-empty")
+        let f40 = app.buttons["special-ferrari-f40-f120"]
+        f40.scrollIntoView(in: app)
+        shot("18-garage-special")
+        f40.tap()
+        let goal = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Aufladung'")).firstMatch
+        goal.scrollIntoView(in: app)
+        shot("19-special-car")
         tab("Werkstatt")
         XCTAssertTrue(app.staticTexts["Aufträge"].waitForExistence(timeout: 5))
         shot("16-workshop")

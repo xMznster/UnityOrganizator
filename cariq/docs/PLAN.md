@@ -4,9 +4,9 @@
 |---|---|---|
 | 1 | Fundament, Navigation, Designsystem, Startbildschirm | fertig |
 | 2 | Fahrzeugdatenbank, Detailseiten, Lernkategorien | begonnen: 122 Autos mit Fotos, Detailseiten, 1.481 Motorversionen für alle 122, 32 Lektionen mit 128 Fragen zu Technik, Tuning, Geschichte und Motorsport |
-| 3 | Quiz-Engine, Fragetypen, Schwierigkeit | begonnen: Autos erkennen, Motor-Experte, Vergleiche, Facelift oder nicht, Technik, Endlos-Modus, drei Stufen, Wiederholung je Thema. Es fehlen Details am Foto und Motorgeräusche |
-| 4 | XP, Level, Erfolge, Serie | fertig: XP, Level, Titel, 38 Erfolge, Serie, Tagesaufgaben, Wochenmissionen, Tagesbonus |
-| 5 | Garage | begonnen: Freischalten, Filter. Es fehlt das Freischalten über Lernziele |
+| 3 | Quiz-Engine, Fragetypen, Schwierigkeit | begonnen: Autos erkennen, Motor-Experte, Vergleiche, Facelift oder nicht, Technik, Endlos-Modus, Details am Foto (Scheinwerfer, Grill, Rückleuchte), drei Stufen, Wiederholung je Thema. Es fehlen Motorgeräusche |
+| 4 | XP, Level, Erfolge, Serie | fertig: XP, Level, Titel, 40 Erfolge, Serie, Tagesaufgaben, Wochenmissionen, Tagesbonus |
+| 5 | Garage | Freischalten, Filter, 14 besondere Autos über Lernziele |
 | 6 | Werkstatt-Tycoon | 7 Bereiche mit je 5 Stufen, Kosten und Voraussetzungen, Kundenaufträge mit passenden Fragen |
 | 7 | Feinschliff, Barrierefreiheit, Leistung | laufend |
 
@@ -31,5 +31,5 @@ Aus Meilenstein 2 bis 5 ist so viel vorgezogen, dass auf dem Startbildschirm jed
 
 ## Als Nächstes
 
-1. Quiz mit Details am Foto: Scheinwerfer, Grill, Felgen
-2. Besondere Autos über Lernziele freischalten
+1. Technische Daten erraten: Welches Auto passt zu diesen Werten?
+2. Motorgeräusche, sobald es frei lizenzierte Aufnahmen gibt, die sicher einem Auto zuzuordnen sind

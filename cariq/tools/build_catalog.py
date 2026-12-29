@@ -4,6 +4,7 @@
 - adds engines and powertrains from the technical tables (engines.py)
 - adds the lessons (lessons.py) after checking their facts against the source articles
 - downloads the chosen photos (1280 px standard size), stores them as WebP
+- cuts headlight, grille and rear light out of larger versions (details.py)
 - reads author and licence from each file page; a photo without a free licence is refused
 
 usage: build_catalog.py <work dir containing candidates.json>
@@ -12,6 +13,7 @@ import datetime, html, io, json, os, re, sys
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from PIL import Image
 import commons
+from details import DETAILS
 from photo_picks import picks
 from engines import plain_text, variants
 from lessons import lessons
@@ -59,6 +61,36 @@ def photo(title, view, facelift, stem):
     if facelift is not None:
         entry["facelift"] = facelift
     return entry
+
+
+def details(entry, title):
+    """Close-ups for the detail quiz. Author and licence are those of the whole photo."""
+    source, result = None, []
+    for part, (left, top, right, bottom) in DETAILS.get(title, {}).items():
+        name = entry["file"].replace(".webp", f"-{part}.webp")
+        if not os.path.exists(f"{OUT}/photos/{name}"):
+            source = source or large(title)
+            w, h = source.size
+            # Some margin, always 3:2, and never beyond the edge of the photo.
+            width = max((right - left) * w, (bottom - top) * h * 1.5) / 100 * 1.12
+            height = min(width / 1.5, h)
+            width = min(width, w)
+            x = min(max(((left + right) * w / 100 - width) / 2, 0), w - width)
+            y = min(max(((top + bottom) * h / 100 - height) / 2, 0), h - height)
+            im = source.crop(tuple(round(v) for v in (x, y, x + width, y + height)))
+            im.thumbnail((800, 800), Image.LANCZOS)
+            im.save(f"{OUT}/photos/{name}", quality=76, method=6)
+        result.append({k: v for k, v in entry.items() if k != "facelift"} | dict(file=name, view=part))
+    return result
+
+
+def large(title):
+    """1920 px, or 1280 px where the original is smaller."""
+    try:
+        body = commons.fetch(commons.thumb_url(title, 1920), media=True, tries=1)
+    except Exception:
+        body = None
+    return Image.open(io.BytesIO(body or commons.fetch(commons.thumb_url(title, 1280), media=True))).convert("RGB")
 
 
 def page_url(title, host="commons.wikimedia.org"):
@@ -193,11 +225,16 @@ def main():
             jobs.append((v["id"], (c["title"], view, c["facelift"] if phase is None else phase, f"{v['id']}-{n + 1}")))
     with ThreadPoolExecutor(4) as ex:
         entries = list(ex.map(lambda j: photo(*j[1]), jobs))
+        closeups = list(ex.map(lambda j, e: details(e, j[1][0]), jobs, entries))
         status = dict(zip([v["id"] for v in vehicles()], ex.map(verify, vehicles())))
         logos = dict(zip(BRANDS, ex.map(logo, BRANDS)))
-    photos = {}
-    for (vid, _), e in zip(jobs, entries):
+    photos, parts = {}, {}
+    for (vid, _), e, d in zip(jobs, entries, closeups):
         photos.setdefault(vid, []).append(e)
+        parts.setdefault(vid, []).extend(d)
+    unused = set(DETAILS) - {j[1][0] for j in jobs}
+    if unused:
+        print("details.py names photos that are no longer used:", sorted(unused))
 
     with ProcessPoolExecutor(4) as ex:
         technical = dict(zip([v["id"] for v in vehicles()], ex.map(variants, vehicles())))
@@ -220,7 +257,7 @@ def main():
         models.setdefault(mid, dict(id=mid, manufacturerID=v["brand"], name=v["model"]))
         state, note = status[v["id"]]
         g = dict(id=v["id"], modelID=mid, code=v["generation"], productionStart=v["start"], productionEnd=v["end"], faceliftYear=v["facelift"],
-                 bodyStyles=v["bodies"], segment=v["segment"], rarity=v["rarity"], photos=photos[v["id"]],
+                 bodyStyles=v["bodies"], segment=v["segment"], rarity=v["rarity"], photos=photos[v["id"]], details=parts[v["id"]] or None,
                  sources=[source(v["article"])], verification=state, verificationNote=note)
         origin, found, _ = technical[v["id"]]
         if found:
@@ -235,10 +272,10 @@ def main():
     file["lessons"] = [lesson(l) for l in lessons()]
     file["workshop"] = {k: photo(title, "detail", None, "workshop-" + k) for k, title in WORKSHOP.items()}
     write(file)
-    used = {e["file"] for e in entries} | {l["photo"]["file"] for l in file["lessons"]} | {p["file"] for p in file["workshop"].values()} | {l["file"] for l in logos.values() if l}
+    used = {e["file"] for e in entries} | {d["file"] for c in closeups for d in c} | {l["photo"]["file"] for l in file["lessons"]} | {p["file"] for p in file["workshop"].values()} | {l["file"] for l in logos.values() if l}
     for f in set(os.listdir(f"{OUT}/photos")) - used:
         os.remove(f"{OUT}/photos/{f}")
-    print(len(file["generations"]), "vehicles,", len(entries), "photos,", sum(1 for l in logos.values() if l), "logos")
+    print(len(file["generations"]), "vehicles,", len(entries), "photos,", sum(map(len, closeups)), "details,", sum(1 for l in logos.values() if l), "logos")
 
 
 if __name__ == "__main__":

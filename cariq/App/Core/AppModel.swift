@@ -28,7 +28,8 @@ final class AppModel {
         today = Day(clock())
         refillJobs()
         // Goals added by an update count for what was learned before it.
-        if !progress.collectAchievements(catalog: catalog, at: clock()).isEmpty { save() }
+        let cars = progress.collectSpecialCars(catalog: catalog, at: clock())
+        if !progress.collectAchievements(catalog: catalog, at: clock()).isEmpty || !cars.isEmpty { save() }
     }
 
     /// Kept as state so the dashboard changes over at midnight; refreshed whenever the app becomes active.
@@ -85,6 +86,8 @@ final class AppModel {
 
     func finish(_ focus: Focus, result: inout RoundResult) {
         progress.finishRound(focus, on: today, result: &result)
+        // Before the achievements, some of which count the cars in the garage.
+        result.unlocked += progress.collectSpecialCars(catalog: catalog, at: clock())
         result.achievements = progress.collectAchievements(catalog: catalog, at: clock())
         result.credits += result.achievements.reduce(0) { $0 + $1.credits }
         refillJobs()

@@ -168,14 +168,14 @@ private struct QuestionView: View {
 
     private var choices: some View {
         VStack(alignment: .leading, spacing: 16) {
-            PhotoView(photo: question.photo)
+            // After a close-up the whole car appears.
+            PhotoView(photo: (chosen == nil ? nil : question.wholePhoto) ?? question.photo)
                 // One fixed shape before and after answering, so nothing jumps and the car stays whole.
                 .aspectRatio(3 / 2, contentMode: .fit)
                 .layoutPriority(1)
                 .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
                 .accessibilityElement()
-                .accessibilityLabel(question.photo.view == .detail ? "Foto zum Thema"
-                                    : question.photo.view == .rear ? "Foto des Autos von hinten" : "Foto des Autos von vorn")
+                .accessibilityLabel(question.photo.view.spokenName)
 
             VStack(alignment: .leading, spacing: 4) {
                 if let context = question.context { Text(context).font(.subheadline).foregroundStyle(Theme.secondary) }

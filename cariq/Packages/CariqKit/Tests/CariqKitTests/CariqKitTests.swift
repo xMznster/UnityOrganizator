@@ -347,6 +347,54 @@ private func shipped() throws -> Catalog {
         #expect(answers.count == 2 && answers.values.allSatisfy { $0 > 80 }, "\(answers)")
     }
 
+    @Test func detailQuestionsShowOneCarsPart() throws {
+        let catalog = try shipped()
+        var views: Set<Photo.View> = [], cars: Set<String> = []
+        for (step, difficulty) in Difficulty.allCases.enumerated() {
+            var p = PlayerProgress()
+            p.difficulty = difficulty
+            for seed in 0..<40 {
+                var rng = SeededGenerator(seed: UInt64(step * 100 + seed))
+                let round = RoundBuilder(catalog: catalog).build(.details, progress: p, day: today, using: &rng)
+                #expect(round.count == RoundBuilder.length)
+                for q in round {
+                    let car = try #require(q.vehicle)
+                    #expect(q.kind == .detail && q.answerID == car.id && car.generation.details?.contains(q.photo) == true)
+                    #expect(q.options.count == 4 && Set(q.options.map(\.id)).count == 4 && q.options.contains { $0.id == car.id })
+                    // The answer is followed by the picture the close-up was cut from.
+                    #expect(q.wholePhoto.map { [.front, .rear].contains($0.view) } == true)
+                    #expect(q.masteryKey == "details/\(car.id)" && !q.kind.isRecognition)
+                    views.insert(q.photo.view)
+                    cars.insert(car.id)
+                }
+            }
+        }
+        #expect(views == [.headlight, .grille, .taillight] && cars.count > 110)
+    }
+
+    @Test func specialCarsNeedTheirGoal() throws {
+        let catalog = try shipped()
+        #expect(catalog.specialCars.count == SpecialGoal.all.count, "every goal belongs to a car of the catalogue")
+        #expect(Set(catalog.specialCars.map(\.vehicle.id)) == Set(catalog.vehicles.filter { $0.generation.rarity == .mythic }.map(\.id)))
+        for (car, goal) in catalog.specialCars {
+            let (value, target) = goal.progress(in: PlayerProgress(), catalog: catalog)
+            #expect(value == 0 && target > 0, "\(car.id)")
+        }
+
+        // Recognising alone is not enough, however often.
+        var p = PlayerProgress()
+        for _ in 0..<12 { _ = play(&p, catalog, .manufacturer("mclaren")) }
+        #expect(p.mastery["mclaren-f1"]!.correct > 6 && p.unlocked["mclaren-f1"] == nil && p.unlocked["mclaren-720s"] != nil)
+
+        // And the goal alone is not either.
+        var q = PlayerProgress()
+        for lesson in catalog.lessons where lesson.category == .motorsport { _ = play(&q, catalog, .lesson(lesson.id)) }
+        #expect(q.collectSpecialCars(catalog: catalog, at: Date()).isEmpty)
+        _ = play(&q, catalog, .manufacturer("mclaren"))
+        #expect(q.collectSpecialCars(catalog: catalog, at: Date()) == ["mclaren-f1"])
+        #expect(q.unlocked["mclaren-f1"] != nil && q.collectSpecialCars(catalog: catalog, at: Date()).isEmpty)
+    }
+
     @Test func topicsKeepTheirOwnRecord() throws {
         let catalog = try shipped()
         var p = PlayerProgress()
