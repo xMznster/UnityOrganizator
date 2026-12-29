@@ -33,7 +33,7 @@ struct LearnView: View {
     private var level: some View {
         VStack(alignment: .leading, spacing: Theme.gap) {
             SectionHeader(title: "Schwierigkeit")
-            Picker("Schwierigkeit", selection: Binding(get: { app.progress.difficulty }, set: app.setDifficulty)) {
+            Picker("Schwierigkeit", selection: Binding(get: { app.progress.difficulty }, set: { app.setDifficulty($0) })) {
                 ForEach(Difficulty.allCases, id: \.self) { Text($0.title).tag($0) }
             }
             .pickerStyle(.segmented)

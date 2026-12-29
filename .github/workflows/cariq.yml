@@ -35,16 +35,18 @@ jobs:
       - name: Unsigned device build
         run: |
           xcodebuild -project CARIQ.xcodeproj -scheme CARIQ -destination 'generic/platform=iOS' -configuration Release \
-            -derivedDataPath dd CODE_SIGNING_ALLOWED=NO build > device.log 2>&1 || { grep -E "error:" -A4 device.log | head -150; tail -20 device.log; exit 1; }
+            -derivedDataPath dd CODE_SIGNING_ALLOWED=NO build > device.log 2>&1 || { grep -E "error:|Stack dump:|Please submit a bug report" -A14 device.log | cut -c1-600 | head -150; tail -20 device.log; exit 1; }
           grep -E "warning:" device.log | sort -u | head -30 || true
           mkdir -p ipa/Payload && cp -R dd/Build/Products/Release-iphoneos/CARIQ.app ipa/Payload/
           (cd ipa && zip -qry ../CARIQ-unsigned.ipa Payload) && ls -lh CARIQ-unsigned.ipa
       - name: UI tests
+        # Also after a failed device build: one run should report everything that is wrong.
+        if: success() || failure()
         run: |
           DEST=$(xcrun simctl list devices available | grep -E "iPhone [0-9]+ Pro \(" | tail -1 | sed -E 's/.*\(([0-9A-F-]{36})\).*/\1/')
           xcodebuild test -project CARIQ.xcodeproj -scheme CARIQ -destination "id=$DEST" -derivedDataPath dd \
             -resultBundlePath TestResults.xcresult CODE_SIGNING_ALLOWED=NO > test.log 2>&1 \
-            || { grep -E "error:|Test Case.*(failed|passed)" test.log | head -60; tail -15 test.log; exit 1; }
+            || { grep -A14 "Stack dump:" test.log | cut -c1-600 | head -40; grep -E "error:|Test Case.*(failed|passed)" test.log | head -60; tail -15 test.log; exit 1; }
           grep -E "Test Case.*passed" test.log
       - name: Screenshots
         if: always()

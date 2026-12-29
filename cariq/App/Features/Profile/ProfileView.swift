@@ -58,12 +58,13 @@ struct ProfileView: View {
 
     /// Appears once there is more than recognising cars to compare.
     @ViewBuilder private var topics: some View {
-        let known = ([.mixed] + Focus.topics).map { ($0, app.progress.score(of: $0)) }.filter { $0.1.answered > 0 }
-        if known.contains(where: { $0.0.isTopic }) {
+        let known = ([.mixed] + Focus.topics).filter { app.progress.score(of: $0).answered > 0 }
+        if known.contains(where: \.isTopic) {
             VStack(alignment: .leading, spacing: Theme.gap) {
                 SectionHeader(title: "Trefferquote nach Thema")
                 VStack(spacing: 16) {
-                    ForEach(known, id: \.0) { topic, score in
+                    ForEach(known, id: \.self) { topic in
+                        let score = app.progress.score(of: topic)
                         bar(topic.isTopic ? topic.title(in: app.catalog) : "Autos erkennen", Double(score.correct) / Double(score.answered))
                     }
                 }
