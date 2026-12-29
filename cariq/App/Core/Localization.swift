@@ -279,7 +279,11 @@ extension Workshop.Area {
 }
 
 extension Workshop.Job {
-    var title: String { area.texts.jobs[level - 1] }
+    var title: String {
+        // A new workshop only has this kind of job; three identical ones side by side would look broken.
+        if area == .engine, level == 1 { return ["Ölwechsel", "Luftfilter tauschen", "Motorlauf prüfen"][id % 3] }
+        return area.texts.jobs[level - 1]
+    }
 }
 
 extension Workshop.Obstacle {

@@ -245,7 +245,7 @@ final class CariqUITests: XCTestCase {
         tab("Garage")
         shot("15-garage-empty")
         tab("Werkstatt")
-        XCTAssertTrue(app.staticTexts["Hier entsteht deine Werkstatt"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Aufträge"].waitForExistence(timeout: 5))
         shot("16-workshop")
     }
 }
