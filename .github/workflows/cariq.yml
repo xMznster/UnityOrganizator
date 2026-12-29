@@ -1,0 +1,63 @@
+name: CARIQ
+
+on:
+  push:
+    paths: ["cariq/**", ".github/workflows/cariq.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: cariq-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  kit:
+    name: CariqKit tests (Linux)
+    runs-on: ubuntu-latest
+    container: swift:6.0
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift test --package-path cariq/Packages/CariqKit
+
+  ios:
+    name: iOS app (build, UI tests, IPA)
+    runs-on: macos-26
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: cariq
+    steps:
+      - uses: actions/checkout@v4
+      - name: Newest stable Xcode
+        run: |
+          LATEST=$(ls -d /Applications/Xcode*.app | grep -viE "beta|rc" | sort -V | tail -1)
+          sudo xcode-select -s "$LATEST"
+          xcodebuild -version
+      - name: Unsigned device build
+        run: |
+          xcodebuild -project CARIQ.xcodeproj -scheme CARIQ -destination 'generic/platform=iOS' -configuration Release \
+            -derivedDataPath dd CODE_SIGNING_ALLOWED=NO build > device.log 2>&1 || { grep -E "error:" -A4 device.log | head -150; tail -20 device.log; exit 1; }
+          grep -E "warning:" device.log | sort -u | head -30 || true
+          mkdir -p ipa/Payload && cp -R dd/Build/Products/Release-iphoneos/CARIQ.app ipa/Payload/
+          (cd ipa && zip -qry ../CARIQ-unsigned.ipa Payload) && ls -lh CARIQ-unsigned.ipa
+      - name: UI tests
+        run: |
+          DEST=$(xcrun simctl list devices available | grep -E "iPhone [0-9]+ Pro \(" | tail -1 | sed -E 's/.*\(([0-9A-F-]{36})\).*/\1/')
+          xcodebuild test -project CARIQ.xcodeproj -scheme CARIQ -destination "id=$DEST" -derivedDataPath dd \
+            -resultBundlePath TestResults.xcresult CODE_SIGNING_ALLOWED=NO > test.log 2>&1 \
+            || { grep -E "error:|Test Case.*(failed|passed)" test.log | head -60; tail -15 test.log; exit 1; }
+          grep -E "Test Case.*passed" test.log
+      - name: Screenshots
+        if: always()
+        run: |
+          mkdir -p screenshots
+          [ -d TestResults.xcresult ] && xcrun xcresulttool export attachments --path TestResults.xcresult --output-path screenshots || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cariq-screenshots
+          path: cariq/screenshots
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CARIQ-unsigned-ipa
+          path: cariq/CARIQ-unsigned.ipa

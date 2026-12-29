@@ -1,0 +1,112 @@
+import Foundation
+
+/// All tuning values of the economy in one place.
+public enum Economy {
+    public static let creditsPerCorrect = 5
+    public static let perfectRoundXP = 30
+    public static let perfectRoundCredits = 20
+    public static let dailyRewards = [50, 60, 75, 90, 110, 130, 200]
+}
+
+public struct DailyReward: Hashable, Sendable {
+    /// 0…6
+    public let step: Int
+    public let credits: Int
+    public let isClaimed: Bool
+}
+
+public struct DailyChallenge: Identifiable, Hashable, Sendable {
+    public enum Kind: Hashable, Sendable {
+        case correctAnswers
+        case perfectRound
+        case manufacturerRound(String)
+    }
+
+    public let id: String
+    public let kind: Kind
+    public let goal: Int
+    public let xp: Int
+    public let credits: Int
+
+    public func progress(in stats: DayStats) -> Int {
+        let value = switch kind {
+        case .correctAnswers: stats.correct
+        case .perfectRound: stats.perfectRounds
+        case .manufacturerRound(let id): stats.manufacturerRounds[id] ?? 0
+        }
+        return min(value, goal)
+    }
+
+    /// The same three challenges for everyone on the same day, without a server.
+    public static func forDay(_ day: Day, catalog: Catalog) -> [DailyChallenge] {
+        var rng = SeededGenerator(seed: UInt64(bitPattern: Int64(day.number)))
+        let goal = [10, 15, 20].randomElement(using: &rng)!
+        let makers = catalog.manufacturers.filter { catalog.vehicles(of: $0.id).count >= 3 }
+        var result = [
+            DailyChallenge(id: "correct", kind: .correctAnswers, goal: goal, xp: goal * 3, credits: goal * 2),
+        ]
+        if let maker = makers.randomElement(using: &rng) {
+            result.append(DailyChallenge(id: "maker", kind: .manufacturerRound(maker.id), goal: 1, xp: 30, credits: 25))
+        }
+        result.append(DailyChallenge(id: "perfect", kind: .perfectRound, goal: 1, xp: 50, credits: 40))
+        return result
+    }
+}
+
+public struct WeekSummary: Hashable, Sendable {
+    public let start: Day
+    /// XP Monday to Sunday.
+    public let xpPerDay: [Int]
+    public var total: Int { xpPerDay.reduce(0, +) }
+    /// Place of this week among all of the user's own weeks, 1 = best.
+    public let rank: Int
+    public let weeks: Int
+}
+
+extension PlayerProgress {
+    public func dailyReward(on day: Day) -> DailyReward {
+        let count = Economy.dailyRewards.count
+        if lastRewardDay == day, let step = lastRewardStep {
+            return DailyReward(step: step, credits: Economy.dailyRewards[step], isClaimed: true)
+        }
+        let continues = lastRewardDay.map { day - $0 == 1 } ?? false
+        let step = continues ? ((lastRewardStep ?? -1) + 1) % count : 0
+        return DailyReward(step: step, credits: Economy.dailyRewards[step], isClaimed: false)
+    }
+
+    /// Returns the credits paid out, or `nil` when today's reward is already taken or the clock went backwards.
+    @discardableResult
+    public mutating func claimDailyReward(on day: Day) -> Int? {
+        if let last = lastRewardDay, day <= last { return nil }
+        let reward = dailyReward(on: day)
+        lastRewardDay = day
+        lastRewardStep = reward.step
+        credits += reward.credits
+        return reward.credits
+    }
+
+    @discardableResult
+    public mutating func claim(_ challenge: DailyChallenge, on day: Day) -> Bool {
+        var stats = days[day] ?? DayStats()
+        guard challenge.progress(in: stats) >= challenge.goal,
+              stats.claimedChallenges.insert(challenge.id).inserted else { return false }
+        stats.xp += challenge.xp
+        days[day] = stats
+        xp += challenge.xp
+        credits += challenge.credits
+        return true
+    }
+
+    public func week(of day: Day) -> WeekSummary {
+        let start = day.startOfWeek
+        var totals: [Day: Int] = [start: 0]
+        for (d, stats) in days { totals[d.startOfWeek, default: 0] += stats.xp }
+        let own = totals[start]!
+        return WeekSummary(
+            start: start,
+            xpPerDay: (0..<7).map { days[start + $0]?.xp ?? 0 },
+            rank: 1 + totals.values.filter { $0 > own }.count,
+            weeks: totals.count
+        )
+    }
+}

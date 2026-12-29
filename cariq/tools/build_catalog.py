@@ -1,0 +1,169 @@
+"""Step 2: turn vehicles.py + photo_picks.py into the app resource App/Resources/Catalog.
+
+- compares production years with the Wikipedia infobox and derives the verification status
+- downloads the chosen photos (1280 px standard size), stores them as WebP
+- reads author and licence from each file page; a photo without a free licence is refused
+
+usage: build_catalog.py <work dir containing candidates.json>
+"""
+import datetime, html, io, json, os, re, sys
+from concurrent.futures import ThreadPoolExecutor
+from PIL import Image
+import commons
+from photo_picks import picks
+from vehicles import BRANDS, vehicles
+
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../App/Resources/Catalog")
+TODAY = datetime.date.today().strftime("%d.%m.%Y")
+FREE = re.compile(r"^(cc0|cc[- ]by([- ]sa)?[- ]?\d|public domain|pd\b|copyrighted free use|fal|free art|attribution)", re.I)
+
+
+def text_of(fragment):
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"(?s)<(style|script|sup)\b.*?</\1>", "", fragment)))).strip()
+
+
+def credit(title):
+    """Author, licence and licence URL from the machine-readable part of a Commons file page."""
+    body = commons.page("File:" + title)
+    author = re.search(r'id="fileinfotpl_aut".*?</td>\s*<td[^>]*>(.*?)</td>', body, re.S)
+    licenses = [(text_of(n), None) for n in re.findall(r'class="licensetpl_short"[^>]*>(.*?)</span>', body, re.S)]
+    urls = [html.unescape(text_of(u)) for u in re.findall(r'class="licensetpl_link"[^>]*>(.*?)</span>', body, re.S)]
+    # Files with several licences may be used under any one of them; prefer the newest CC licence over GFDL.
+    options = [(n, urls[i] if len(urls) == len(licenses) else None) for i, (n, _) in enumerate(licenses) if FREE.match(n)]
+    if not options:
+        raise SystemExit(f"no free licence found for {title}: {licenses}")
+    name, url = sorted(options, key=lambda o: o[0], reverse=True)[0]
+    who = text_of(author.group(1)) if author else ""
+    who = re.sub(r"\s*\((talk|Diskussion|discussion).*", "", who)[:80].strip() or "Unbekannt (siehe Dateiseite)"
+    if url and url.startswith("//"):
+        url = "https:" + url
+    return who, name, url
+
+
+def photo(title, view, facelift, stem):
+    path = f"{OUT}/photos/{stem}.webp"
+    if not os.path.exists(path):
+        body = commons.fetch(commons.thumb_url(title, 1280), media=True)
+        im = Image.open(io.BytesIO(body)).convert("RGB")
+        im.thumbnail((1200, 1200), Image.LANCZOS)
+        im.save(path, quality=74, method=6)
+    who, name, url = credit(title)
+    entry = dict(file=f"{stem}.webp", view=view, author=who, license=name, pageURL=page_url("File:" + title))
+    if url:
+        entry["licenseURL"] = url
+    if facelift is not None:
+        entry["facelift"] = facelift
+    return entry
+
+
+def page_url(title, host="commons.wikimedia.org"):
+    return f"https://{host}/wiki/" + commons.urllib.parse.quote(title.replace(" ", "_"), safe=":/(),")
+
+
+def production_spans(article):
+    """All (start, end) year pairs given under "Production" or "Model years" in the article's infoboxes. end None = present."""
+    body = commons.page(article, "en.wikipedia.org")
+    if body is None:
+        raise SystemExit(f"no article {article}")
+    spans = []
+    for cell in re.findall(r"<th[^>]*>\s*(?:<[^>]+>)*\s*(?:Production|Model years|Model&#160;years)\s*(?:<[^>]+>)*\s*</th>\s*<td[^>]*>(.*?)</td>", body, re.S):
+        for line in re.split(r"<br\s*/?>|</li>|</p>", cell):
+            t = text_of(line)
+            years = [int(y) for y in re.findall(r"\b(1[89]\d\d|20\d\d)\b", t)]
+            if years:
+                spans.append((years[0], None if re.search(r"present", t, re.I) else years[-1]))
+    return spans
+
+
+def verify(v):
+    spans = production_spans(v["article"])
+    start, end = v["start"], v["end"]
+    if (start, end) in spans:
+        return "verified", None
+    if any(s == start for s, _ in spans):
+        return "partial", "Der Produktionsbeginn stimmt mit der Quelle überein, das Ende nicht eindeutig."
+    if end and any(e == end for _, e in spans):
+        return "partial", "Das Produktionsende stimmt mit der Quelle überein, der Beginn nicht eindeutig."
+    return "unverified", "Die Bauzeit ließ sich nicht automatisch mit der Quelle abgleichen."
+
+
+def logo(brand, article):
+    """The infobox logo, if Commons hosts it (then it is free of copyright; trademark rights remain)."""
+    override = LOGOS.get(brand)
+    if override is None:
+        body = commons.page(article, "en.wikipedia.org")
+        m = re.search(r'class="infobox-image[^"]*logo[^"]*".*?href="/wiki/File:([^"]+)".*?src="([^"]+)"', body, re.S)
+        if not m or "/commons/" not in m.group(2):
+            print("no free logo:", brand)
+            return None
+        override = html.unescape(commons.urllib.parse.unquote(m.group(1))).replace("_", " ")
+    path = f"{OUT}/photos/logo-{brand}.webp"
+    body = commons.fetch(commons.thumb_url(override, 330), media=True)
+    if not body:
+        print("logo not found:", brand, override)
+        return None
+    im = Image.open(io.BytesIO(body)).convert("RGBA")
+    im = im.crop(im.getbbox())
+    im.thumbnail((220, 220), Image.LANCZOS)
+    im.save(path, quality=90, method=6)
+    who, name, url = credit(override)
+    entry = dict(file=f"logo-{brand}.webp", view="logo", author=who, license=name, pageURL=page_url("File:" + override))
+    if url:
+        entry["licenseURL"] = url
+    return entry
+
+
+# Only where the article shows no usable file.
+LOGOS = {}
+
+
+def main():
+    work = sys.argv[1]
+    found = json.load(open(f"{work}/candidates.json"))
+    os.makedirs(f"{OUT}/photos", exist_ok=True)
+    chosen = picks()
+    jobs = []
+    for v in vehicles():
+        for n, (index, view) in enumerate(chosen.get(v["id"], [])):
+            c = found[v["id"]][index]
+            jobs.append((v["id"], (c["title"], view, c["facelift"], f"{v['id']}-{n + 1}")))
+    with ThreadPoolExecutor(4) as ex:
+        entries = list(ex.map(lambda j: photo(*j[1]), jobs))
+        status = dict(zip([v["id"] for v in vehicles()], ex.map(verify, vehicles())))
+        logos = dict(zip(BRANDS, ex.map(lambda b: logo(b, BRANDS[b][3]), BRANDS)))
+    photos = {}
+    for (vid, _), e in zip(jobs, entries):
+        photos.setdefault(vid, []).append(e)
+
+    source = lambda article: dict(title=f"Wikipedia: {article}", url=page_url(article, "en.wikipedia.org"), retrieved=TODAY)
+    file = dict(schema=1, version=datetime.date.today().isoformat(), manufacturers=[], models=[], generations=[], engines=[], powertrains=[])
+    for b, (name, country, founded, article) in BRANDS.items():
+        m = dict(id=b, name=name, country=country, founded=founded, sources=[source(article)])
+        if logos[b]:
+            m["logo"] = logos[b]
+        file["manufacturers"].append(m)
+    models = {}
+    for v in vehicles():
+        if v["id"] not in photos:
+            print("no photo, left out:", v["id"])
+            continue
+        slug = lambda s: re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+        mid = f"{v['brand']}-{slug(v['model'])}"
+        models.setdefault(mid, dict(id=mid, manufacturerID=v["brand"], name=v["model"]))
+        state, note = status[v["id"]]
+        g = dict(id=v["id"], modelID=mid, code=v["generation"], productionStart=v["start"], productionEnd=v["end"], faceliftYear=v["facelift"],
+                 bodyStyles=v["bodies"], segment=v["segment"], rarity=v["rarity"], photos=photos[v["id"]],
+                 sources=[source(v["article"])], verification=state, verificationNote=note)
+        file["generations"].append({k: x for k, x in g.items() if x is not None})
+        if state != "verified":
+            print(f"{state:10} {v['id']:34} {v['start']}-{v['end']}  source: {sorted(set(production_spans(v['article'])), key=str)[:14]}")
+    file["models"] = list(models.values())
+    json.dump(file, open(f"{OUT}/catalog.json", "w"), ensure_ascii=False, indent=1)
+    used = {e["file"] for e in entries} | {l["file"] for l in logos.values() if l}
+    for f in set(os.listdir(f"{OUT}/photos")) - used:
+        os.remove(f"{OUT}/photos/{f}")
+    print(len(file["generations"]), "vehicles,", len(entries), "photos,", sum(1 for l in logos.values() if l), "logos")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,209 @@
+import CariqKit
+import SwiftUI
+
+/// One learning round: photo, four answers, immediate feedback, summary.
+struct RoundView: View {
+    let focus: Focus
+    @Environment(AppModel.self) private var app
+    @Environment(\.dismiss) private var dismiss
+    @State private var questions: [Question] = []
+    @State private var index = 0
+    @State private var chosen: String?
+    @State private var result = RoundResult()
+    @State private var isFinished = false
+    @State private var levelBefore = 1
+
+    var body: some View {
+        Group {
+            if isFinished {
+                RoundSummary(focus: focus, result: result, levelBefore: levelBefore, again: start, close: { dismiss() })
+            } else if questions.indices.contains(index) {
+                VStack(spacing: 0) {
+                    bar
+                    QuestionView(question: questions[index], chosen: chosen, choose: choose, next: next)
+                        .id(index)
+                }
+            }
+        }
+        .screenBackground()
+        .onAppear { if questions.isEmpty { start() } }
+        .sensoryFeedback(trigger: chosen) { _, new in
+            guard let new, questions.indices.contains(index) else { return nil }
+            return new == questions[index].answerID ? .success : .error
+        }
+    }
+
+    private var bar: some View {
+        HStack(spacing: 14) {
+            Button { dismiss() } label: {
+                Image(systemName: "xmark").font(.headline).foregroundStyle(Theme.secondary).frame(width: 44, height: 44)
+            }
+            .accessibilityLabel("Runde beenden")
+            ProgressTrack(fraction: Double(index + (chosen == nil ? 0 : 1)) / Double(questions.count))
+            Text("\(index + 1)/\(questions.count)").font(.subheadline.weight(.semibold)).monospacedDigit()
+                .foregroundStyle(Theme.secondary)
+        }
+        .padding(.leading, 8)
+        .padding(.trailing, Theme.margin)
+    }
+
+    private func start() {
+        levelBefore = app.progress.level.number
+        questions = app.makeRound(focus)
+        index = 0
+        chosen = nil
+        result = RoundResult()
+        isFinished = false
+        if questions.isEmpty { dismiss() }
+    }
+
+    private func choose(_ optionID: String) {
+        guard chosen == nil else { return }
+        _ = app.answer(questions[index], optionID: optionID, result: &result)
+        withAnimation(.snappy) { chosen = optionID }
+    }
+
+    private func next() {
+        if index + 1 < questions.count {
+            chosen = nil
+            withAnimation(.snappy) { index += 1 }
+        } else {
+            app.finish(focus, result: &result)
+            withAnimation(.smooth) { isFinished = true }
+        }
+    }
+}
+
+private struct QuestionView: View {
+    let question: Question
+    let chosen: String?
+    let choose: (String) -> Void
+    let next: () -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            PhotoView(photo: question.photo)
+                .frame(minHeight: 160, maxHeight: 330)
+                .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+                .accessibilityElement()
+                .accessibilityLabel(question.photo.view == .rear ? "Foto des Autos von hinten" : "Foto des Autos von vorn")
+
+            Text(question.kind == .manufacturer ? "Von welcher Marke ist es?" : "Welches Auto ist das?")
+                .font(.cardTitle).foregroundStyle(Theme.text)
+
+            ScrollView {
+                VStack(spacing: 10) { ForEach(question.options) { option in answer(option) } }
+            }
+            .scrollBounceBehavior(.basedOnSize)
+
+            feedback
+        }
+        .padding(.horizontal, Theme.margin)
+        .padding(.vertical, 12)
+    }
+
+    private func answer(_ option: Question.Option) -> some View {
+        let isAnswer = option.id == question.answerID
+        let state: Color? = chosen == nil ? nil : isAnswer ? Theme.correct : option.id == chosen ? Theme.wrong : nil
+        return Button { choose(option.id) } label: {
+            HStack {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(option.title).font(.body.weight(.semibold)).foregroundStyle(Theme.text)
+                    if let subtitle = option.subtitle {
+                        Text(subtitle).font(.footnote).monospacedDigit().foregroundStyle(Theme.secondary)
+                    }
+                }
+                Spacer()
+                if let state { Image(systemName: isAnswer ? "checkmark" : "xmark").font(.headline).foregroundStyle(state) }
+            }
+            .multilineTextAlignment(.leading)
+            .padding(.horizontal, 16)
+            .frame(maxWidth: .infinity, minHeight: 56)
+            .background(state?.opacity(0.16) ?? Theme.surface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .overlay { RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(state ?? .clear, lineWidth: 1.5) }
+            .opacity(chosen != nil && state == nil ? 0.5 : 1)
+        }
+        .buttonStyle(PressableStyle())
+        .disabled(chosen != nil)
+        .accessibilityIdentifier(isAnswer ? "option-right" : "option-wrong")
+    }
+
+    @ViewBuilder private var feedback: some View {
+        if let chosen {
+            VStack(alignment: .leading, spacing: 12) {
+                Text(chosen == question.answerID
+                     ? "Richtig, +\(question.xp) XP"
+                     : "Das ist der \(question.vehicle.fullName), \(question.vehicle.years).")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(chosen == question.answerID ? Theme.correct : Theme.text)
+                if chosen == question.answerID, question.kind == .manufacturer {
+                    Text("\(question.vehicle.fullName), \(question.vehicle.years)")
+                        .font(.subheadline).foregroundStyle(Theme.secondary)
+                }
+                Button("Weiter", action: next).buttonStyle(PrimaryButtonStyle()).accessibilityIdentifier("next")
+            }
+            .transition(.move(edge: .bottom).combined(with: .opacity))
+        }
+    }
+}
+
+private struct RoundSummary: View {
+    let focus: Focus
+    let result: RoundResult
+    let levelBefore: Int
+    let again: () -> Void
+    let close: () -> Void
+    @Environment(AppModel.self) private var app
+
+    var body: some View {
+        let unlocked = result.unlocked.compactMap(app.catalog.vehicle)
+        ScrollView {
+            VStack(spacing: 28) {
+                LevelGauge(level: app.progress.level, size: 168).padding(.top, 36)
+                VStack(spacing: 8) {
+                    Text("\(result.correct) von \(result.total) richtig").font(.screenTitle).foregroundStyle(Theme.text)
+                    if app.progress.level.number > levelBefore {
+                        Text("Du bist jetzt Level \(app.progress.level.number).").foregroundStyle(Theme.accent)
+                    } else if result.isPerfect {
+                        Text("Fehlerfrei. Dafür gibt es \(Economy.perfectRoundXP) XP extra.").foregroundStyle(Theme.accent)
+                    } else {
+                        Text("Falsche Autos kommen bald wieder dran.").foregroundStyle(Theme.secondary)
+                    }
+                }
+                .multilineTextAlignment(.center)
+
+                HStack(spacing: Theme.gap) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("+\(result.xp)").font(.figure).foregroundStyle(Theme.text)
+                        Text("XP").font(.subheadline).foregroundStyle(Theme.secondary)
+                    }
+                    .card()
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("+\(result.credits)").font(.figure).foregroundStyle(Theme.text)
+                        Text("Credits").font(.subheadline).foregroundStyle(Theme.secondary)
+                    }
+                    .card()
+                }
+
+                if !unlocked.isEmpty {
+                    VStack(alignment: .leading, spacing: Theme.gap) {
+                        SectionHeader(title: "Neu in der Garage")
+                        ForEach(unlocked) { VehicleTile(vehicle: $0) }
+                    }
+                }
+            }
+            .padding(.horizontal, Theme.margin)
+            .padding(.bottom, 24)
+        }
+        .safeAreaInset(edge: .bottom) {
+            VStack(spacing: 4) {
+                Button("Noch eine Runde", action: again).buttonStyle(PrimaryButtonStyle())
+                Button("Fertig", action: close).font(.headline).foregroundStyle(Theme.secondary)
+                    .frame(maxWidth: .infinity, minHeight: 48).accessibilityIdentifier("finishRound")
+            }
+            .padding(.horizontal, Theme.margin)
+            .padding(.top, 12)
+            .background(Theme.background)
+        }
+    }
+}

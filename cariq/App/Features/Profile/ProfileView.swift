@@ -1,0 +1,153 @@
+import CariqKit
+import SwiftUI
+
+struct ProfileView: View {
+    @Environment(AppModel.self) private var app
+    @State private var confirmsReset = false
+
+    var body: some View {
+        let p = app.progress
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: Theme.sectionGap) {
+                    HStack(spacing: 20) {
+                        LevelGauge(level: p.level)
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("\(p.xp.grouped) XP").font(.figure).foregroundStyle(Theme.text)
+                            Text("insgesamt gesammelt").font(.subheadline).foregroundStyle(Theme.secondary)
+                        }
+                    }
+                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: Theme.gap)], spacing: Theme.gap) {
+                        stat("Trefferquote", p.accuracy?.percent ?? "–")
+                        stat("Antworten", p.answered.grouped)
+                        stat("Längste Serie", p.bestStreak == 1 ? "1 Tag" : "\(p.bestStreak) Tage")
+                        stat("In der Garage", "\(p.unlocked.count) von \(app.catalog.vehicles.count)")
+                    }
+                    brands
+                    VStack(spacing: 0) {
+                        NavigationLink { PhotoCreditsView() } label: { linkRow("Fotos und Lizenzen") }
+                        Divider().overlay(Theme.line)
+                        NavigationLink { DataStatusView() } label: { linkRow("Stand der Fahrzeugdaten") }
+                    }
+                    .card(padding: 0)
+                    Button("Fortschritt löschen", role: .destructive) { confirmsReset = true }
+                        .foregroundStyle(Theme.wrong).frame(maxWidth: .infinity, minHeight: 44)
+                }
+                .padding(.horizontal, Theme.margin)
+                .padding(.vertical, 12)
+            }
+            .screenBackground()
+            .navigationTitle("Profil")
+            .confirmationDialog("Gesamten Fortschritt löschen?", isPresented: $confirmsReset, titleVisibility: .visible) {
+                Button("Endgültig löschen", role: .destructive) { app.resetProgress() }
+            } message: {
+                Text("Level, Credits, Serie und Garage gehen verloren. Das lässt sich nicht rückgängig machen.")
+            }
+        }
+    }
+
+    private func stat(_ title: String, _ value: String) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(value).font(.figure).foregroundStyle(Theme.text).lineLimit(1).minimumScaleFactor(0.7)
+            Text(title).font(.subheadline).foregroundStyle(Theme.secondary)
+        }
+        .card()
+        .accessibilityElement(children: .combine)
+    }
+
+    @ViewBuilder private var brands: some View {
+        let known = app.catalog.manufacturers.map { app.planner.progress(of: $0, in: app.progress) }
+            .filter { $0.answered > 0 }.sorted { $0.answered > $1.answered }
+        if !known.isEmpty {
+            VStack(alignment: .leading, spacing: Theme.gap) {
+                SectionHeader(title: "Trefferquote nach Marke")
+                VStack(spacing: 16) {
+                    ForEach(known) { item in
+                        VStack(spacing: 8) {
+                            HStack {
+                                Text(item.manufacturer.name).foregroundStyle(Theme.text)
+                                Spacer()
+                                Text((item.accuracy ?? 0).percent).monospacedDigit().foregroundStyle(Theme.secondary)
+                            }
+                            .font(.subheadline)
+                            ProgressTrack(fraction: item.accuracy ?? 0)
+                        }
+                        .accessibilityElement(children: .combine)
+                    }
+                }
+                .card()
+            }
+        }
+    }
+
+    private func linkRow(_ title: String) -> some View {
+        HStack {
+            Text(title).foregroundStyle(Theme.text)
+            Spacer()
+            Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(Theme.tertiary)
+        }
+        .padding(16)
+        .contentShape(Rectangle())
+    }
+}
+
+/// The licences require naming the author, so every picture is listed.
+private struct PhotoCreditsView: View {
+    @Environment(AppModel.self) private var app
+
+    var body: some View {
+        List {
+            Section {
+                ForEach(app.catalog.vehicles) { car in
+                    ForEach(car.generation.photos, id: \.self) { photo in credit(car.fullName, photo) }
+                }
+            } header: {
+                Text("Alle Fotos stammen von Wikimedia Commons und wurden verkleinert.").textCase(nil)
+            }
+            Section("Markenlogos") {
+                ForEach(app.catalog.manufacturers) { maker in
+                    if let logo = maker.logo { credit(maker.name, logo) }
+                }
+            }
+        }
+        .scrollContentBackground(.hidden)
+        .screenBackground()
+        .navigationTitle("Fotos und Lizenzen")
+        .navigationBarTitleDisplayMode(.inline)
+    }
+
+    private func credit(_ title: String, _ photo: Photo) -> some View {
+        Link(destination: photo.pageURL) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title).font(.subheadline).foregroundStyle(Theme.text)
+                Text("\(photo.author), \(photo.license)").font(.footnote).foregroundStyle(Theme.secondary)
+            }
+        }
+        .listRowBackground(Theme.surface)
+    }
+}
+
+private struct DataStatusView: View {
+    @Environment(AppModel.self) private var app
+
+    var body: some View {
+        List {
+            Section {
+                ForEach([VerificationStatus.verified, .partial, .unverified], id: \.self) { status in
+                    LabeledContent {
+                        Text("\(app.catalog.vehicles.filter { $0.generation.verification == status }.count)").monospacedDigit()
+                    } label: {
+                        Label(status.title, systemImage: status.symbol)
+                    }
+                    .listRowBackground(Theme.surface)
+                }
+            } footer: {
+                Text("Abgeglichen wird die Bauzeit mit der Wikipedia. Facelift-Jahr, Karosserien und Klasse sind von Hand eingetragen. Katalog \(app.catalog.version).")
+            }
+        }
+        .scrollContentBackground(.hidden)
+        .screenBackground()
+        .navigationTitle("Fahrzeugdaten")
+        .navigationBarTitleDisplayMode(.inline)
+    }
+}

@@ -1,0 +1,254 @@
+import Foundation
+import Testing
+@testable import CariqKit
+
+private func makeCatalog(perMaker: Int = 4, rarity: Rarity = .common) throws -> Catalog {
+    let url = URL(string: "https://example.org")!
+    let makers = ["a", "b", "c", "d", "e"].map {
+        Manufacturer(id: $0, name: $0.uppercased(), country: "DE", founded: 1900, logo: nil, sources: [])
+    }
+    let models = makers.map { VehicleModel(id: "\($0.id)-m", manufacturerID: $0.id, name: "M") }
+    let generations = models.flatMap { model in
+        (1...perMaker).map { n in
+            Generation(id: "\(model.id)-\(n)", modelID: model.id, code: "G\(n)", productionStart: 1990 + n,
+                       productionEnd: nil, faceliftYear: nil, bodyStyles: [.sedan], segment: .midsize, rarity: rarity,
+                       photos: [Photo(file: "x.webp", view: .front, author: "", license: "CC0", pageURL: url)],
+                       sources: [], verification: .unverified)
+        }
+    }
+    return try Catalog(file: CatalogFile(schema: 1, version: "t", manufacturers: makers, models: models,
+                                         generations: generations, engines: [], powertrains: []))
+}
+
+private let today = Day(number: 20_000)
+private let now = Date(timeIntervalSince1970: 20_000 * 86_400)
+
+/// Plays a round and answers everything right except the given question indices.
+private func play(_ player: inout PlayerProgress, _ catalog: Catalog, _ focus: Focus = .mixed, on day: Day = today,
+                  wrong: Set<Int> = []) -> RoundResult {
+    var rng = SeededGenerator(seed: 1)
+    var result = RoundResult()
+    for q in RoundBuilder(catalog: catalog).build(focus, progress: player, day: day, using: &rng) {
+        let option = wrong.contains(q.id) ? q.options.first { $0.id != q.answerID }!.id : q.answerID
+        _ = player.answer(q, optionID: option, on: day, at: now, result: &result)
+    }
+    player.finishRound(focus, on: day, result: &result)
+    return result
+}
+
+@Suite struct DayTests {
+    @Test func knownDates() {
+        var cal = Calendar(identifier: .gregorian)
+        cal.timeZone = TimeZone(identifier: "Europe/Berlin")!
+        // 1970-01-01 00:30 in Berlin is still 1969 in UTC; the local day counts.
+        #expect(Day(Date(timeIntervalSince1970: -1800), calendar: cal).number == 0)
+        #expect(Day(number: 0).weekday == 3)
+        #expect(Day(number: 4).weekday == 0)
+        #expect(Day(number: -3).weekday == 0)
+        #expect(Day(number: 6).startOfWeek.number == 4)
+    }
+
+    @Test func daylightSavingDoesNotSkipDays() {
+        var cal = Calendar(identifier: .gregorian)
+        cal.timeZone = TimeZone(identifier: "Europe/Berlin")!
+        let start = cal.date(from: DateComponents(year: 2026, month: 3, day: 27, hour: 12))!
+        let numbers = (0..<5).map { Day(cal.date(byAdding: .day, value: $0, to: start)!, calendar: cal).number }
+        #expect(numbers == Array(numbers[0]..<numbers[0] + 5))
+    }
+}
+
+@Suite struct ProgressTests {
+    @Test func levelCurve() {
+        #expect(Level(xp: 0).number == 1)
+        #expect(Level(xp: 99).number == 1)
+        #expect(Level(xp: 100).number == 2)
+        #expect(Level(xp: 249).number == 2)
+        #expect(Level(xp: 250).number == 3)
+        #expect(Level(xp: 260).xpIntoLevel == 10)
+    }
+
+    @Test func streakGrowsBreaksAndIgnoresSameDay() throws {
+        let catalog = try makeCatalog()
+        var p = PlayerProgress()
+        _ = play(&p, catalog)
+        _ = play(&p, catalog)
+        #expect(p.streak == 1)
+        _ = play(&p, catalog, on: today + 1)
+        #expect(p.streak == 2)
+        #expect(p.currentStreak(on: today + 2) == 2)
+        #expect(p.currentStreak(on: today + 3) == 0)
+        _ = play(&p, catalog, on: today + 5)
+        #expect(p.streak == 1)
+        #expect(p.bestStreak == 2)
+    }
+
+    @Test func dailyRewardCycle() {
+        var p = PlayerProgress()
+        for i in 0..<8 {
+            let first = p.claimDailyReward(on: today + i)
+            let second = p.claimDailyReward(on: today + i)
+            #expect(first == Economy.dailyRewards[i % 7])
+            #expect(second == nil)
+        }
+        #expect(p.dailyReward(on: today + 20).step == 0)
+        let past = p.claimDailyReward(on: today)
+        #expect(past == nil, "turning the clock back must not pay again")
+    }
+
+    @Test func roundPaysExactlyWhatItReports() throws {
+        let catalog = try makeCatalog()
+        var p = PlayerProgress()
+        let r = play(&p, catalog, wrong: [0, 3])
+        #expect(r.correct == 6 && r.total == 8 && !r.isPerfect)
+        #expect(p.xp == r.xp && p.credits == r.credits)
+        #expect(p.days[today]?.xp == r.xp)
+        let before = p.xp
+        let perfect = play(&p, catalog)
+        #expect(perfect.isPerfect)
+        #expect(p.xp - before == perfect.xp)
+        #expect(p.days[today]?.perfectRounds == 1)
+    }
+
+    @Test func challengesPayOnce() throws {
+        let catalog = try makeCatalog()
+        var p = PlayerProgress()
+        let challenges = DailyChallenge.forDay(today, catalog: catalog)
+        #expect(challenges == DailyChallenge.forDay(today, catalog: catalog))
+        #expect(challenges.count == 3)
+        let perfect = challenges.first { $0.kind == .perfectRound }!
+        let early = p.claim(perfect, on: today)
+        _ = play(&p, catalog)
+        let xp = p.xp
+        let first = p.claim(perfect, on: today)
+        let second = p.claim(perfect, on: today)
+        #expect(!early && first && !second)
+        #expect(p.xp == xp + perfect.xp)
+    }
+
+    @Test func manufacturerChallengeCountsOnlyItsBrand() throws {
+        let catalog = try makeCatalog()
+        var p = PlayerProgress()
+        let c = DailyChallenge(id: "maker", kind: .manufacturerRound("a"), goal: 1, xp: 1, credits: 1)
+        _ = play(&p, catalog, .manufacturer("b"))
+        #expect(c.progress(in: p.days[today]!) == 0)
+        _ = play(&p, catalog, .manufacturer("a"))
+        #expect(c.progress(in: p.days[today]!) == 1)
+    }
+
+    @Test func weekRank() {
+        var p = PlayerProgress()
+        func set(_ day: Day, _ xp: Int) { var s = DayStats(); s.xp = xp; p.days[day] = s }
+        set(today, 50); set(today + -7, 80); set(today + -14, 20)
+        let w = p.week(of: today)
+        #expect(w.total == 50 && w.rank == 2 && w.weeks == 3)
+    }
+
+    @Test func survivesCoding() throws {
+        var p = PlayerProgress()
+        _ = play(&p, try makeCatalog())
+        #expect(try JSONDecoder().decode(PlayerProgress.self, from: JSONEncoder().encode(p)) == p)
+    }
+}
+
+@Suite struct LearningTests {
+    @Test func spacedRepetition() {
+        var m = Mastery(due: today)
+        m.record(correct: true, on: today)
+        #expect(m.box == 1 && m.due == today + 1)
+        m.record(correct: true, on: today)
+        #expect(m.box == 1, "cramming on one day must not raise the box")
+        m.record(correct: true, on: today + 1)
+        #expect(m.box == 2 && m.due == today + 4)
+        m.record(correct: false, on: today + 4)
+        #expect(m.box == 0 && m.due == today + 4)
+    }
+
+    @Test func unlockNeedsRepeatedRecognition() throws {
+        let catalog = try makeCatalog(perMaker: 2, rarity: .rare)
+        var p = PlayerProgress()
+        let r = play(&p, catalog, .manufacturer("a"))
+        // Eight questions over two cars: each is recognised four times, three are enough.
+        #expect(r.unlocked.count == 2)
+        #expect(Set(p.unlocked.keys) == Set(r.unlocked))
+    }
+
+    @Test func questionsAreWellFormed() throws {
+        let catalog = try makeCatalog()
+        for seed in 0..<50 {
+            var rng = SeededGenerator(seed: UInt64(seed))
+            let round = RoundBuilder(catalog: catalog).build(.mixed, progress: PlayerProgress(), day: today, using: &rng)
+            #expect(round.count == RoundBuilder.length)
+            for q in round {
+                #expect(q.options.count == 4)
+                #expect(Set(q.options.map(\.title)).count == 4)
+                #expect(q.options.filter { $0.id == q.answerID }.count == 1)
+            }
+        }
+    }
+
+    @Test func dueCarsComeFirst() throws {
+        let catalog = try makeCatalog()
+        var p = PlayerProgress()
+        p.mastery["c-m-2"] = Mastery(due: today)
+        var later = Mastery(due: today); later.record(correct: true, on: today)
+        p.mastery["a-m-1"] = later
+        var rng = SeededGenerator(seed: 3)
+        let round = RoundBuilder(catalog: catalog).build(.mixed, progress: p, day: today, using: &rng)
+        #expect(round.first?.vehicle.id == "c-m-2")
+        #expect(!round.contains { $0.vehicle.id == "a-m-1" })
+    }
+
+    @Test func planner() throws {
+        let catalog = try makeCatalog()
+        let planner = LearningPlanner(catalog: catalog)
+        var p = PlayerProgress()
+        #expect(planner.next(for: p, on: today) == .mixed)
+        #expect(planner.recommendations(for: p, on: today).count == 5)
+        _ = play(&p, catalog, .manufacturer("a"), wrong: [0, 1, 2, 3, 4])
+        #expect(planner.next(for: p, on: today) == .manufacturer("a"))
+        let recs = planner.recommendations(for: p, on: today)
+        #expect(recs.contains { if case .weak = $0.reason { $0.focus == .manufacturer("a") } else { false } })
+        #expect(Focus(storageKey: Focus.manufacturer("a").storageKey) == .manufacturer("a"))
+    }
+}
+
+@Suite struct CatalogTests {
+    @Test func rejectsBrokenData() throws {
+        let good = try makeCatalog()
+        #expect(good.vehicles.count == 20)
+        let maker = good.manufacturers[0]
+        #expect(throws: CatalogError.duplicateID("a")) {
+            try Catalog(file: CatalogFile(schema: 1, version: "", manufacturers: [maker, maker], models: [],
+                                          generations: [], engines: [], powertrains: []))
+        }
+        #expect(throws: CatalogError.brokenLink(from: "m", to: "zz")) {
+            var generation = good.vehicles[0].generation
+            generation.modelID = "m"
+            _ = try Catalog(file: CatalogFile(schema: 1, version: "", manufacturers: [maker],
+                                              models: [VehicleModel(id: "m", manufacturerID: "zz", name: "")],
+                                              generations: [generation], engines: [], powertrains: []))
+        }
+        #expect(throws: CatalogError.unsupportedSchema(9)) {
+            try Catalog(file: CatalogFile(schema: 9, version: "", manufacturers: [], models: [], generations: [],
+                                          engines: [], powertrains: []))
+        }
+    }
+
+    /// The catalogue that ships with the app.
+    @Test func shippedCatalogue() throws {
+        let folder = URL(filePath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+            .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().appending(path: "App/Resources/Catalog")
+        let catalog = try Catalog(data: Data(contentsOf: folder.appending(path: "catalog.json")))
+        #expect(catalog.vehicles.count >= 100)
+        for vehicle in catalog.vehicles {
+            let g = vehicle.generation
+            #expect(!g.photos.isEmpty, "\(g.id) has no photo")
+            #expect(!g.sources.isEmpty, "\(g.id) has no source")
+            #expect(g.productionStart > 1900 && g.productionStart <= (g.productionEnd ?? 9999), "\(g.id)")
+            for photo in g.photos {
+                #expect(FileManager.default.fileExists(atPath: folder.appending(path: "photos/\(photo.file)").path), "\(photo.file)")
+                #expect(!photo.author.isEmpty && !photo.license.isEmpty, "\(photo.file) lacks a credit")
+            }
+        }
+    }
+}
