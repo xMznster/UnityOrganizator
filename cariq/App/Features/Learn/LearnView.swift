@@ -34,7 +34,7 @@ struct LearnView: View {
                 ForEach(app.catalog.manufacturers) { maker in
                     NavigationLink(value: maker) { row(maker) }.buttonStyle(PressableStyle())
                     if maker.id != app.catalog.manufacturers.last?.id {
-                        Divider().overlay(Theme.line).padding(.leading, 80)
+                        Divider().overlay(Theme.line).padding(.leading, 97)
                     }
                 }
             }

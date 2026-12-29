@@ -88,34 +88,37 @@ def verify(v):
     return "unverified", "Die Bauzeit ließ sich nicht automatisch mit der Quelle abgleichen."
 
 
-def logo(brand, article):
-    """The infobox logo, if Commons hosts it (then it is free of copyright; trademark rights remain)."""
-    override = LOGOS.get(brand)
-    if override is None:
-        body = commons.page(article, "en.wikipedia.org")
-        m = re.search(r'class="infobox-image[^"]*logo[^"]*".*?href="/wiki/File:([^"]+)".*?src="([^"]+)"', body, re.S)
-        if not m or "/commons/" not in m.group(2):
-            print("no free logo:", brand)
-            return None
-        override = html.unescape(commons.urllib.parse.unquote(m.group(1))).replace("_", " ")
+def logo(brand):
+    """Brand logos that Commons hosts as free of copyright. Trademark rights remain."""
+    title = LOGOS.get(brand)
+    if title is None:
+        print("no free logo, the app shows the initial:", brand)
+        return None
     path = f"{OUT}/photos/logo-{brand}.webp"
-    body = commons.fetch(commons.thumb_url(override, 330), media=True)
+    body = commons.fetch(commons.thumb_url(title, 330), media=True)
     if not body:
-        print("logo not found:", brand, override)
+        print("logo not found:", brand, title)
         return None
     im = Image.open(io.BytesIO(body)).convert("RGBA")
     im = im.crop(im.getbbox())
     im.thumbnail((220, 220), Image.LANCZOS)
     im.save(path, quality=90, method=6)
-    who, name, url = credit(override)
-    entry = dict(file=f"logo-{brand}.webp", view="logo", author=who, license=name, pageURL=page_url("File:" + override))
+    who, name, url = credit(title)
+    entry = dict(file=f"logo-{brand}.webp", view="logo", author=who, license=name, pageURL=page_url("File:" + title))
     if url:
         entry["licenseURL"] = url
     return entry
 
 
-# Only where the article shows no usable file.
-LOGOS = {}
+LOGOS = {
+    "audi": "Audi-Logo 2016.svg", "bmw": "BMW.svg", "mercedes": "Mercedes-Logo.svg", "volkswagen": "Volkswagen logo 2019.svg",
+    "porsche": "Porsche Wortmarke.svg", "ferrari": "Ferrari wordmark.svg", "lamborghini": "Automobili lamborghini.png",
+    "mclaren": "McLaren Automotive logo.svg", "toyota": "Toyota EU.svg", "nissan": "Nissan 2020 logo.svg", "honda": "Honda.svg",
+    "mazda": "Mazda logo.svg", "subaru": "Subaru (2019).svg", "mitsubishi": "Mitsubishi logo.svg", "ford": "Ford logo flat.svg",
+    "chevrolet": "Chevrolet-logo.png", "dodge": "Dodge black logo.svg", "tesla": "Tesla T symbol.svg",
+    "bugatti": "2022 Bugatti wordmark.svg", "astonmartin": "Aston Martin wordmark.svg", "jaguar": "Jaguar wordmark 2021.svg",
+    "lancia": "Lancia Logo White.png", "pagani": "IMGPAGANI25.png",
+}
 
 
 def main():
@@ -131,7 +134,7 @@ def main():
     with ThreadPoolExecutor(4) as ex:
         entries = list(ex.map(lambda j: photo(*j[1]), jobs))
         status = dict(zip([v["id"] for v in vehicles()], ex.map(verify, vehicles())))
-        logos = dict(zip(BRANDS, ex.map(lambda b: logo(b, BRANDS[b][3]), BRANDS)))
+        logos = dict(zip(BRANDS, ex.map(logo, BRANDS)))
     photos = {}
     for (vid, _), e in zip(jobs, entries):
         photos.setdefault(vid, []).append(e)

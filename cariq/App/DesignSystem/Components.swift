@@ -43,12 +43,13 @@ struct LogoPlate: View {
             .fill(Color(hex: 0xECEDEA))
             .overlay {
                 if let image {
-                    Image(uiImage: image).resizable().scaledToFit().padding(size * 0.15)
+                    Image(uiImage: image).resizable().scaledToFit().padding(size * 0.16)
                 } else {
                     Text(manufacturer.name.prefix(1)).font(.cardTitle).foregroundStyle(Color(hex: 0x23272B))
                 }
             }
-            .frame(width: size, height: size)
+            // Wider than tall: many brands use a wordmark.
+            .frame(width: size * 1.35, height: size)
             .task(id: manufacturer.id) {
                 if let logo = manufacturer.logo { image = await app.photos.load(logo, maxPixel: 200) }
             }
