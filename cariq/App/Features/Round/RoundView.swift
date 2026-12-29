@@ -83,7 +83,9 @@ private struct QuestionView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             PhotoView(photo: question.photo)
-                .frame(minHeight: 160, maxHeight: 330)
+                // One fixed shape before and after answering, so nothing jumps and the car stays whole.
+                .aspectRatio(3 / 2, contentMode: .fit)
+                .layoutPriority(1)
                 .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
                 .accessibilityElement()
                 .accessibilityLabel(question.photo.view == .rear ? "Foto des Autos von hinten" : "Foto des Autos von vorn")

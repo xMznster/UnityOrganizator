@@ -23,6 +23,10 @@ struct HomeView: View {
                 .padding(.bottom, 32)
             }
             .screenBackground()
+            // Without a navigation bar the photos would scroll underneath the clock.
+            .overlay(alignment: .top) {
+                Color.clear.frame(height: 0).background(Theme.background, ignoresSafeAreaEdges: .top)
+            }
             .toolbarVisibility(.hidden, for: .navigationBar)
             .navigationDestination(for: Vehicle.self) { VehicleDetailView(vehicle: $0) }
         }
