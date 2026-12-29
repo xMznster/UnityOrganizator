@@ -17,6 +17,7 @@ struct VehicleDetailView: View {
                     title
                     facts
                     engines
+                    sound
                     learning
                     source
                 }
@@ -27,6 +28,23 @@ struct VehicleDetailView: View {
         .screenBackground()
         .navigationBarTitleDisplayMode(.inline)
         .navigationTitle(vehicle.shortName)
+        .onDisappear { app.sounds.stop() }
+    }
+
+    @ViewBuilder private var sound: some View {
+        if let sound = generation.sound {
+            HStack(spacing: 14) {
+                SoundButton(sound: sound, size: 48)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Motorsound").font(.body.weight(.semibold)).foregroundStyle(Theme.text)
+                    Text("\(sound.version), \(Engine.layoutTitle(sound.layout))").font(.subheadline).foregroundStyle(Theme.secondary)
+                    Link("Aufnahme: \(sound.author), \(sound.license)", destination: sound.pageURL)
+                        .font(.caption).foregroundStyle(Theme.tertiary).multilineTextAlignment(.leading)
+                }
+                Spacer(minLength: 0)
+            }
+            .card()
+        }
     }
 
     private var gallery: some View {

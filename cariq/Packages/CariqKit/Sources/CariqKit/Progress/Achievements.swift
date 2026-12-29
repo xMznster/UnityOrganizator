@@ -48,6 +48,8 @@ public struct Achievement: Identifiable, Hashable, Sendable {
         (.jobs, [1, 25, 150]),
         (.workshopLevels, [5, 20, 35]),
         (.topic(.details), [20, 150]),
+        (.topic(.specs), [20, 150]),
+        (.topic(.sounds), [10, 60]),
         (.topic(.engines), [20, 150]),
         (.topic(.compare), [20, 150]),
         (.topic(.facelift), [20, 100]),

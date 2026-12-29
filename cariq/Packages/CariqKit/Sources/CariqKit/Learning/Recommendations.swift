@@ -91,7 +91,7 @@ public struct LearningPlanner: Sendable {
         }
         // New topics once the first cars are known, before then brands are the better start.
         if all.reduce(0, { $0 + $1.recognised }) >= 5 {
-            for topic in Focus.topics where player.score(of: topic).answered == 0 { add(topic, .untouched) }
+            for topic in Focus.silentTopics where player.score(of: topic).answered == 0 { add(topic, .untouched) }
         }
         var rng = SeededGenerator(seed: UInt64(bitPattern: Int64(day.number)) ^ 0xCA12)
         for maker in all.filter({ $0.answered == 0 && $0.total >= 3 }).shuffled(using: &rng) where result.count < limit {

@@ -57,6 +57,12 @@ def category(name):
     return files, list(dict.fromkeys(unq(s) for s in subs))
 
 
+def original_url(title):
+    name = title.replace(" ", "_")
+    h = hashlib.md5(name.encode()).hexdigest()
+    return f"https://upload.wikimedia.org/wikipedia/commons/{h[0]}/{h[:2]}/{urllib.parse.quote(name)}"
+
+
 def thumb_url(title, width):
     """Standard thumbnail sizes only (…, 250, 330, 500, 960, 1280, 1920)."""
     name = title.replace(" ", "_")

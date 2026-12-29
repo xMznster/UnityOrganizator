@@ -4,8 +4,8 @@
 |---|---|---|
 | 1 | Fundament, Navigation, Designsystem, Startbildschirm | fertig |
 | 2 | Fahrzeugdatenbank, Detailseiten, Lernkategorien | begonnen: 122 Autos mit Fotos, Detailseiten, 1.481 Motorversionen für alle 122, 32 Lektionen mit 128 Fragen zu Technik, Tuning, Geschichte und Motorsport |
-| 3 | Quiz-Engine, Fragetypen, Schwierigkeit | begonnen: Autos erkennen, Motor-Experte, Vergleiche, Facelift oder nicht, Technik, Endlos-Modus, Details am Foto (Scheinwerfer, Grill, Rückleuchte), drei Stufen, Wiederholung je Thema. Es fehlen Motorgeräusche |
-| 4 | XP, Level, Erfolge, Serie | fertig: XP, Level, Titel, 40 Erfolge, Serie, Tagesaufgaben, Wochenmissionen, Tagesbonus |
+| 3 | Quiz-Engine, Fragetypen, Schwierigkeit | fertig: Autos erkennen, Motor-Experte, Vergleiche, Facelift oder nicht, Technik, Endlos-Modus, Details am Foto (Scheinwerfer, Grill, Rückleuchte), Auto zu technischen Daten, Auto am Motorsound, drei Stufen, Wiederholung je Thema |
+| 4 | XP, Level, Erfolge, Serie | fertig: XP, Level, Titel, 44 Erfolge, Serie, Tagesaufgaben, Wochenmissionen, Tagesbonus |
 | 5 | Garage | Freischalten, Filter, 14 besondere Autos über Lernziele |
 | 6 | Werkstatt-Tycoon | 7 Bereiche mit je 5 Stufen, Kosten und Voraussetzungen, Kundenaufträge mit passenden Fragen |
 | 7 | Feinschliff, Barrierefreiheit, Leistung | laufend |
@@ -16,7 +16,8 @@ Aus Meilenstein 2 bis 5 ist so viel vorgezogen, dass auf dem Startbildschirm jed
 
 - **Weltweite Rangliste:** braucht Konten und Server. Bis dahin vergleicht „Diese Woche“ mit den eigenen Wochen.
 - **Märkte:** Die Motordaten folgen den deutschen Tabellen. US- und Japan-Versionen fehlen oft.
-- **Motorgeräusche:** es braucht Aufnahmen mit klarer Lizenz.
+- **Motorgeräusche für alle Autos:** Es gibt sie nur, wo eine freie Aufnahme sicher zu einer Baureihe gehört und Titel oder Beschreibung keinen Nachrüst-Auspuff nennen.
+  Viele stammen aus YouTube-Videos unter CC BY, deren Lizenz Commons noch nicht gegengeprüft hat.
 - **Cloud, Push, Abos, Mehrspieler:** vorbereitet durch `ProgressRepository` und den austauschbaren Katalog, nicht gebaut.
 
 ## Risiken
@@ -31,5 +32,8 @@ Aus Meilenstein 2 bis 5 ist so viel vorgezogen, dass auf dem Startbildschirm jed
 
 ## Als Nächstes
 
-1. Technische Daten erraten: Welches Auto passt zu diesen Werten?
-2. Motorgeräusche, sobald es frei lizenzierte Aufnahmen gibt, die sicher einem Auto zuzuordnen sind
+Die geplanten Bausteine ohne Server sind gebaut. Sinnvoll wären jetzt:
+
+1. App auf einem echten iPhone durchspielen, bisher lief sie nur im Simulator
+2. Mehr Autos, dazu passende Aufnahmen
+3. Entscheiden, ob Konten und Server gewünscht sind; davon hängen Rangliste, Cloud und Mehrspieler ab

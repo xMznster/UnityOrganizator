@@ -33,6 +33,7 @@ struct CariqApp: App {
             return try AppModel(
                 catalog: catalog,
                 photos: PhotoStore(folder: folder.appending(path: "photos")),
+                sounds: SoundPlayer(folder: folder.appending(path: "sounds")),
                 repository: SwiftDataProgressRepository(inMemory: isUITest)
             )
         }

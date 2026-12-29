@@ -116,6 +116,10 @@ final class CariqUITests: XCTestCase {
         app.buttons["topic-details"].tap()
         playRound(wrongAt: 1, shots: "28-details")
 
+        XCTAssertTrue(app.buttons["topic-specs"].waitForExistence(timeout: 5))
+        app.buttons["topic-specs"].tap()
+        playRound(wrongAt: 1, shots: "29-specs")
+
         XCTAssertTrue(app.buttons["Profi"].waitForExistence(timeout: 5))
         app.buttons["Profi"].tap()
         shot("22-learn-expert")
@@ -141,6 +145,25 @@ final class CariqUITests: XCTestCase {
         shot("24-expert-question")
         app.buttons["option-right"].tap()
         XCTAssertTrue(app.staticTexts["Richtig, +18 XP"].waitForExistence(timeout: 5))
+    }
+
+    func testSounds() {
+        XCTAssertTrue(app.buttons["continueLearning"].waitForExistence(timeout: 20))
+        tab("Lernen")
+        let topic = app.buttons["topic-sounds"]
+        XCTAssertTrue(topic.waitForExistence(timeout: 5))
+        topic.scrollIntoView(in: app)
+        topic.tap()
+        let play = app.buttons["playSound"]
+        XCTAssertTrue(play.waitForExistence(timeout: 5))
+        shot("30-sound")
+        play.tap()
+        XCTAssertTrue(app.buttons["Motorsound anhalten"].waitForExistence(timeout: 5), "the recording does not play")
+        app.buttons["option-right"].tap()
+        XCTAssertTrue(app.staticTexts["Richtig, +15 XP"].waitForExistence(timeout: 5))
+        shot("31-sound-answer")
+        app.buttons["Motorsound anhalten"].tap()
+        XCTAssertTrue(app.buttons["Motorsound abspielen"].waitForExistence(timeout: 5))
     }
 
     func testWorkshop() {

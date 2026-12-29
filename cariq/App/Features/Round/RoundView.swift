@@ -103,6 +103,7 @@ private struct QuestionView: View {
     let chosen: String?
     let choose: (String) -> Void
     let next: () -> Void
+    @Environment(AppModel.self) private var app
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
@@ -111,6 +112,7 @@ private struct QuestionView: View {
         }
         .padding(.horizontal, Theme.margin)
         .padding(.vertical, 12)
+        .onDisappear { app.sounds.stop() }
     }
 
     /// Two cars, each one a button.
@@ -168,14 +170,11 @@ private struct QuestionView: View {
 
     private var choices: some View {
         VStack(alignment: .leading, spacing: 16) {
-            // After a close-up the whole car appears.
-            PhotoView(photo: (chosen == nil ? nil : question.wholePhoto) ?? question.photo)
+            media
                 // One fixed shape before and after answering, so nothing jumps and the car stays whole.
                 .aspectRatio(3 / 2, contentMode: .fit)
                 .layoutPriority(1)
                 .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
-                .accessibilityElement()
-                .accessibilityLabel(question.photo.view.spokenName)
 
             VStack(alignment: .leading, spacing: 4) {
                 if let context = question.context { Text(context).font(.subheadline).foregroundStyle(Theme.secondary) }
@@ -190,6 +189,24 @@ private struct QuestionView: View {
                 // The explanation takes space from below; on small screens keep the right answer in sight.
                 .onChange(of: chosen) { withAnimation(.snappy) { proxy.scrollTo(question.answerID, anchor: .bottom) } }
             }
+        }
+    }
+
+    @ViewBuilder private var media: some View {
+        switch question.kind {
+        case .specs(let variant) where chosen == nil:
+            SpecSheet(variant: variant)
+        case .sound(let sound) where chosen == nil:
+            SoundPanel(sound: sound)
+        default:
+            // After a close-up, a sheet or a recording the whole car appears.
+            let photo = (chosen == nil ? nil : question.wholePhoto) ?? question.photo
+            PhotoView(photo: photo)
+                .accessibilityElement()
+                .accessibilityLabel(photo.view.spokenName)
+                .overlay(alignment: .bottomTrailing) {
+                    if case .sound(let sound) = question.kind { SoundButton(sound: sound, size: 56).padding(12) }
+                }
         }
     }
 
@@ -235,6 +252,55 @@ private struct QuestionView: View {
             }
             .transition(.move(edge: .bottom).combined(with: .opacity))
         }
+    }
+}
+
+private struct SpecSheet: View {
+    let variant: EngineVariant
+
+    var body: some View {
+        // Scrolls only when large text needs more room than the photo has.
+        ViewThatFits(in: .vertical) {
+            rows
+            ScrollView { rows }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Theme.surface)
+    }
+
+    private var rows: some View {
+        let sheet = variant.sheet
+        return Grid(alignment: .leading, horizontalSpacing: 16, verticalSpacing: 9) {
+            ForEach(Array(stride(from: 0, to: sheet.count, by: 2)), id: \.self) { index in
+                GridRow {
+                    figure(sheet[index].name, sheet[index].value)
+                    if index + 1 < sheet.count { figure(sheet[index + 1].name, sheet[index + 1].value) }
+                }
+            }
+        }
+        .padding(14)
+    }
+
+    private func figure(_ name: String, _ value: String) -> some View {
+        VStack(alignment: .leading, spacing: 1) {
+            Text(name).font(.footnote).foregroundStyle(Theme.secondary)
+            Text(value).font(.headline).monospacedDigit().foregroundStyle(Theme.text).lineLimit(1).minimumScaleFactor(0.6)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
+    }
+}
+
+private struct SoundPanel: View {
+    let sound: Sound
+
+    var body: some View {
+        VStack(spacing: 14) {
+            SoundButton(sound: sound, size: 88)
+            Text("Antippen und zuhören").font(.subheadline).foregroundStyle(Theme.secondary)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Theme.surface)
     }
 }
 

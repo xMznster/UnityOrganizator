@@ -11,6 +11,9 @@ import Observation
 final class AppModel {
     let catalog: Catalog
     let photos: PhotoStore
+    let sounds: SoundPlayer
+    /// Topics the catalogue has questions for.
+    let topics: [Focus]
     private(set) var progress: PlayerProgress
     /// Shown as a banner when saving failed; nothing is swallowed silently.
     private(set) var saveError: String?
@@ -18,14 +21,17 @@ final class AppModel {
     @ObservationIgnored private let repository: any ProgressRepository
     @ObservationIgnored private let clock: @MainActor () -> Date
 
-    init(catalog: Catalog, photos: PhotoStore, repository: any ProgressRepository,
+    init(catalog: Catalog, photos: PhotoStore, sounds: SoundPlayer, repository: any ProgressRepository,
          clock: @escaping @MainActor () -> Date = { Date() }) throws {
         self.catalog = catalog
         self.photos = photos
+        self.sounds = sounds
         self.repository = repository
         self.clock = clock
         progress = try repository.load()
-        today = Day(clock())
+        let day = Day(clock())
+        today = day
+        topics = Focus.topics.filter { RoundBuilder(catalog: catalog).isAvailable($0, day: day) }
         refillJobs()
         // Goals added by an update count for what was learned before it.
         let cars = progress.collectSpecialCars(catalog: catalog, at: clock())

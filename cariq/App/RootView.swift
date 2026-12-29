@@ -27,7 +27,10 @@ struct RootView: View {
                     .font(.footnote).foregroundStyle(Theme.wrong).padding(12).background(Theme.raised, in: Capsule())
             }
         }
-        .onChange(of: scenePhase) { _, phase in if phase == .active { app.refreshDay() } }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { app.refreshDay() }
+            if phase == .background { app.sounds.stop() }
+        }
     }
 }
 

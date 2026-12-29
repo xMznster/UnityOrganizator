@@ -90,6 +90,8 @@ extension Focus {
         case .endless: "Endlos"
         case .facelift: "Facelift oder nicht?"
         case .details: "Details erkennen"
+        case .specs: "Technische Daten"
+        case .sounds: "Motorsound"
         case .manufacturer(let id): catalog.manufacturer(id)?.name ?? id
         }
     }
@@ -167,7 +169,7 @@ extension Question {
     var context: String? {
         let name = vehicle?.fullName ?? ""
         return switch kind {
-        case .manufacturer, .generation, .detail, .compare: nil
+        case .manufacturer, .generation, .detail, .specs, .sound, .compare: nil
         case .lesson(let lesson, _): lesson.title
         case .facelift, .strongest: name
         case .engine(_, let variant): name.contains(variant.badge) ? name : "\(name), \(variant.badge)"
@@ -184,6 +186,8 @@ extension Question {
             case .taillight: "Zu welchem Auto gehört diese Rückleuchte?"
             default: "Zu welchem Auto gehört dieser Scheinwerfer?"
             }
+        case .specs: "Welches Auto hat diese Daten?"
+        case .sound: "Welches Auto klingt so?"
         case .facelift: "Vor oder nach dem Facelift?"
         case .strongest: "Welche Version hat am meisten PS?"
         case .compare(let metric): metric.prompt
@@ -197,7 +201,7 @@ extension Question {
 
     func title(of option: Option) -> String {
         switch kind {
-        case .manufacturer, .generation, .detail, .strongest, .compare, .lesson, .engine(.code, _): option.title
+        case .manufacturer, .generation, .detail, .specs, .sound, .strongest, .compare, .lesson, .engine(.code, _): option.title
         case .facelift: option.id == Self.afterFacelift ? "Nach dem Facelift" : "Vor dem Facelift"
         case .engine(.power, _): (Int(option.title)?.grouped ?? option.title) + " PS"
         case .engine(.displacement, _): (Int(option.title)?.grouped ?? option.title) + " cm³"
@@ -210,6 +214,8 @@ extension Question {
         switch kind {
         case .manufacturer: correct ? vehicle.map { "\($0.fullName), \($0.years)" } : nil
         case .generation, .detail, .strongest, .compare: nil
+        case .specs(let variant): "Die Daten gehören zur Version \(variant.badge)\(variant.years.map { ", \($0)" } ?? "")."
+        case .sound(let sound): "Aufgenommen wurde: \(sound.version), \(Engine.layoutTitle(sound.layout))."
         case .lesson(let lesson, let item): lesson.questions[item].explanation
         case .facelift: vehicle?.generation.faceliftYear.map { "Das Facelift kam \($0)." }
         case .engine(_, let variant): variant.summary
@@ -231,6 +237,8 @@ extension Focus {
         case .compare: "Zwei Autos: Welches ist stärker oder schneller?"
         case .facelift: "Erkenne die Modellpflege am Foto"
         case .details: "Scheinwerfer, Grill und Rückleuchten"
+        case .specs: "Leistung, Hubraum und Tempo: Finde das Auto"
+        case .sounds: "Erkenne Autos am Klang, mit echten Aufnahmen"
         case .technology: "Fragen aus allen Lektionen"
         case .lesson: "Fragen zu dieser Lektion"
         case .job(let job): job.area.topics
@@ -245,6 +253,8 @@ extension Focus {
         case .compare: "arrow.left.and.right"
         case .facelift: "arrow.triangle.2.circlepath"
         case .details: "headlight.high.beam"
+        case .specs: "list.bullet.rectangle"
+        case .sounds: "speaker.wave.2"
         case .technology, .lesson: "gearshape.2"
         case .job: "wrench.and.screwdriver"
         case .endless: "infinity"
@@ -327,6 +337,19 @@ extension Level {
     var nextTitle: String? { nextTitleLevel.map { "\(Self.titles[title + 1]) ab Level \($0)" } }
 }
 
+extension EngineVariant {
+    /// Name and figure for a data sheet; what the source does not state is missing.
+    var sheet: [(name: String, value: String)] {
+        [("Leistung", powertrain.powerPS.grouped + " PS"),
+         ("Drehmoment", powertrain.torqueNm.map { $0.grouped + " Nm" }),
+         ("Hubraum", engine.displacementCC.map { $0.grouped + " cm³" }),
+         ("Motor", engine.layout.map(Engine.layoutTitle)),
+         ("0 auf 100", powertrain.zeroToHundred.map { $0.oneDecimal + " s" }),
+         ("Spitze", powertrain.topSpeedKmh.map { "\($0) km/h" }),
+         ("Antrieb", powertrain.drive?.title)].compactMap { name, value in value.map { (name, $0) } }
+    }
+}
+
 extension Photo.View {
     var spokenName: String {
         switch self {
@@ -372,6 +395,8 @@ extension Achievement {
         case .topic(.compare): "\(goal) Vergleiche richtig"
         case .topic(.facelift): "\(goal) Facelifts richtig"
         case .topic(.details): "\(goal) Details richtig"
+        case .topic(.specs): "\(goal) Datenblätter richtig"
+        case .topic(.sounds): "\(goal) Autos am Klang erkannt"
         case .topic: "\(goal) Fragen richtig"
         case .jobs: goal == 1 ? "Erster Auftrag erledigt" : "\(goal) Aufträge erledigt"
         case .endless: "\(goal) richtig im Endlos-Modus"
@@ -437,7 +462,7 @@ extension WeeklyMission {
         switch kind {
         case .correctAnswers: "\(goal) Fragen richtig beantworten"
         case .learningDays: "An \(goal) Tagen lernen"
-        case .topicRounds: "\(goal) Runden zu Wissen, Motoren, Vergleichen oder Facelifts"
+        case .topicRounds: "\(goal) Runden zu Themen wie Wissen, Motoren oder Details"
         case .jobs: "\(goal) Aufträge in der Werkstatt erledigen"
         case .perfectRounds: "\(goal) Runden ohne Fehler"
         }

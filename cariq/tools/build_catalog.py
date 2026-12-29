@@ -5,11 +5,12 @@
 - adds the lessons (lessons.py) after checking their facts against the source articles
 - downloads the chosen photos (1280 px standard size), stores them as WebP
 - cuts headlight, grille and rear light out of larger versions (details.py)
-- reads author and licence from each file page; a photo without a free licence is refused
+- cuts an excerpt out of each engine recording (sounds.py), needs ffmpeg
+- reads author and licence from each file page; a photo or recording without a free licence is refused
 
 usage: build_catalog.py <work dir containing candidates.json>
 """
-import datetime, html, io, json, os, re, sys
+import datetime, html, io, json, os, re, subprocess, sys, tempfile
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from PIL import Image
 import commons
@@ -17,11 +18,13 @@ from details import DETAILS
 from photo_picks import picks
 from engines import plain_text, variants
 from lessons import lessons
+from sounds import SOUNDS
 from vehicles import BRANDS, vehicles
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../App/Resources/Catalog")
 TODAY = datetime.date.today().strftime("%d.%m.%Y")
 FREE = re.compile(r"^(cc0|cc[- ]by([- ]sa)?[- ]?\d|public domain|pd\b|copyrighted free use|fal|free art|attribution)", re.I)
+SECONDS = 10  # length of an engine recording
 
 
 def text_of(fragment):
@@ -82,6 +85,25 @@ def details(entry, title):
             im.save(f"{OUT}/photos/{name}", quality=76, method=6)
         result.append({k: v for k, v in entry.items() if k != "facelift"} | dict(file=name, view=part))
     return result
+
+
+def sound(vehicle, version, layout, title, start):
+    """An excerpt of SECONDS from `start`, mono, equally loud for every car."""
+    path = f"{OUT}/sounds/{vehicle}.m4a"
+    if not os.path.exists(path):
+        os.makedirs(f"{OUT}/sounds", exist_ok=True)
+        with tempfile.NamedTemporaryFile(suffix=os.path.splitext(title)[1]) as source:
+            source.write(commons.fetch(commons.original_url(title), media=True))
+            source.flush()
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(start), "-t", str(SECONDS), "-i", source.name, "-vn", "-ac", "1", "-ar", "44100",
+                            "-af", "loudnorm=I=-16:TP=-1.5:LRA=11,aresample=44100,afade=t=in:d=0.15,areverse,afade=t=in:d=0.6,areverse",
+                            "-c:a", "aac", "-b:a", "80k", "-map_metadata", "-1", "-movflags", "+faststart", path], check=True)
+    who, name, url = credit(title)
+    entry = dict(file=f"{vehicle}.m4a", version=version, layout=layout, author=re.sub(r"\s*\(YouTube\)$", "", who), license=name,
+                 pageURL=page_url("File:" + title))
+    if url:
+        entry["licenseURL"] = url
+    return entry
 
 
 def large(title):
@@ -239,6 +261,11 @@ def main():
     with ProcessPoolExecutor(4) as ex:
         technical = dict(zip([v["id"] for v in vehicles()], ex.map(variants, vehicles())))
 
+    sounds = {s[0]: sound(*s) for s in SOUNDS}
+    unknown = set(sounds) - {v["id"] for v in vehicles()}
+    if unknown:
+        raise SystemExit(f"sounds.py names unknown vehicles: {sorted(unknown)}")
+
     def source(article, language="en"):
         return dict(title=f"Wikipedia: {article}", url=page_url(article, f"{language}.wikipedia.org"), retrieved=TODAY)
 
@@ -260,6 +287,8 @@ def main():
                  bodyStyles=v["bodies"], segment=v["segment"], rarity=v["rarity"], photos=photos[v["id"]], details=parts[v["id"]] or None,
                  sources=[source(v["article"])], verification=state, verificationNote=note)
         origin, found, _ = technical[v["id"]]
+        if v["id"] in sounds:
+            g["sound"] = sounds[v["id"]]
         if found:
             g["engineSource"] = source(origin[1], origin[0])
         for p in found:
@@ -275,7 +304,9 @@ def main():
     used = {e["file"] for e in entries} | {d["file"] for c in closeups for d in c} | {l["photo"]["file"] for l in file["lessons"]} | {p["file"] for p in file["workshop"].values()} | {l["file"] for l in logos.values() if l}
     for f in set(os.listdir(f"{OUT}/photos")) - used:
         os.remove(f"{OUT}/photos/{f}")
-    print(len(file["generations"]), "vehicles,", len(entries), "photos,", sum(map(len, closeups)), "details,", sum(1 for l in logos.values() if l), "logos")
+    for f in set(os.listdir(f"{OUT}/sounds")) - {s["file"] for s in sounds.values()}:
+        os.remove(f"{OUT}/sounds/{f}")
+    print(len(file["generations"]), "vehicles,", len(entries), "photos,", sum(map(len, closeups)), "details,", len(sounds), "sounds,", sum(1 for l in logos.values() if l), "logos")
 
 
 if __name__ == "__main__":

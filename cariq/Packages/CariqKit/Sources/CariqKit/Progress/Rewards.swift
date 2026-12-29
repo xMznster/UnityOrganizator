@@ -21,7 +21,7 @@ public struct DailyChallenge: Identifiable, Hashable, Sendable {
         case correctAnswers
         case perfectRound
         case manufacturerRound(String)
-        /// A round about one of `Focus.topics`.
+        /// A round about one of `Focus.silentTopics`.
         case topicRound(Focus)
     }
 
@@ -49,7 +49,7 @@ public struct DailyChallenge: Identifiable, Hashable, Sendable {
         var result = [
             DailyChallenge(id: "correct", kind: .correctAnswers, goal: goal, xp: goal * 3, credits: goal * 2),
         ]
-        let topics = Focus.topics.filter { RoundBuilder(catalog: catalog).isAvailable($0, day: day) }
+        let topics = Focus.silentTopics.filter { RoundBuilder(catalog: catalog).isAvailable($0, day: day) }
         // Every other day the second challenge is about a topic instead of a brand.
         if day.number.isMultiple(of: 2), let topic = topics.randomElement(using: &rng) {
             result.append(DailyChallenge(id: "topic", kind: .topicRound(topic), goal: 1, xp: 40, credits: 30))

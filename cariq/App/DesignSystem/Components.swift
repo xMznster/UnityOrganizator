@@ -31,6 +31,26 @@ struct PhotoView: View {
     }
 }
 
+/// Plays an engine recording, or stops it.
+struct SoundButton: View {
+    let sound: Sound
+    let size: CGFloat
+    @Environment(AppModel.self) private var app
+
+    var body: some View {
+        let isPlaying = app.sounds.playing == sound.file
+        Button { app.sounds.toggle(sound) } label: {
+            Image(systemName: isPlaying ? "stop.fill" : "play.fill")
+                .font(.system(size: size * 0.36, weight: .bold)).foregroundStyle(Theme.background)
+                .frame(width: size, height: size)
+                .background(Theme.accent, in: Circle())
+        }
+        .buttonStyle(PressableStyle())
+        .accessibilityLabel(isPlaying ? "Motorsound anhalten" : "Motorsound abspielen")
+        .accessibilityIdentifier("playSound")
+    }
+}
+
 /// Brand logos are drawn for light paper, so they sit on a light plate.
 struct LogoPlate: View {
     let manufacturer: Manufacturer

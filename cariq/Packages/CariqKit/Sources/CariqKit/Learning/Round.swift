@@ -8,6 +8,10 @@ public struct Question: Identifiable, Hashable, Sendable {
         case generation
         /// Whose headlight, grille or rear light is this?
         case detail
+        /// Which car has these figures?
+        case specs(EngineVariant)
+        /// Which car sounds like this?
+        case sound(Sound)
         /// Does the photo show the car before or after its facelift?
         case facelift
         /// Something about one engine of the car.
@@ -48,9 +52,13 @@ public struct Question: Identifiable, Hashable, Sendable {
     public let answerID: String
     public var difficulty = Difficulty.advanced
 
-    /// The whole car behind a close-up, to be shown once the question is answered.
+    /// The whole car behind a close-up, a data sheet or a recording, to be shown once the question is answered.
     public var wholePhoto: Photo? {
-        kind == .detail ? vehicle?.generation.photos.first { $0.pageURL == photo.pageURL } : nil
+        switch kind {
+        case .detail: vehicle?.generation.photos.first { $0.pageURL == photo.pageURL }
+        case .specs, .sound: photo
+        default: nil
+        }
     }
 
     public var xp: Int {
@@ -58,7 +66,7 @@ public struct Question: Identifiable, Hashable, Sendable {
         case .manufacturer: 8
         case .facelift, .compare, .lesson: 10
         case .generation, .detail: 12
-        case .engine, .strongest: 15
+        case .engine, .strongest, .specs, .sound: 15
         }
         return difficulty == .expert ? base * 3 / 2 : base
     }
@@ -76,6 +84,8 @@ public struct Question: Identifiable, Hashable, Sendable {
         return switch kind {
         case .manufacturer, .generation: car
         case .detail: Focus.details.masteryKey(car)
+        case .specs: Focus.specs.masteryKey(car)
+        case .sound: Focus.sounds.masteryKey(car)
         case .facelift: Focus.facelift.masteryKey(car)
         case .engine, .strongest: Focus.engines.masteryKey(car)
         case .compare: Focus.compare.masteryKey(car)
@@ -102,6 +112,10 @@ public enum Focus: Hashable, Sendable {
     case facelift
     /// Cars by their headlights, grilles and rear lights.
     case details
+    /// Cars by their technical data.
+    case specs
+    /// Cars by the sound of their engine.
+    case sounds
     case engines
     /// Two cars side by side.
     case compare
@@ -119,6 +133,8 @@ public enum Focus: Hashable, Sendable {
         case .review: "review"
         case .facelift: "facelift"
         case .details: "details"
+        case .specs: "specs"
+        case .sounds: "sounds"
         case .engines: "engines"
         case .compare: "compare"
         case .technology: "technology"
@@ -135,6 +151,8 @@ public enum Focus: Hashable, Sendable {
         case "review": self = .review
         case "facelift": self = .facelift
         case "details": self = .details
+        case "specs": self = .specs
+        case "sounds": self = .sounds
         case "engines": self = .engines
         case "compare": self = .compare
         case "technology": self = .technology
@@ -146,11 +164,13 @@ public enum Focus: Hashable, Sendable {
     }
 
     /// Topics that are not about recognising cars. They keep their own record.
-    public static let topics: [Focus] = [.technology, .details, .engines, .compare, .facelift]
+    public static let topics: [Focus] = [.technology, .details, .specs, .sounds, .engines, .compare, .facelift]
+    /// Topics that may turn up unasked. Not everyone can listen to an engine right now.
+    public static let silentTopics = topics.filter { $0 != .sounds }
     public var isTopic: Bool {
         switch self {
         case .mixed, .manufacturer, .review, .job, .endless: false
-        case .facelift, .details, .engines, .compare, .technology, .lesson: true
+        case .facelift, .details, .specs, .sounds, .engines, .compare, .technology, .lesson: true
         }
     }
 
@@ -159,7 +179,7 @@ public enum Focus: Hashable, Sendable {
         switch self {
         case .mixed, .manufacturer, .review, .job, .endless: ""
         case .lesson(let id): "technology/\(id)/"
-        case .facelift, .details, .engines, .compare, .technology: storageKey + "/"
+        case .facelift, .details, .specs, .sounds, .engines, .compare, .technology: storageKey + "/"
         }
     }
 
@@ -237,7 +257,7 @@ public struct RoundBuilder: Sendable {
     public func endless(batch: Int, progress: PlayerProgress, day: Day, using rng: inout some RandomNumberGenerator) -> [Question] {
         var player = progress
         player.difficulty = Difficulty.allCases[min(batch, Difficulty.allCases.count - 1)]
-        var sources = ([.mixed] + Focus.topics).map { build($0, progress: player, day: day, using: &rng) }
+        var sources = ([.mixed] + Focus.silentTopics).map { build($0, progress: player, day: day, using: &rng) }
         var result: [Question] = []
         // Cars first and most often, one question from each topic in between.
         for turn in 0..<Self.length * sources.count where result.count < Self.length {
@@ -299,7 +319,7 @@ public struct RoundBuilder: Sendable {
     }
 
     /// Whether the catalogue has anything to ask about this.
-    func isAvailable(_ focus: Focus, day: Day) -> Bool {
+    public func isAvailable(_ focus: Focus, day: Day) -> Bool {
         switch focus {
         case .technology: !catalog.lessons.isEmpty
         case .lesson(let id): catalog.lesson(id) != nil
@@ -316,6 +336,8 @@ public struct RoundBuilder: Sendable {
         case .technology, .lesson, .job: []
         case .facelift: catalog.vehicles.filter { !faceliftPhotos($0).isEmpty }
         case .details: catalog.vehicles.filter { $0.generation.details?.isEmpty == false }
+        case .specs: catalog.vehicles.filter { SpecQuestions(catalog: catalog).canAsk(about: $0) }
+        case .sounds: catalog.vehicles.filter { $0.generation.sound != nil }
         case .engines: catalog.vehicles.filter { EngineQuestions(catalog: catalog).canAsk(about: $0) }
         case .compare: catalog.vehicles.filter { CompareQuestions(catalog: catalog).canAsk(about: $0) }
         }
@@ -333,12 +355,15 @@ public struct RoundBuilder: Sendable {
         switch focus {
         case .facelift: return facelift(index, vehicle: vehicle, using: &rng)
         case .details: return detail(index, vehicle: vehicle, difficulty: progress.difficulty, using: &rng)
+        case .specs: return SpecQuestions(catalog: catalog).question(index, about: vehicle, difficulty: progress.difficulty, using: &rng)
+        case .sounds: return sound(index, vehicle: vehicle, difficulty: progress.difficulty, using: &rng)
         case .engines: return engines.question(index, about: vehicle, using: &rng)
         case .compare: return compare.question(index, about: vehicle, difficulty: progress.difficulty, using: &rng)
         case .mixed where progress.difficulty == .expert && known > 0 && Int.random(in: 0..<3, using: &rng) == 0:
             // A due car keeps its place in the queue, this question does not count as recognising it.
-            let extra = switch Int.random(in: 0..<4, using: &rng) {
+            let extra = switch Int.random(in: 0..<5, using: &rng) {
             case 0: facelift(index, vehicle: vehicle, using: &rng)
+            case 3: SpecQuestions(catalog: catalog).question(index, about: vehicle, difficulty: .expert, using: &rng)
             case 2: detail(index, vehicle: vehicle, difficulty: .expert, using: &rng)
             case 1: compare.question(index, about: vehicle, difficulty: .expert, using: &rng)
             default: engines.question(index, about: vehicle, using: &rng)
@@ -394,6 +419,23 @@ public struct RoundBuilder: Sendable {
         return Question(id: index, kind: .detail, vehicle: vehicle, photo: photo,
                         options: ([vehicle] + others).shuffled(using: &rng).map {
                             .init(id: $0.id, title: $0.fullName, subtitle: difficulty == .expert ? nil : $0.years)
+                        },
+                        answerID: vehicle.id)
+    }
+
+    /// Only experts have to tell two engines with the same layout apart.
+    private func sound(_ index: Int, vehicle: Vehicle, difficulty: Difficulty, using rng: inout some RandomNumberGenerator) -> Question? {
+        guard let sound = vehicle.generation.sound, let photo = vehicle.heroPhoto else { return nil }
+        var layouts: Set<String> = [sound.layout]
+        var others: [Vehicle] = []
+        for other in catalog.vehicles.shuffled(using: &rng) where other.id != vehicle.id && others.count < 3 {
+            guard let layout = other.generation.sound?.layout else { continue }
+            if difficulty == .expert || layouts.insert(layout).inserted { others.append(other) }
+        }
+        guard others.count == 3 else { return nil }
+        return Question(id: index, kind: .sound(sound), vehicle: vehicle, photo: photo,
+                        options: ([vehicle] + others).shuffled(using: &rng).map {
+                            .init(id: $0.id, title: $0.fullName, subtitle: difficulty == .expert ? nil : $0.generation.sound?.version)
                         },
                         answerID: vehicle.id)
     }

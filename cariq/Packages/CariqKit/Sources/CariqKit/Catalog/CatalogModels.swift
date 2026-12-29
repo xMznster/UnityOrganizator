@@ -86,6 +86,7 @@ public struct Generation: Codable, Identifiable, Hashable, Sendable {
     public var photos: [Photo]
     /// Close-ups cut out of `photos`; they share author, licence and `pageURL` with the whole picture.
     public var details: [Photo]?
+    public var sound: Sound?
     public var sources: [SourceReference]
     public var verification: VerificationStatus
     public var verificationNote: String?
@@ -101,6 +102,20 @@ public struct Photo: Codable, Hashable, Sendable {
     public var view: View
     /// Whether the picture shows the facelifted car. `nil`: not determined.
     public var facelift: Bool?
+    public var author: String
+    public var license: String
+    public var licenseURL: URL?
+    public var pageURL: URL
+}
+
+/// A recording of engine and exhaust.
+public struct Sound: Codable, Hashable, Sendable {
+    /// File name inside the sound folder.
+    public var file: String
+    /// The version that was recorded, e.g. "M5".
+    public var version: String
+    /// Layout of the recorded engine as in `Engine.layout`, e.g. "V10".
+    public var layout: String
     public var author: String
     public var license: String
     public var licenseURL: URL?

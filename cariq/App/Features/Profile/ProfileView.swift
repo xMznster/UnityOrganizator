@@ -30,7 +30,7 @@ struct ProfileView: View {
                     topics
                     brands
                     VStack(spacing: 0) {
-                        NavigationLink { PhotoCreditsView() } label: { linkRow("Fotos und Lizenzen") }
+                        NavigationLink { PhotoCreditsView() } label: { linkRow("Quellen und Lizenzen") }
                         Divider().overlay(Theme.line)
                         NavigationLink { DataStatusView() } label: { linkRow("Stand der Fahrzeugdaten") }
                     }
@@ -145,7 +145,14 @@ private struct PhotoCreditsView: View {
                     ForEach(car.generation.photos, id: \.self) { photo in credit(car.fullName, photo) }
                 }
             } header: {
-                Text("Alle Fotos stammen von Wikimedia Commons und wurden verkleinert.").textCase(nil)
+                Text("Alle Fotos stammen von Wikimedia Commons und wurden verkleinert. Nahaufnahmen sind Ausschnitte daraus.").textCase(nil)
+            }
+            Section {
+                ForEach(app.catalog.vehicles) { car in
+                    if let sound = car.generation.sound { credit(car.fullName, sound.author, sound.license, sound.pageURL) }
+                }
+            } header: {
+                Text("Motorsounds von Wikimedia Commons, gekürzt und in der Lautstärke angeglichen.").textCase(nil)
             }
             Section("Lektionen") {
                 ForEach(app.catalog.lessons) { credit($0.title, $0.photo) }
@@ -164,15 +171,19 @@ private struct PhotoCreditsView: View {
         }
         .scrollContentBackground(.hidden)
         .screenBackground()
-        .navigationTitle("Fotos und Lizenzen")
+        .navigationTitle("Quellen und Lizenzen")
         .navigationBarTitleDisplayMode(.inline)
     }
 
     private func credit(_ title: String, _ photo: Photo) -> some View {
-        Link(destination: photo.pageURL) {
+        credit(title, photo.author, photo.license, photo.pageURL)
+    }
+
+    private func credit(_ title: String, _ author: String, _ license: String, _ page: URL) -> some View {
+        Link(destination: page) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(title).font(.subheadline).foregroundStyle(Theme.text)
-                Text("\(photo.author), \(photo.license)").font(.footnote).foregroundStyle(Theme.secondary)
+                Text("\(author), \(license)").font(.footnote).foregroundStyle(Theme.secondary)
             }
         }
         .listRowBackground(Theme.surface)

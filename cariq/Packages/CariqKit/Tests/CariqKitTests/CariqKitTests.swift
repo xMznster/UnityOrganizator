@@ -372,6 +372,61 @@ private func shipped() throws -> Catalog {
         #expect(views == [.headlight, .grille, .taillight] && cars.count > 110)
     }
 
+    @Test func dataSheetsFitOnlyOneCar() throws {
+        let catalog = try shipped()
+        var cars: Set<String> = []
+        for (step, difficulty) in Difficulty.allCases.enumerated() {
+            var p = PlayerProgress()
+            p.difficulty = difficulty
+            for seed in 0..<25 {
+                var rng = SeededGenerator(seed: UInt64(step * 100 + seed))
+                let round = RoundBuilder(catalog: catalog).build(.specs, progress: p, day: today, using: &rng)
+                #expect(round.count == RoundBuilder.length)
+                for q in round {
+                    guard case .specs(let shown) = q.kind else { Issue.record("wrong kind"); continue }
+                    #expect(q.vehicle?.id == q.answerID && shown.powertrain.generationID == q.answerID)
+                    #expect(q.options.count == 4 && Set(q.options.map(\.id)).count == 4)
+                    #expect(q.masteryKey == "specs/\(q.answerID)")
+                    let sheet = (shown.powertrain.powerPS, shown.engine.displacementCC, shown.engine.layout)
+                    for option in q.options where option.id != q.answerID {
+                        let same = catalog.variants(of: option.id).contains { ($0.powertrain.powerPS, $0.engine.displacementCC, $0.engine.layout) == sheet }
+                        #expect(!same, "\(option.id) fits the data of \(q.answerID) as well")
+                    }
+                    cars.insert(q.answerID)
+                }
+            }
+        }
+        #expect(cars.count > 80, "\(cars.count)")
+    }
+
+    @Test func soundQuestions() throws {
+        let catalog = try shipped()
+        let recorded = catalog.vehicles.filter { $0.generation.sound != nil }
+        #expect(recorded.count > 30, "\(recorded.count)")
+        for difficulty in Difficulty.allCases {
+            var p = PlayerProgress()
+            p.difficulty = difficulty
+            for seed in 0..<20 {
+                var rng = SeededGenerator(seed: UInt64(seed))
+                let round = RoundBuilder(catalog: catalog).build(.sounds, progress: p, day: today, using: &rng)
+                #expect(round.count == RoundBuilder.length)
+                for q in round {
+                    let layouts = q.options.compactMap { catalog.vehicle($0.id)?.generation.sound?.layout }
+                    #expect(q.vehicle?.id == q.answerID && layouts.count == 4)
+                    // Four different engines, so that there is something to hear.
+                    if difficulty != .expert { #expect(Set(layouts).count == 4) }
+                }
+            }
+        }
+        // Nobody is surprised by a sound in a mixed round.
+        var rng = SeededGenerator(seed: 1)
+        for batch in 0..<6 {
+            for q in RoundBuilder(catalog: catalog).endless(batch: batch, progress: PlayerProgress(), day: today, using: &rng) {
+                if case .sound = q.kind { Issue.record("sound in an endless round") }
+            }
+        }
+    }
+
     @Test func specialCarsNeedTheirGoal() throws {
         let catalog = try shipped()
         #expect(catalog.specialCars.count == SpecialGoal.all.count, "every goal belongs to a car of the catalogue")

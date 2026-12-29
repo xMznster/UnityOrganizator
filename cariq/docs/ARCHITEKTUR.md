@@ -38,6 +38,7 @@ Manufacturer 1─n VehicleModel 1─n Generation 1─n Photo
 | VehicleModel | Hersteller, Name |
 | Generation | Baureihe, Bauzeit, Facelift-Jahr, Karosserien, Klasse, Seltenheit, Quellen, Prüfstatus |
 | Photo | Datei, Ansicht, vor oder nach Facelift, Urheber, Lizenz, Seite. `Generation.details` sind Ausschnitte daraus, die Bereiche stehen in `tools/details.py`. Felgen fehlen mit Absicht: Sie sind Ausstattung und verraten das Auto nicht |
+| Sound | Höchstens eine Aufnahme je Generation: Version, Bauform des Motors, Urheber, Lizenz, Seite. Auswahl und Startsekunde stehen in `tools/sounds.py` |
 | Engine | Kennbuchstaben, Familie, Hubraum, Bauform, Zylinder, Kraftstoff, Aufladung |
 | Powertrain | Generation, Motor, Bezeichnung, Antrieb, Zeitraum, kW, Nm, 0–100, Spitze, Prüfstatus. Die Quelle steht einmal an der Generation |
 
@@ -49,8 +50,12 @@ beiden gleich, ist der Status `verified`, sonst `partial`. Passen kW und PS eine
 Tabelle stehen als Liste im Werkzeug; dort muss jeder Wert im Artikeltext vorkommen, sonst wird er nicht übernommen.
 
 Eine Motorfrage wird nur gestellt, wenn der Katalog genau eine richtige Antwort zulässt. Den „2.0 TDI“ im Golf V gab es mit
-mehreren Leistungen, also fragt niemand danach. Motor- und Facelift-Wissen zählt getrennt (`engines/…`, `facelift/…`, `details/…`) und
+mehreren Leistungen, also fragt niemand danach. Motor- und Facelift-Wissen zählt getrennt (`engines/…`, `facelift/…`, `details/…`, `specs/…`, `sounds/…`) und
 schaltet keine Autos frei.
+
+Bei **Technische Daten** darf keine der falschen Antworten eine Version haben, auf die Leistung und Hubraum ebenfalls passen.
+Beim **Motorsound** haben die vier Autos verschiedene Bauformen, erst Profis müssen gleiche unterscheiden. Das Thema startet nur,
+wer es selbst wählt: Es taucht weder in gemischten Runden noch in Tagesaufgaben auf.
 
 **Lektionen** stehen als Text in `tools/lessons.py` und landen im Katalog. Zu jeder gehören Ausdrücke, die im Quellartikel vorkommen
 müssen; fehlt einer, bricht der Katalogbau ab. So fällt auf, wenn eine Zahl nicht (mehr) belegt ist.

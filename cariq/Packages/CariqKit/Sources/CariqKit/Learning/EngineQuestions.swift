@@ -48,10 +48,13 @@ struct EngineQuestions: Sendable {
             return !badge.contains("\(tenths / 10).\(tenths % 10)")
         case .layout, .code: return !badge.contains(answer)
         case .power:
-            // "720S" has 721 PS: a number in the name close to the answer gives it away.
-            let numbers = "\(vehicle.fullName) \(badge)".split { !$0.isNumber }.compactMap { Int($0) }
-            return !numbers.contains { abs($0 - variant.powertrain.powerPS) * 50 <= variant.powertrain.powerPS }
+            return !Self.names("\(vehicle.fullName) \(badge)", power: variant.powertrain.powerPS)
         }
+    }
+
+    /// "720S" has 721 PS: a number in the name close to the output gives it away.
+    static func names(_ text: String, power: Int) -> Bool {
+        text.split { !$0.isNumber }.compactMap { Int($0) }.contains { abs($0 - power) * 50 <= power }
     }
 
     private func distractors(_ topic: Question.EngineTopic, for variant: EngineVariant, answer: String, siblings: [EngineVariant],

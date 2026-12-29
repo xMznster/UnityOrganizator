@@ -26,11 +26,11 @@ die Signatur 7 Tage, danach neu signieren.
 3. Auswahl in `tools/photo_picks.py` eintragen
 4. `python3 tools/build_catalog.py <Arbeitsordner>` lädt Fotos und Lizenzangaben, gleicht die Bauzeit ab und schreibt `App/Resources/Catalog`
 
-Am App-Code ändert sich dabei nichts. Voraussetzung: Python 3.10 oder neuer mit Pillow.
+Am App-Code ändert sich dabei nichts. Voraussetzung: Python 3.10 oder neuer mit Pillow, für Motorsounds dazu ffmpeg.
 
-## Fotos
+## Fotos und Motorsounds
 
-Alle Fotos sind echte Aufnahmen von Wikimedia Commons unter freier Lizenz. Urheber und Lizenz stehen in
-`catalog.json`, unter jedem Foto in der App und gesammelt unter Profil → Fotos und Lizenzen. Dieses Repository ist
+Alle Fotos und Motorsounds sind echte Aufnahmen von Wikimedia Commons unter freier Lizenz. Urheber und Lizenz stehen in
+`catalog.json`, in der App beim Auto und gesammelt unter Profil → Quellen und Lizenzen. Dieses Repository ist
 öffentlich: **Pressefotos oder Bilder aus der Google-Suche gehören hier nicht hinein**, auch wenn die App privat bleibt.
 Wer eigene Bilder nutzen will, macht zuerst das Repository privat.

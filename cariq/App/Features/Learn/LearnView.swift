@@ -73,7 +73,7 @@ struct LearnView: View {
         VStack(alignment: .leading, spacing: Theme.gap) {
             SectionHeader(title: "Quiz")
             VStack(spacing: 0) {
-                ForEach(Focus.topics, id: \.self) { topic in
+                ForEach(app.topics, id: \.self) { topic in
                     Button { startRound(topic) } label: { row(topic) }
                         .buttonStyle(PressableStyle())
                         .accessibilityIdentifier("topic-\(topic.storageKey)")
