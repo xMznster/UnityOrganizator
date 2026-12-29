@@ -55,6 +55,8 @@ public struct PlayerProgress: Codable, Hashable, Sendable {
     /// Keyed by `Question.masteryKey`: the car's ID for recognising it, with a prefix for the other topics.
     public var mastery: [String: Mastery] = [:]
     public var unlocked: [String: Date] = [:]
+    /// Reached achievements by ID.
+    public var achievements: [String: Date] = [:]
     public var days: [Day: DayStats] = [:]
 
     public init() {}
@@ -64,9 +66,12 @@ public struct PlayerProgress: Codable, Hashable, Sendable {
     public var correct: Int { days.values.reduce(0) { $0 + $1.correct } }
     public var accuracy: Double? { answered == 0 ? nil : Double(correct) / Double(answered) }
 
+    /// What is known about recognising cars, without the other topics.
+    public var carMastery: [String: Mastery] { mastery.filter { !$0.key.contains("/") } }
+
     /// Right and all answers of one topic; for `.mixed` everything about recognising cars.
     public func score(of focus: Focus) -> (correct: Int, answered: Int) {
-        let own = mastery.filter { key, _ in focus.isTopic ? key.hasPrefix(focus.storageKey + "/") : !key.contains("/") }.values
+        let own = (focus.isTopic ? mastery.filter { $0.key.hasPrefix(focus.storageKey + "/") } : carMastery).values
         let correct = own.reduce(0) { $0 + $1.correct }
         return (correct, correct + own.reduce(0) { $0 + $1.wrong })
     }
@@ -99,6 +104,14 @@ public struct Level: Hashable, Sendable {
         xpIntoLevel = rest
         xpForNext = Self.cost(number)
     }
+
+    /// Levels at which the player gets a new title.
+    public static let titleLevels = [1, 3, 6, 10, 15, 20, 30, 45]
+    /// Index into `titleLevels`.
+    public static func title(at level: Int) -> Int { titleLevels.lastIndex { $0 <= level } ?? 0 }
+    public var title: Int { Self.title(at: number) }
+    /// `nil` once the last title is reached.
+    public var nextTitleLevel: Int? { Self.titleLevels.first { $0 > number } }
 
     static func cost(_ level: Int) -> Int { 100 + 50 * (level - 1) }
 }

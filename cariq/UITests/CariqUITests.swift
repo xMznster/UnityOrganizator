@@ -109,6 +109,9 @@ final class CariqUITests: XCTestCase {
         facelift.tap()
         playRound(wrongAt: 1, shots: "21-facelift")
 
+        app.buttons["topic-compare"].tap()
+        playRound(wrongAt: 1, shots: "26-compare")
+
         XCTAssertTrue(app.buttons["Profi"].waitForExistence(timeout: 5))
         app.buttons["Profi"].tap()
         shot("22-learn-expert")
@@ -120,6 +123,11 @@ final class CariqUITests: XCTestCase {
         tab("Profil")
         XCTAssertTrue(app.staticTexts["Trefferquote nach Thema"].waitForExistence(timeout: 5))
         shot("23-profile-topics")
+        let all = app.descendants(matching: .any)["allAchievements"].firstMatch
+        all.scrollIntoView(in: app)
+        all.tap()
+        XCTAssertTrue(app.staticTexts["Offen"].waitForExistence(timeout: 5))
+        shot("27-achievements")
         tab("Lernen")
         let mazda = app.descendants(matching: .any)["brand-mazda"].firstMatch
         mazda.scrollIntoView(in: app)

@@ -64,7 +64,7 @@ struct LearnView: View {
                 .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
             VStack(alignment: .leading, spacing: 3) {
                 Text(topic.title(in: app.catalog)).font(.body.weight(.semibold)).foregroundStyle(Theme.text)
-                Text(topic == .engines ? "Leistung, Hubraum, Bauform und Motorcode" : "Erkenne die Modellpflege am Foto")
+                Text(topic.explanation)
                     .font(.footnote).foregroundStyle(Theme.secondary)
                 if score.answered > 0 {
                     Text("Trefferquote \((Double(score.correct) / Double(score.answered)).percent)")
@@ -146,7 +146,7 @@ struct VehicleGrid: View {
 private struct PlannedModules: View {
     private let modules = [
         ("gearshape.2", "Technik", "Turbo, Getriebe, Antrieb, Abgasanlage"),
-        ("arrow.left.and.right", "Vergleiche", "Welches Auto ist stärker, schwerer, schneller?"),
+        ("speaker.wave.2", "Motorgeräusche", "Es fehlen Aufnahmen mit klarer Lizenz"),
     ]
 
     var body: some View {

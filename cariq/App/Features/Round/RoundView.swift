@@ -82,6 +82,68 @@ private struct QuestionView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
+            if case .compare(let metric) = question.kind { duel(metric) } else { choices }
+            feedback
+        }
+        .padding(.horizontal, Theme.margin)
+        .padding(.vertical, 12)
+    }
+
+    /// Two cars, each one a button.
+    private func duel(_ metric: Question.Metric) -> some View {
+        VStack(alignment: .leading, spacing: Theme.gap) {
+            Text(question.prompt).font(.cardTitle).foregroundStyle(Theme.text)
+            ForEach(question.options) { option in
+                let isAnswer = option.id == question.answerID
+                Button { choose(option.id) } label: {
+                    PhotoView(photo: option.photo)
+                        .photoScrim()
+                        .overlay(alignment: .bottomLeading) {
+                            HStack(alignment: .lastTextBaseline) {
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(option.title).font(.headline).foregroundStyle(.white)
+                                    if let subtitle = option.subtitle {
+                                        Text(subtitle).font(.subheadline).foregroundStyle(.white.opacity(0.85))
+                                    }
+                                }
+                                Spacer()
+                                if chosen != nil, let variant = option.variant {
+                                    Text(metric.text(for: variant)).font(.cardTitle).monospacedDigit()
+                                        .foregroundStyle(isAnswer ? Theme.correct : .white)
+                                }
+                            }
+                            .multilineTextAlignment(.leading)
+                            .padding(16)
+                        }
+                        .overlay(alignment: .topTrailing) {
+                            if chosen != nil, isAnswer || option.id == chosen {
+                                Image(systemName: isAnswer ? "checkmark.circle.fill" : "xmark.circle.fill").font(.title)
+                                    .foregroundStyle(.white, isAnswer ? Theme.correct : Theme.wrong).padding(12)
+                            }
+                        }
+                        .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+                        .overlay {
+                            if chosen != nil, isAnswer || option.id == chosen {
+                                RoundedRectangle(cornerRadius: 22, style: .continuous)
+                                    .strokeBorder(isAnswer ? Theme.correct : Theme.wrong, lineWidth: 2)
+                            }
+                        }
+                        .frame(maxHeight: 250)
+                }
+                .buttonStyle(PressableStyle())
+                .disabled(chosen != nil)
+                .accessibilityElement(children: .ignore)
+                .accessibilityAddTraits(.isButton)
+                .accessibilityLabel([option.title, option.subtitle, chosen == nil ? nil : option.variant.map(metric.text)]
+                    .compactMap { $0 }.joined(separator: ", "))
+                .accessibilityIdentifier(isAnswer ? "option-right" : "option-wrong")
+            }
+            Spacer(minLength: 0)
+        }
+    }
+
+    private var choices: some View {
+        VStack(alignment: .leading, spacing: 16) {
             PhotoView(photo: question.photo)
                 // One fixed shape before and after answering, so nothing jumps and the car stays whole.
                 .aspectRatio(3 / 2, contentMode: .fit)
@@ -103,11 +165,7 @@ private struct QuestionView: View {
                 // The explanation takes space from below; on small screens keep the right answer in sight.
                 .onChange(of: chosen) { withAnimation(.snappy) { proxy.scrollTo(question.answerID, anchor: .bottom) } }
             }
-
-            feedback
         }
-        .padding(.horizontal, Theme.margin)
-        .padding(.vertical, 12)
     }
 
     private func answer(_ option: Question.Option) -> some View {
@@ -117,7 +175,7 @@ private struct QuestionView: View {
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(question.title(of: option)).font(.body.weight(.semibold)).foregroundStyle(Theme.text)
-                    if chosen != nil, let power = option.powerPS {
+                    if chosen != nil, let power = option.variant?.powertrain.powerPS {
                         Text("\(power.grouped) PS").font(.footnote).monospacedDigit().foregroundStyle(Theme.secondary)
                     } else if let subtitle = option.subtitle {
                         Text(subtitle).font(.footnote).monospacedDigit().foregroundStyle(Theme.secondary)
@@ -171,7 +229,10 @@ private struct RoundSummary: View {
                 VStack(spacing: 8) {
                     Text("\(result.correct) von \(result.total) richtig").font(.screenTitle).foregroundStyle(Theme.text)
                     if app.progress.level.number > levelBefore {
-                        Text("Du bist jetzt Level \(app.progress.level.number).").foregroundStyle(Theme.accent)
+                        Text(app.progress.level.title > Level.title(at: levelBefore)
+                             ? "Level \(app.progress.level.number), neuer Titel: \(app.progress.level.titleName)"
+                             : "Du bist jetzt Level \(app.progress.level.number).")
+                            .foregroundStyle(Theme.accent)
                     } else if result.isPerfect {
                         Text("Fehlerfrei. Dafür gibt es \(Economy.perfectRoundXP) XP extra.").foregroundStyle(Theme.accent)
                     } else {
@@ -191,6 +252,13 @@ private struct RoundSummary: View {
                         Text("Credits").font(.subheadline).foregroundStyle(Theme.secondary)
                     }
                     .card()
+                }
+
+                if !result.achievements.isEmpty {
+                    VStack(alignment: .leading, spacing: Theme.gap) {
+                        SectionHeader(title: result.achievements.count == 1 ? "Neuer Erfolg" : "Neue Erfolge")
+                        VStack(spacing: 16) { ForEach(result.achievements) { AchievementRow(item: $0, value: $0.goal) } }.card()
+                    }
                 }
 
                 if !unlocked.isEmpty {

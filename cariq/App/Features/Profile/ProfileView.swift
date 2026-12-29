@@ -13,8 +13,11 @@ struct ProfileView: View {
                     HStack(spacing: 20) {
                         LevelGauge(level: p.level)
                         VStack(alignment: .leading, spacing: 4) {
-                            Text("\(p.xp.grouped) XP").font(.figure).foregroundStyle(Theme.text)
-                            Text("insgesamt gesammelt").font(.subheadline).foregroundStyle(Theme.secondary)
+                            Text(p.level.titleName).font(.figure).foregroundStyle(Theme.text)
+                            Text("\(p.xp.grouped) XP gesammelt").font(.subheadline).foregroundStyle(Theme.secondary)
+                            if let next = p.level.nextTitle {
+                                Text(next).font(.footnote).foregroundStyle(Theme.tertiary)
+                            }
                         }
                     }
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: Theme.gap)], spacing: Theme.gap) {
@@ -23,6 +26,7 @@ struct ProfileView: View {
                         stat("Längste Serie", p.bestStreak == 1 ? "1 Tag" : "\(p.bestStreak) Tage")
                         stat("In der Garage", "\(p.unlocked.count) von \(app.catalog.vehicles.count)")
                     }
+                    achievements
                     topics
                     brands
                     VStack(spacing: 0) {
@@ -54,6 +58,25 @@ struct ProfileView: View {
         }
         .card()
         .accessibilityElement(children: .combine)
+    }
+
+    /// The three goals closest to done, the rest one tap away.
+    private var achievements: some View {
+        let open = Achievement.all.filter { app.progress.achievements[$0.id] == nil }
+            .map { (item: $0, value: $0.value(in: app.progress, catalog: app.catalog)) }
+            .sorted { Double($0.value) / Double($0.item.goal) > Double($1.value) / Double($1.item.goal) }
+        return VStack(alignment: .leading, spacing: Theme.gap) {
+            SectionHeader(title: "Erfolge", detail: "\(Achievement.all.count - open.count) von \(Achievement.all.count)")
+            VStack(spacing: 0) {
+                VStack(spacing: 16) {
+                    ForEach(open.prefix(3), id: \.item.id) { entry in AchievementRow(item: entry.item, value: entry.value) }
+                }
+                .padding(16)
+                Divider().overlay(Theme.line)
+                NavigationLink { AchievementsView() } label: { linkRow("Alle Erfolge") }.accessibilityIdentifier("allAchievements")
+            }
+            .card(padding: 0)
+        }
     }
 
     /// Appears once there is more than recognising cars to compare.

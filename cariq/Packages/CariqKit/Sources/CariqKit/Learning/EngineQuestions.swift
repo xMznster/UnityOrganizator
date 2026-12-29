@@ -14,7 +14,7 @@ struct EngineQuestions: Sendable {
         guard let photo = vehicle.heroPhoto else { return nil }
         let variants = catalog.variants(of: vehicle.id)
         if Int.random(in: 0..<4, using: &rng) == 0, let options = versions(of: vehicle, using: &rng) {
-            let answer = options.max { $0.powerPS! < $1.powerPS! }!
+            let answer = options.max { $0.variant!.powertrain.powerKW < $1.variant!.powertrain.powerKW }!
             return Question(id: index, kind: .strongest, vehicle: vehicle, photo: photo, options: options, answerID: answer.id)
         }
         for topic in Question.EngineTopic.allCases.shuffled(using: &rng) {
@@ -104,6 +104,6 @@ struct EngineQuestions: Sendable {
             }
         }
         guard chosen.count == 4 else { return nil }
-        return chosen.map { .init(id: $0.id, title: $0.badge, powerPS: $0.powertrain.powerPS) }
+        return chosen.map { .init(id: $0.id, title: $0.badge, variant: $0) }
     }
 }

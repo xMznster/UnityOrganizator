@@ -79,7 +79,7 @@ private struct ContinueCard: View {
             Spacer(minLength: 150)
             VStack(alignment: .leading, spacing: 4) {
                 Text(focus.title(in: app.catalog)).font(.screenTitle).foregroundStyle(.white)
-                Text(focus.isTopic ? "\(RoundBuilder.length) Fragen, eigene Trefferquote" : "\(RoundBuilder.length) Fotos: Welches Auto ist das?")
+                Text(focus.isTopic ? focus.explanation : "\(RoundBuilder.length) Fotos: Welches Auto ist das?")
                     .font(.subheadline).foregroundStyle(.white.opacity(0.85))
             }
             Button(app.progress.answered == 0 ? "Erste Runde starten" : "Weiterlernen") { startRound(focus) }
@@ -309,8 +309,8 @@ private struct OverviewSection: View {
     @Environment(AppModel.self) private var app
 
     var body: some View {
-        let known = app.progress.mastery.values.filter { $0.correct > 0 }.count
-        let mastered = app.progress.mastery.values.filter(\.isMastered).count
+        let known = app.progress.carMastery.values.filter { $0.correct > 0 }.count
+        let mastered = app.progress.carMastery.values.filter(\.isMastered).count
         let total = app.catalog.vehicles.count
         VStack(alignment: .leading, spacing: Theme.gap) {
             SectionHeader(title: "Dein Stand")

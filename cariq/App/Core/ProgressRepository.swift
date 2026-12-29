@@ -35,6 +35,15 @@ import SwiftData
     init(vehicleID: String) { self.vehicleID = vehicleID }
 }
 
+@Model final class AchievementRecord {
+    @Attribute(.unique) var id: String
+    var reachedAt: Date
+    init(id: String, reachedAt: Date) {
+        self.id = id
+        self.reachedAt = reachedAt
+    }
+}
+
 @Model final class DayRecord {
     @Attribute(.unique) var day: Int
     /// `DayStats` as JSON.
@@ -50,11 +59,12 @@ import SwiftData
     private var player: PlayerRecord?
     private var mastery: [String: MasteryRecord] = [:]
     private var days: [Int: DayRecord] = [:]
+    private var achievements: [String: AchievementRecord] = [:]
     private var saved = PlayerProgress()
 
     init(inMemory: Bool = false) throws {
         let configuration = ModelConfiguration(isStoredInMemoryOnly: inMemory)
-        let container = try ModelContainer(for: PlayerRecord.self, MasteryRecord.self, DayRecord.self,
+        let container = try ModelContainer(for: PlayerRecord.self, MasteryRecord.self, DayRecord.self, AchievementRecord.self,
                                            configurations: configuration)
         context = ModelContext(container)
         context.autosaveEnabled = false
@@ -82,6 +92,10 @@ import SwiftData
             item.box = record.box
             p.mastery[record.vehicleID] = item
             if let date = record.unlockedAt { p.unlocked[record.vehicleID] = date }
+        }
+        for record in try context.fetch(FetchDescriptor<AchievementRecord>()) {
+            achievements[record.id] = record
+            p.achievements[record.id] = record.reachedAt
         }
         for record in try context.fetch(FetchDescriptor<DayRecord>()) {
             days[record.day] = record
@@ -136,6 +150,15 @@ import SwiftData
         for (number, record) in days where p.days[Day(number: number)] == nil {
             context.delete(record)
             days[number] = nil
+        }
+        for (id, date) in p.achievements where achievements[id] == nil {
+            let record = AchievementRecord(id: id, reachedAt: date)
+            context.insert(record)
+            achievements[id] = record
+        }
+        for (id, record) in achievements where p.achievements[id] == nil {
+            context.delete(record)
+            achievements[id] = nil
         }
         try context.save()
         saved = p

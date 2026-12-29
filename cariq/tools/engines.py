@@ -415,6 +415,8 @@ def variants(v):
                 p["start"], p["end"] = max(p["start"], v["start"]), v["end"] if p["end"] is None else min(p["end"], last)
             p["verified"] = confirmed(p, rows)
             # The same engine listed again for a later year or another body is one variant.
+            if re.fullmatch(r"Mk ?\d", p["badge"]) and p["start"]:
+                p["badge"] = f"Modell {p['start']}"  # "Mk2" means nothing to a reader, the year does
             q = merged.setdefault((p["badge"], p["fuel"], p["kw"], p["cc"]), p)
             if q is p:
                 continue

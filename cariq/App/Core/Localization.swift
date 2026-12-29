@@ -83,6 +83,7 @@ extension Focus {
         case .mixed: "Alle Marken"
         case .review: "Wiederholen"
         case .engines: "Motor-Experte"
+        case .compare: "Vergleiche"
         case .facelift: "Facelift oder nicht?"
         case .manufacturer(let id): catalog.manufacturer(id)?.name ?? id
         }
@@ -102,7 +103,7 @@ extension Difficulty {
         switch self {
         case .beginner: "Neue Autos zuerst nach Marke. Die Antworten unterscheiden sich deutlich."
         case .advanced: "Neue Autos zuerst nach Marke. Danach stehen die nächsten Verwandten zur Wahl."
-        case .expert: "Immer die genaue Baureihe, ohne Baujahre. Motor- und Facelift-Fragen mischen sich dazu, 50 % mehr XP."
+        case .expert: "Immer die genaue Baureihe, ohne Baujahre. Die anderen Themen mischen sich dazu, 50 % mehr XP."
         }
     }
 }
@@ -160,7 +161,7 @@ extension Question {
     /// The car, where the question is not about recognising it.
     var context: String? {
         switch kind {
-        case .manufacturer, .generation: nil
+        case .manufacturer, .generation, .compare: nil
         case .facelift, .strongest: vehicle.fullName
         case .engine(_, let variant):
             vehicle.fullName.contains(variant.badge) ? vehicle.fullName : "\(vehicle.fullName), \(variant.badge)"
@@ -173,6 +174,7 @@ extension Question {
         case .generation: "Welches Auto ist das?"
         case .facelift: "Vor oder nach dem Facelift?"
         case .strongest: "Welche Version hat am meisten PS?"
+        case .compare(let metric): metric.prompt
         case .engine(.power, _): "Wie viel PS hat diese Version?"
         case .engine(.displacement, _): "Wie viel Hubraum hat der Motor?"
         case .engine(.code, _): "Welcher Motorcode passt?"
@@ -182,7 +184,7 @@ extension Question {
 
     func title(of option: Option) -> String {
         switch kind {
-        case .manufacturer, .generation, .strongest, .engine(.code, _): option.title
+        case .manufacturer, .generation, .strongest, .compare, .engine(.code, _): option.title
         case .facelift: option.id == Self.afterFacelift ? "Nach dem Facelift" : "Vor dem Facelift"
         case .engine(.power, _): (Int(option.title)?.grouped ?? option.title) + " PS"
         case .engine(.displacement, _): (Int(option.title)?.grouped ?? option.title) + " cm³"
@@ -194,7 +196,7 @@ extension Question {
     func explanation(correct: Bool) -> String? {
         switch kind {
         case .manufacturer: correct ? "\(vehicle.fullName), \(vehicle.years)" : nil
-        case .generation, .strongest: nil
+        case .generation, .strongest, .compare: nil
         case .facelift: vehicle.generation.faceliftYear.map { "Das Facelift kam \($0)." }
         case .engine(_, let variant): variant.summary
         }
@@ -204,6 +206,87 @@ extension Question {
         if correct { return "Richtig, +\(xp) XP" }
         if kind.isRecognition { return "Das ist der \(vehicle.fullName), \(vehicle.years)." }
         return "Richtig wäre: \(options.first { $0.id == answerID }.map(title) ?? "")"
+    }
+}
+
+extension Focus {
+    /// One line on what a topic is about; empty for rounds about recognising cars.
+    var explanation: String {
+        switch self {
+        case .engines: "Leistung, Hubraum, Bauform und Motorcode"
+        case .compare: "Zwei Autos: Welches ist stärker oder schneller?"
+        case .facelift: "Erkenne die Modellpflege am Foto"
+        case .mixed, .manufacturer, .review: ""
+        }
+    }
+
+    var symbol: String {
+        switch self {
+        case .engines: "engine.combustion"
+        case .compare: "arrow.left.and.right"
+        case .facelift: "arrow.triangle.2.circlepath"
+        case .mixed, .manufacturer, .review: "car.side"
+        }
+    }
+}
+
+extension Level {
+    private static let titles = ["Fahrschüler", "Autofan", "Schrauber", "Gutachter", "Werksfahrer", "Testpilot", "Chefingenieur", "Legende"]
+    var titleName: String { Self.titles[title] }
+    var nextTitle: String? { nextTitleLevel.map { "\(Self.titles[title + 1]) ab Level \($0)" } }
+}
+
+extension Achievement {
+    var title: String {
+        switch kind {
+        case .recognisedCars: "\(goal) Autos erkannt"
+        case .garage: goal == 1 ? "Erstes Auto in der Garage" : "\(goal) Autos in der Garage"
+        case .legends: goal == 1 ? "Eine Legende in der Garage" : "\(goal) Legenden in der Garage"
+        case .completeBrands: goal == 1 ? "Eine Marke komplett erkannt" : "\(goal) Marken komplett erkannt"
+        case .correctAnswers: "\(goal.grouped) richtige Antworten"
+        case .perfectRounds: goal == 1 ? "Erste fehlerfreie Runde" : "\(goal) fehlerfreie Runden"
+        case .streak: "\(goal) Tage in Folge gelernt"
+        case .topic(.engines): "\(goal) Motorfragen richtig"
+        case .topic(.compare): "\(goal) Vergleiche richtig"
+        case .topic(.facelift): "\(goal) Facelifts richtig"
+        case .topic: "\(goal) Fragen richtig"
+        }
+    }
+
+    var symbol: String {
+        switch kind {
+        case .recognisedCars: "eye"
+        case .garage: "door.garage.closed"
+        case .legends: "crown"
+        case .completeBrands: "checkmark.seal"
+        case .correctAnswers: "scope"
+        case .perfectRounds: "seal"
+        case .streak: "flame"
+        case .topic(let focus): focus.symbol
+        }
+    }
+}
+
+extension Question.Metric {
+    var prompt: String {
+        switch self {
+        case .power: "Welches hat mehr PS?"
+        case .torque: "Welches hat mehr Drehmoment?"
+        case .displacement: "Welches hat mehr Hubraum?"
+        case .sprint: "Welches ist schneller auf 100?"
+        case .topSpeed: "Welches fährt schneller?"
+        }
+    }
+
+    func text(for variant: EngineVariant) -> String {
+        guard let value = value(of: variant) else { return "–" }
+        return switch self {
+        case .power: "\(Int(value).grouped) PS"
+        case .torque: "\(Int(value).grouped) Nm"
+        case .displacement: "\(Int(value).grouped) cm³"
+        case .sprint: "\(value.oneDecimal) s"
+        case .topSpeed: "\(Int(value)) km/h"
+        }
     }
 }
 
@@ -241,7 +324,7 @@ extension DailyChallenge {
         case .correctAnswers: "scope"
         case .perfectRound: "seal"
         case .manufacturerRound: "flag.checkered"
-        case .topicRound(let focus): focus == .engines ? "engine.combustion" : "arrow.triangle.2.circlepath"
+        case .topicRound(let focus): focus.symbol
         }
     }
 }

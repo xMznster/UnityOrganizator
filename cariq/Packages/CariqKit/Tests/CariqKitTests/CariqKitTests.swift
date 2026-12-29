@@ -309,9 +309,9 @@ private func shipped() throws -> Catalog {
                 switch q.kind {
                 case .strongest:
                     kinds.insert("strongest")
-                    #expect(q.options.first { $0.id == q.answerID }!.powerPS == q.options.compactMap(\.powerPS).max(), "\(vehicle.id)")
+                    #expect(q.options.first { $0.id == q.answerID }!.variant!.powertrain.powerPS == q.options.map(\.variant!.powertrain.powerPS).max(), "\(vehicle.id)")
                     for option in q.options {
-                        #expect(Set(variants.filter { $0.badge == option.title }.map(\.powertrain.powerPS)) == [option.powerPS!], "\(vehicle.id)")
+                        #expect(Set(variants.filter { $0.badge == option.title }.map(\.powertrain.powerPS)) == [option.variant!.powertrain.powerPS], "\(vehicle.id)")
                     }
                 case .engine(let topic, let variant):
                     kinds.insert("\(topic)")
@@ -389,6 +389,65 @@ private func shipped() throws -> Catalog {
                 #expect(other.manufacturer.id == "bmw" && other.model.id != q.vehicle.model.id)
             }
         }
+    }
+
+    @Test func comparisonsHaveOneWinner() throws {
+        let catalog = try shipped()
+        let pool = RoundBuilder(catalog: catalog).pool(for: .compare, progress: PlayerProgress(), day: today)
+        #expect(pool.count > 110)
+        var metrics: Set<Question.Metric> = []
+        for (n, vehicle) in pool.enumerated() {
+            for (k, difficulty) in Difficulty.allCases.enumerated() {
+                for seed in 0..<2 {
+                    var rng = SeededGenerator(seed: UInt64(n * 100 + k * 10 + seed))
+                    guard let q = CompareQuestions(catalog: catalog).question(0, about: vehicle, difficulty: difficulty, using: &rng),
+                          case .compare(let metric) = q.kind else {
+                        Issue.record("no comparison for \(vehicle.id), \(difficulty)")
+                        continue
+                    }
+                    metrics.insert(metric)
+                    #expect(q.options.count == 2 && q.options.allSatisfy { $0.photo != nil })
+                    let right = q.options.first { $0.id == q.answerID }!.variant!, wrong = q.options.first { $0.id != q.answerID }!.variant!
+                    #expect(right.powertrain.generationID != wrong.powertrain.generationID)
+                    let a = metric.value(of: right)!, b = metric.value(of: wrong)!
+                    #expect(metric == .sprint ? a < b : a > b, "\(right.id) \(a) against \(wrong.id) \(b)")
+                    #expect(max(a, b) / min(a, b) >= 1.02)
+                    for v in [right, wrong] {
+                        let same = catalog.variants(of: v.powertrain.generationID).filter { $0.badge == v.badge }
+                        #expect(same.allSatisfy { metric.value(of: $0) == metric.value(of: v) }, "\(v.id) is ambiguous")
+                    }
+                }
+            }
+        }
+        #expect(metrics.count == Question.Metric.allCases.count)
+    }
+
+    @Test func achievementsPayOnce() throws {
+        let catalog = try shipped()
+        #expect(Set(Achievement.all.map(\.id)).count == Achievement.all.count)
+        var p = PlayerProgress()
+        #expect(p.collectAchievements(catalog: catalog, at: Date()).isEmpty)
+        for _ in 0..<3 { _ = play(&p, catalog, .engines) }
+        let before = p.credits
+        let first = p.collectAchievements(catalog: catalog, at: Date())
+        #expect(Set(first.map(\.id)) == ["perfect-1", "engines-20"], "24 engine answers are not 24 recognised cars")
+        #expect(p.credits == before + first.reduce(0) { $0 + $1.credits })
+        #expect(p.collectAchievements(catalog: catalog, at: Date()).isEmpty)
+        // Everything is reachable with the cars there are.
+        for car in catalog.vehicles {
+            p.mastery[car.id] = Mastery(due: today)
+            p.mastery[car.id]!.record(correct: true, on: today)
+            p.unlocked[car.id] = Date()
+        }
+        for item in Achievement.all where [.recognisedCars, .garage, .legends, .completeBrands].contains(item.kind) {
+            #expect(item.value(in: p, catalog: catalog) >= item.goal, "\(item.id)")
+        }
+    }
+
+    @Test func titles() {
+        #expect(Level(xp: 0).title == 0 && Level(xp: 0).nextTitleLevel == 3)
+        #expect(Level(xp: 250).title == 1)
+        #expect(Level(xp: 10_000_000).nextTitleLevel == nil)
     }
 
     /// Days saved by the first version of the app have no topic counter.
