@@ -56,6 +56,12 @@ subaru-impreza-wrx-sti-gd|WRX STI|EJ207|1994|B4|petrol|turbo|206|394|all||
 subaru-impreza-wrx-sti-gd|WRX STI|EJ257|2457|B4|petrol|turbo|224|407|all||
 subaru-impreza-wrx-sti-gd|WRX STI|EJ257|2457|B4|petrol|turbo|206|392|all||
 mitsubishi-lancer-evolution-x|Evolution X|4B11T|1998|R4|petrol|turbo|217|366|all||
+ford-mustang-i|170 cu in||2786|R6|petrol|naturallyAspirated|78|212|rear|1964|1964
+ford-mustang-i|200 cu in||3277|R6|petrol|naturallyAspirated|89|258|rear|1965|1966
+ford-mustang-i|260 V8||4261|V8|petrol|naturallyAspirated|122|350|rear|1964|1964
+ford-mustang-i|289 V8 2V||4736|V8|petrol|naturallyAspirated|149|382|rear|1965|1966
+ford-mustang-i|289 V8 4V||4736|V8|petrol|naturallyAspirated|168|414|rear|1965|1966
+ford-mustang-i|289 V8 HiPo||4736|V8|petrol|naturallyAspirated|202|423|rear|1964|1966
 ford-mustang-vi|2.3 EcoBoost||2261|R4|petrol|turbo|231|434|rear||
 ford-mustang-vi|GT 5.0 V8||4951|V8|petrol|naturallyAspirated|324|542|rear||
 ford-mustang-vi|GT 5.0 V8||4951|V8|petrol|naturallyAspirated|343|570|rear||
@@ -80,7 +86,7 @@ volkswagen-kafer-typ-1|1300||1285|B4|petrol|naturallyAspirated|29|87|rear||
 volkswagen-kafer-typ-1|1500||1493|B4|petrol|naturallyAspirated|32|100|rear||
 volkswagen-kafer-typ-1|1302 S / 1303 S||1584|B4|petrol|naturallyAspirated|37|106|rear||
 """
-HAND_ARTICLES = {"volkswagen-kafer-typ-1": "VW Käfer", "nissan-skyline-gt-r-r34": "Nissan Skyline", "mitsubishi-lancer-evolution-x": "Mitsubishi Lancer",
+HAND_ARTICLES = {"ford-mustang-i": "Ford Mustang", "volkswagen-kafer-typ-1": "VW Käfer", "nissan-skyline-gt-r-r34": "Nissan Skyline", "mitsubishi-lancer-evolution-x": "Mitsubishi Lancer",
                  "ford-mustang-vi": "Ford Mustang", "ford-focus-rs-iii": "Ford Focus", "lancia-delta-integrale-831": "Lancia Delta",
                  "audi-rs-6-c8": "Audi RS6", "subaru-impreza-wrx-sti-gd": "Subaru Impreza"}
 
