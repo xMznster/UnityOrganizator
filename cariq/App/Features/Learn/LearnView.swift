@@ -77,8 +77,11 @@ struct LearnView: View {
                     Button { startRound(topic) } label: { row(topic) }
                         .buttonStyle(PressableStyle())
                         .accessibilityIdentifier("topic-\(topic.storageKey)")
-                    if topic != Focus.topics.last { Divider().overlay(Theme.line).padding(.leading, 116) }
+                    Divider().overlay(Theme.line).padding(.leading, 116)
                 }
+                Button { startRound(.endless) } label: { row(.endless) }
+                    .buttonStyle(PressableStyle())
+                    .accessibilityIdentifier("topic-endless")
             }
             .card(padding: 0)
         }
@@ -94,7 +97,11 @@ struct LearnView: View {
                 Text(topic.title(in: app.catalog)).font(.body.weight(.semibold)).foregroundStyle(Theme.text)
                 Text(topic.explanation)
                     .font(.footnote).foregroundStyle(Theme.secondary)
-                if score.answered > 0 {
+                if topic == .endless {
+                    if app.progress.bestEndless > 0 {
+                        Text("Rekord: \(app.progress.bestEndless) richtig").font(.footnote).foregroundStyle(Theme.accent)
+                    }
+                } else if score.answered > 0 {
                     Text("Trefferquote \((Double(score.correct) / Double(score.answered)).percent)")
                         .font(.footnote).foregroundStyle(Theme.accent)
                 }

@@ -87,6 +87,7 @@ extension Focus {
         case .technology: "Technik-Quiz"
         case .lesson(let id): catalog.lesson(id)?.title ?? id
         case .job(let job): job.title
+        case .endless: "Endlos"
         case .facelift: "Facelift oder nicht?"
         case .manufacturer(let id): catalog.manufacturer(id)?.name ?? id
         }
@@ -225,6 +226,7 @@ extension Focus {
         case .technology: "Turbo, Getriebe, Antrieb, Abgas und mehr"
         case .lesson: "Fragen zu dieser Lektion"
         case .job(let job): job.area.topics
+        case .endless: "Fragen aus allem, bis \(Economy.endlessLives) Antworten falsch sind"
         case .mixed, .manufacturer, .review: ""
         }
     }
@@ -236,6 +238,7 @@ extension Focus {
         case .facelift: "arrow.triangle.2.circlepath"
         case .technology, .lesson: "gearshape.2"
         case .job: "wrench.and.screwdriver"
+        case .endless: "infinity"
         case .mixed, .manufacturer, .review: "car.side"
         }
     }
@@ -323,6 +326,7 @@ extension Achievement {
         case .topic(.facelift): "\(goal) Facelifts richtig"
         case .topic: "\(goal) Fragen richtig"
         case .jobs: goal == 1 ? "Erster Auftrag erledigt" : "\(goal) Aufträge erledigt"
+        case .endless: "\(goal) richtig im Endlos-Modus"
         case .workshopLevels: "Werkstatt mit \(goal) Ausbaustufen"
         case .lessons: goal == 1 ? "Erste Lektion geschafft" : "\(goal) Lektionen geschafft"
         }
@@ -340,6 +344,7 @@ extension Achievement {
         case .topic(let focus): focus.symbol
         case .lessons: "book"
         case .jobs: "key"
+        case .endless: "infinity"
         case .workshopLevels: "wrench.and.screwdriver"
         }
     }
@@ -375,6 +380,37 @@ extension Recommendation.Reason {
         case .weak(let accuracy): "Trefferquote \(accuracy.percent)"
         case .untouched: "Noch nicht begonnen"
         case .almostDone(let missing): missing == 1 ? "Noch 1 Auto fehlt" : "Noch \(missing) Autos fehlen"
+        }
+    }
+}
+
+extension WeeklyMission {
+    var title: String {
+        switch kind {
+        case .correctAnswers: "\(goal) Fragen richtig beantworten"
+        case .learningDays: "An \(goal) Tagen lernen"
+        case .topicRounds: "\(goal) Runden zu Technik, Motoren, Vergleichen oder Facelifts"
+        case .jobs: "\(goal) Aufträge in der Werkstatt erledigen"
+        case .perfectRounds: "\(goal) Runden ohne Fehler"
+        }
+    }
+
+    var symbol: String {
+        switch kind {
+        case .correctAnswers: "scope"
+        case .learningDays: "calendar"
+        case .topicRounds: "gearshape.2"
+        case .jobs: "key"
+        case .perfectRounds: "seal"
+        }
+    }
+
+    /// What the play button starts.
+    func focus(in workshop: Workshop) -> Focus {
+        switch kind {
+        case .correctAnswers, .learningDays, .perfectRounds: .mixed
+        case .topicRounds: .technology
+        case .jobs: workshop.jobs.first.map(Focus.job) ?? .mixed
         }
     }
 }

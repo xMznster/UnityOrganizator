@@ -54,7 +54,7 @@ public struct LearningPlanner: Sendable {
         case .review: return .mixed
         // A finished lesson leads on to all of them.
         case .lesson: return .technology
-        case .job: return .mixed
+        case .job, .endless: return .mixed
         default: return focus
         }
     }

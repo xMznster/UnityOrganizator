@@ -36,6 +36,8 @@ public struct DayStats: Codable, Hashable, Sendable {
     public var claimedChallenges: Set<String> = []
     /// Finished engine and facelift rounds. Optional because stored days from the first version do not have it.
     public var topicRounds: [String: Int]?
+    /// Paid workshop jobs, optional for the same reason.
+    public var jobs: Int?
 
     public init() {}
 }
@@ -59,6 +61,8 @@ public struct PlayerProgress: Codable, Hashable, Sendable {
     public var achievements: [String: Date] = [:]
     public var days: [Day: DayStats] = [:]
     public var workshop = Workshop()
+    /// Most right answers in one endless round.
+    public var bestEndless = 0
 
     public init() {}
 

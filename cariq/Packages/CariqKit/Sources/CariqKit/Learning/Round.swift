@@ -100,6 +100,8 @@ public enum Focus: Hashable, Sendable {
     case lesson(String)
     /// A customer job in the workshop.
     case job(Workshop.Job)
+    /// Everything, ever harder, until `Economy.endlessLives` answers were wrong.
+    case endless
 
     public var storageKey: String {
         switch self {
@@ -111,6 +113,7 @@ public enum Focus: Hashable, Sendable {
         case .technology: "technology"
         case .lesson(let id): "lesson:\(id)"
         case .job: "job"
+        case .endless: "endless"
         case .manufacturer(let id): "maker:\(id)"
         }
     }
@@ -123,6 +126,7 @@ public enum Focus: Hashable, Sendable {
         case "engines": self = .engines
         case "compare": self = .compare
         case "technology": self = .technology
+        case "endless": self = .endless
         case let key where key.hasPrefix("lesson:"): self = .lesson(String(key.dropFirst(7)))
         case let key where key.hasPrefix("maker:"): self = .manufacturer(String(key.dropFirst(6)))
         default: return nil
@@ -133,7 +137,7 @@ public enum Focus: Hashable, Sendable {
     public static let topics: [Focus] = [.technology, .engines, .compare, .facelift]
     public var isTopic: Bool {
         switch self {
-        case .mixed, .manufacturer, .review, .job: false
+        case .mixed, .manufacturer, .review, .job, .endless: false
         case .facelift, .engines, .compare, .technology, .lesson: true
         }
     }
@@ -141,7 +145,7 @@ public enum Focus: Hashable, Sendable {
     /// Start of every mastery key that belongs to this topic.
     var keyPrefix: String {
         switch self {
-        case .mixed, .manufacturer, .review, .job: ""
+        case .mixed, .manufacturer, .review, .job, .endless: ""
         case .lesson(let id): "technology/\(id)/"
         case .facelift, .engines, .compare, .technology: storageKey + "/"
         }
@@ -172,6 +176,7 @@ public struct RoundBuilder: Sendable {
         switch focus {
         case .technology: return lessonRound(catalog.lessons, progress: progress, day: day, using: &rng)
         case .lesson(let id): return lessonRound(catalog.lesson(id).map { [$0] } ?? [], progress: progress, day: day, using: &rng)
+        case .endless: return endless(batch: 0, progress: progress, day: day, using: &rng)
         case .job(let job): return jobRound(job, progress: progress, day: day, using: &rng)
         default: break
         }
@@ -214,6 +219,20 @@ public struct RoundBuilder: Sendable {
             return Question(id: index, kind: .lesson(pick.lesson, item: pick.item), vehicle: nil, photo: pick.lesson.photo,
                             options: options, answerID: item.answer, difficulty: progress.difficulty)
         }
+    }
+
+    /// The next questions of an endless round. The first batch is easy, from the third on it is expert level.
+    public func endless(batch: Int, progress: PlayerProgress, day: Day, using rng: inout some RandomNumberGenerator) -> [Question] {
+        var player = progress
+        player.difficulty = Difficulty.allCases[min(batch, Difficulty.allCases.count - 1)]
+        var sources = ([.mixed] + Focus.topics).map { build($0, progress: player, day: day, using: &rng) }
+        var result: [Question] = []
+        // Cars first and most often, one question from each topic in between.
+        for turn in 0..<Self.length * sources.count where result.count < Self.length {
+            let source = turn.isMultiple(of: 2) ? 0 : 1 + (turn / 2 + batch) % (sources.count - 1)
+            if !sources[source].isEmpty { result.append(sources[source].removeFirst()) }
+        }
+        return result.enumerated().map { $1.numbered(batch * Self.length + $0, difficulty: player.difficulty) }
     }
 
     /// Questions that fit the work: exhaust jobs ask about exhausts, the dyno about power.
@@ -278,7 +297,7 @@ public struct RoundBuilder: Sendable {
 
     func pool(for focus: Focus, progress: PlayerProgress, day: Day) -> [Vehicle] {
         let cars: [Vehicle] = switch focus {
-        case .mixed: catalog.vehicles
+        case .mixed, .endless: catalog.vehicles
         case .manufacturer(let id): catalog.vehicles(of: id)
         case .review: dueVehicles(progress, on: day)
         case .technology, .lesson, .job: []
@@ -387,6 +406,9 @@ public struct RoundResult: Hashable, Sendable {
     public var achievements: [Achievement] = []
     /// What the customer paid, included in the credits above. `nil` when the round was not a job.
     public var jobPay: Int?
+    /// The best endless round so far, this one included. `nil` in all other rounds.
+    public var endlessRecord: Int?
+    public var isNewRecord = false
     public var isPerfect: Bool { total > 0 && correct == total }
 
     public init() {}
@@ -431,7 +453,11 @@ extension PlayerProgress {
         stats.rounds += 1
         if case .manufacturer(let id) = focus { stats.manufacturerRounds[id, default: 0] += 1 }
         if focus.isTopic { stats.topicRounds = (stats.topicRounds ?? [:]).merging([focus.storageKey: 1], uniquingKeysWith: +) }
-        if result.isPerfect {
+        if focus == .endless {
+            result.isNewRecord = result.correct > bestEndless
+            bestEndless = max(bestEndless, result.correct)
+            result.endlessRecord = bestEndless
+        } else if result.isPerfect {
             stats.perfectRounds += 1
             stats.xp += Economy.perfectRoundXP
             xp += Economy.perfectRoundXP
@@ -439,14 +465,15 @@ extension PlayerProgress {
             result.xp += Economy.perfectRoundXP
             result.credits += Economy.perfectRoundCredits
         }
-        days[day] = stats
         if case .job(let job) = focus {
-            let pay = finish(job, result: result)
-            result.jobPay = pay
-            result.credits += pay
+            let paid = finish(job, result: result)
+            if paid > 0 { stats.jobs = (stats.jobs ?? 0) + 1 }
+            result.jobPay = paid
+            result.credits += paid
         } else {
             lastFocus = focus.storageKey
         }
+        days[day] = stats
     }
 
     private mutating func touchStreak(on day: Day) {

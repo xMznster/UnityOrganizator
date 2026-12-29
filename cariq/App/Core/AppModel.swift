@@ -43,6 +43,7 @@ final class AppModel {
 
     var planner: LearningPlanner { LearningPlanner(catalog: catalog) }
     var challenges: [DailyChallenge] { DailyChallenge.forDay(today, catalog: catalog) }
+    var missions: [WeeklyMission] { WeeklyMission.forWeek(of: today) }
     var todayStats: DayStats { progress.days[today] ?? DayStats() }
     var unlockedVehicles: [Vehicle] { progress.unlockedNewestFirst().compactMap(catalog.vehicle) }
 
@@ -59,10 +60,20 @@ final class AppModel {
         save()
     }
 
+    func claim(_ mission: WeeklyMission) {
+        guard progress.claim(mission, on: today) else { return }
+        save()
+    }
+
     func makeRound(_ focus: Focus) -> [Question] {
         refreshDay()
         var rng = SystemRandomNumberGenerator()
         return RoundBuilder(catalog: catalog).build(focus, progress: progress, day: today, using: &rng)
+    }
+
+    func makeEndlessBatch(_ batch: Int) -> [Question] {
+        var rng = SystemRandomNumberGenerator()
+        return RoundBuilder(catalog: catalog).endless(batch: batch, progress: progress, day: today, using: &rng)
     }
 
     func answer(_ question: Question, optionID: String, result: inout RoundResult) -> Bool {

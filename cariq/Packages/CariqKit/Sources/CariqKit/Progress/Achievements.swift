@@ -8,6 +8,7 @@ public struct Achievement: Identifiable, Hashable, Sendable {
         case topic(Focus)
         case lessons
         case jobs, workshopLevels
+        case endless
 
         var key: String {
             switch self {
@@ -22,6 +23,7 @@ public struct Achievement: Identifiable, Hashable, Sendable {
             case .lessons: "lessons"
             case .jobs: "jobs"
             case .workshopLevels: "workshop"
+            case .endless: "endless"
             }
         }
     }
@@ -42,6 +44,7 @@ public struct Achievement: Identifiable, Hashable, Sendable {
         (.perfectRounds, [1, 10, 50]),
         (.streak, [3, 7, 30]),
         (.lessons, [1, 10, 20]),
+        (.endless, [15, 40, 80]),
         (.jobs, [1, 25, 150]),
         (.workshopLevels, [5, 20, 35]),
         (.topic(.engines), [20, 150]),
@@ -59,7 +62,8 @@ public struct Achievement: Identifiable, Hashable, Sendable {
         case .legends: player.unlocked.keys.filter { [.legendary, .mythic].contains(catalog.vehicle($0)?.generation.rarity) }.count
         case .completeBrands:
             catalog.manufacturers.map { LearningPlanner(catalog: catalog).progress(of: $0, in: player) }
-                .filter { $0.total > 0 && $0.recognised == $0.total }.count
+                // Brands with a single car would be a gift.
+                .filter { $0.total > 1 && $0.recognised == $0.total }.count
         case .correctAnswers: player.correct
         case .perfectRounds: player.days.values.reduce(0) { $0 + $1.perfectRounds }
         case .streak: player.bestStreak
@@ -67,6 +71,7 @@ public struct Achievement: Identifiable, Hashable, Sendable {
         case .lessons: catalog.lessons.filter { $0.isComplete(for: player) }.count
         case .jobs: player.workshop.finishedJobs
         case .workshopLevels: player.workshop.totalLevel
+        case .endless: player.bestEndless
         }
     }
 }

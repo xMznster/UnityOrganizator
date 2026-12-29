@@ -35,17 +35,33 @@ struct RoundView: View {
 
     private var bar: some View {
         HStack(spacing: 14) {
-            Button { dismiss() } label: {
+            // Stopping an endless round early still counts what was reached.
+            Button { if focus == .endless, result.total > 0 { end() } else { dismiss() } } label: {
                 Image(systemName: "xmark").font(.headline).foregroundStyle(Theme.secondary).frame(width: 44, height: 44)
             }
             .accessibilityLabel("Runde beenden")
-            ProgressTrack(fraction: Double(index + (chosen == nil ? 0 : 1)) / Double(questions.count))
-            Text("\(index + 1)/\(questions.count)").font(.subheadline.weight(.semibold)).monospacedDigit()
-                .foregroundStyle(Theme.secondary)
+            if focus == .endless {
+                HStack(spacing: 6) {
+                    ForEach(0..<Economy.endlessLives, id: \.self) { life in
+                        Image(systemName: life < lives ? "heart.fill" : "heart").foregroundStyle(life < lives ? Theme.wrong : Theme.tertiary)
+                    }
+                }
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel("Noch \(lives) Fehler erlaubt")
+                Spacer()
+                Text("\(result.correct) richtig").font(.subheadline.weight(.semibold)).monospacedDigit()
+                    .foregroundStyle(Theme.secondary)
+            } else {
+                ProgressTrack(fraction: Double(index + (chosen == nil ? 0 : 1)) / Double(questions.count))
+                Text("\(index + 1)/\(questions.count)").font(.subheadline.weight(.semibold)).monospacedDigit()
+                    .foregroundStyle(Theme.secondary)
+            }
         }
         .padding(.leading, 8)
         .padding(.trailing, Theme.margin)
     }
+
+    private var lives: Int { max(0, Economy.endlessLives - (result.total - result.correct)) }
 
     private func start() {
         levelBefore = app.progress.level.number
@@ -64,13 +80,21 @@ struct RoundView: View {
     }
 
     private func next() {
+        if focus == .endless {
+            if lives == 0 { return end() }
+            if index + 1 == questions.count { questions += app.makeEndlessBatch(questions.count / RoundBuilder.length) }
+        }
         if index + 1 < questions.count {
             chosen = nil
             withAnimation(.snappy) { index += 1 }
         } else {
-            app.finish(focus, result: &result)
-            withAnimation(.smooth) { isFinished = true }
+            end()
         }
+    }
+
+    private func end() {
+        app.finish(focus, result: &result)
+        withAnimation(.smooth) { isFinished = true }
     }
 }
 
@@ -228,20 +252,24 @@ private struct RoundSummary: View {
             VStack(spacing: 28) {
                 LevelGauge(level: app.progress.level, size: 168).padding(.top, 36)
                 VStack(spacing: 8) {
-                    Text("\(result.correct) von \(result.total) richtig").font(.screenTitle).foregroundStyle(Theme.text)
+                    Text(focus == .endless ? "\(result.correct) richtig" : "\(result.correct) von \(result.total) richtig").font(.screenTitle).foregroundStyle(Theme.text)
                     if let pay = result.jobPay {
                         Text(pay > 0 ? "Auftrag erledigt. Der Kunde zahlt \(pay.grouped) Credits."
                              : "Zu viele Fehler, der Kunde zahlt nicht. Der nächste wartet schon.")
                             .foregroundStyle(pay > 0 ? Theme.accent : Theme.secondary)
+                    }
+                    if let record = result.endlessRecord {
+                        Text(result.isNewRecord ? "Das ist dein neuer Rekord." : "Dein Rekord liegt bei \(record).")
+                            .foregroundStyle(result.isNewRecord ? Theme.accent : Theme.secondary)
                     }
                     if app.progress.level.number > levelBefore {
                         Text(app.progress.level.title > Level.title(at: levelBefore)
                              ? "Level \(app.progress.level.number), neuer Titel: \(app.progress.level.titleName)"
                              : "Du bist jetzt Level \(app.progress.level.number).")
                             .foregroundStyle(Theme.accent)
-                    } else if result.isPerfect {
+                    } else if result.isPerfect, focus != .endless {
                         Text("Fehlerfrei. Dafür gibt es \(Economy.perfectRoundXP) XP extra.").foregroundStyle(Theme.accent)
-                    } else if result.jobPay == nil {
+                    } else if result.jobPay == nil, focus != .endless {
                         Text("Was falsch war, kommt bald wieder dran.").foregroundStyle(Theme.secondary)
                     }
                 }

@@ -13,6 +13,7 @@ struct HomeView: View {
                     ContinueCard()
                     DailyRewardCard()
                     ChallengeSection()
+                    MissionSection()
                     RecommendationShelf()
                     UnlockedShelf(openGarage: openGarage)
                     WeekSection()
@@ -145,7 +146,7 @@ private struct ChallengeSection: View {
         let stats = app.todayStats
         let challenges = app.challenges
         VStack(alignment: .leading, spacing: Theme.gap) {
-            SectionHeader(title: "Heute", detail: "\(stats.claimedChallenges.count) von \(challenges.count)")
+            SectionHeader(title: "Heute", detail: "\(challenges.filter { stats.claimedChallenges.contains($0.id) }.count) von \(challenges.count)")
             VStack(spacing: 0) {
                 ForEach(challenges) { challenge in
                     row(challenge, stats: stats)
@@ -157,34 +158,74 @@ private struct ChallengeSection: View {
     }
 
     private func row(_ challenge: DailyChallenge, stats: DayStats) -> some View {
-        let value = challenge.progress(in: stats)
-        let claimed = stats.claimedChallenges.contains(challenge.id)
-        return HStack(spacing: 14) {
-            Image(systemName: claimed ? "checkmark" : challenge.symbol)
-                .foregroundStyle(claimed ? Theme.correct : Theme.accent).frame(width: 24)
+        GoalRow(title: challenge.title(in: app.catalog), symbol: challenge.symbol, value: challenge.progress(in: stats),
+                goal: challenge.goal, xp: challenge.xp, credits: challenge.credits,
+                isClaimed: stats.claimedChallenges.contains(challenge.id),
+                claim: { app.claim(challenge) }, start: { startRound(challenge.focus) })
+    }
+}
+
+private struct MissionSection: View {
+    @Environment(AppModel.self) private var app
+    @Environment(\.startRound) private var startRound
+
+    var body: some View {
+        let missions = app.missions
+        let left = 7 - app.today.weekday
+        VStack(alignment: .leading, spacing: Theme.gap) {
+            SectionHeader(title: "Wochenmissionen", detail: left == 1 ? "Endet heute" : "Noch \(left) Tage")
+            VStack(spacing: 0) {
+                ForEach(missions) { mission in
+                    GoalRow(title: mission.title, symbol: mission.symbol, value: app.progress.value(of: mission, on: app.today),
+                            goal: mission.goal, xp: mission.xp, credits: mission.credits,
+                            isClaimed: app.progress.isClaimed(mission, on: app.today),
+                            claim: { app.claim(mission) }, start: { startRound(mission.focus(in: app.progress.workshop)) })
+                    if mission.id != missions.last?.id { Divider().overlay(Theme.line).padding(.leading, 40) }
+                }
+            }
+            .card(padding: 0)
+        }
+    }
+}
+
+/// A goal with its progress and a button that either pays out or starts something that helps.
+private struct GoalRow: View {
+    let title: String
+    let symbol: String
+    let value: Int
+    let goal: Int
+    let xp: Int
+    let credits: Int
+    let isClaimed: Bool
+    let claim: () -> Void
+    let start: () -> Void
+
+    var body: some View {
+        HStack(spacing: 14) {
+            Image(systemName: isClaimed ? "checkmark" : symbol)
+                .foregroundStyle(isClaimed ? Theme.correct : Theme.accent).frame(width: 24)
             VStack(alignment: .leading, spacing: 6) {
-                Text(challenge.title(in: app.catalog)).font(.body.weight(.medium))
-                    .foregroundStyle(claimed ? Theme.secondary : Theme.text)
-                if claimed || challenge.goal == 1 {
-                    Text("+\(challenge.xp) XP, +\(challenge.credits) Credits").font(.footnote).foregroundStyle(Theme.tertiary)
+                Text(title).font(.body.weight(.medium)).foregroundStyle(isClaimed ? Theme.secondary : Theme.text)
+                if isClaimed || goal == 1 {
+                    Text("+\(xp) XP, +\(credits) Credits").font(.footnote).foregroundStyle(Theme.tertiary)
                 } else {
                     HStack(spacing: 10) {
-                        ProgressTrack(fraction: Double(value) / Double(challenge.goal))
-                        Text("\(value)/\(challenge.goal)").font(.footnote).monospacedDigit().foregroundStyle(Theme.secondary)
+                        ProgressTrack(fraction: Double(value) / Double(goal))
+                        Text("\(value)/\(goal)").font(.footnote).monospacedDigit().foregroundStyle(Theme.secondary)
                     }
                 }
             }
             Spacer(minLength: 0)
-            if !claimed {
-                if value >= challenge.goal {
-                    Button("Abholen") { app.claim(challenge) }.buttonStyle(PrimaryButtonStyle(fullWidth: false))
+            if !isClaimed {
+                if value >= goal {
+                    Button("Abholen", action: claim).buttonStyle(PrimaryButtonStyle(fullWidth: false))
                 } else {
-                    Button { startRound(challenge.focus) } label: {
+                    Button(action: start) {
                         Image(systemName: "play.fill").foregroundStyle(Theme.text)
                             .frame(width: 44, height: 44).background(Theme.raised, in: Circle())
                     }
                     .buttonStyle(PressableStyle())
-                    .accessibilityLabel("\(challenge.title(in: app.catalog)) starten")
+                    .accessibilityLabel("\(title) starten")
                 }
             }
         }

@@ -541,6 +541,7 @@ private func shipped() throws -> Catalog {
         let job = p.workshop.jobs[0]
         #expect(job.area == .engine && job.level == 1)
         let r = play(&p, catalog, .job(job))
+        #expect(p.days[today]!.jobs == 1)
         #expect(r.jobPay == 60 && p.workshop.finishedJobs == 1 && p.workshop.earned == 60)
         #expect(p.credits == r.credits)
         #expect(p.lastFocus == nil)
@@ -556,5 +557,59 @@ private func shipped() throws -> Catalog {
         p.workshop.levels[.engine] = 3
         #expect(p.workshop.pay(for: job) == 72)
         #expect(try JSONDecoder().decode(Workshop.self, from: JSONEncoder().encode(p.workshop)) == p.workshop)
+    }
+}
+
+@Suite struct EndlessAndWeekTests {
+    @Test func endlessGetsHarderAndKeepsTheRecord() throws {
+        let catalog = try shipped()
+        let builder = RoundBuilder(catalog: catalog)
+        var p = PlayerProgress(), rng = SeededGenerator(seed: 11)
+        var asked: [Question] = []
+        for batch in 0..<5 {
+            let questions = builder.endless(batch: batch, progress: p, day: today, using: &rng)
+            #expect(questions.count == RoundBuilder.length)
+            #expect(questions.allSatisfy { $0.difficulty == Difficulty.allCases[min(batch, 2)] })
+            var result = RoundResult()
+            for q in questions { _ = p.answer(q, optionID: q.answerID, on: today, at: Date(), result: &result) }
+            asked += questions
+        }
+        #expect(asked.map(\.id) == Array(0..<asked.count))
+        #expect(Set(asked.map(\.masteryKey)).count == asked.count)
+        #expect(asked.contains { if case .lesson = $0.kind { true } else { false } } && asked.contains { $0.kind.isRecognition })
+
+        var first = RoundResult()
+        first.correct = 9; first.total = 12
+        p.finishRound(.endless, on: today, result: &first)
+        #expect(first.isNewRecord && first.endlessRecord == 9 && p.bestEndless == 9)
+        // Stopping after two right answers is neither a record nor a perfect round.
+        var second = RoundResult()
+        second.correct = 2; second.total = 2
+        p.finishRound(.endless, on: today, result: &second)
+        #expect(!second.isNewRecord && second.endlessRecord == 9 && p.days[today]!.perfectRounds == 0)
+        #expect(Focus(storageKey: "endless") == .endless)
+    }
+
+    @Test func weeklyMissions() throws {
+        let monday = today.startOfWeek
+        var kinds: Set<WeeklyMission.Kind> = []
+        for week in 0..<30 {
+            let missions = WeeklyMission.forWeek(of: monday + 7 * week)
+            #expect(missions == WeeklyMission.forWeek(of: monday + 7 * week + 6))
+            #expect(missions.count == 3 && Set(missions.map(\.id)).count == 3 && missions[0].kind == .correctAnswers)
+            kinds.formUnion(missions.map(\.kind))
+        }
+        #expect(kinds.count == WeeklyMission.Kind.allCases.count)
+
+        var p = PlayerProgress()
+        let mission = WeeklyMission.forWeek(of: monday)[0]
+        // Last week does not count, all days of this one do.
+        p.days[monday + -1] = { var s = DayStats(); s.correct = 500; return s }()
+        #expect(p.value(of: mission, on: monday) == 0 && !p.claim(mission, on: monday))
+        for i in 0..<4 { p.days[monday + i] = { var s = DayStats(); s.correct = 25; s.answered = 30; return s }() }
+        #expect(p.value(of: mission, on: monday + 6) == mission.goal)
+        #expect(p.claim(mission, on: monday + 6) && p.xp == mission.xp && p.credits == mission.credits)
+        #expect(!p.claim(mission, on: monday + 6) && p.isClaimed(mission, on: monday + 2) && !p.isClaimed(mission, on: monday + 7))
+        #expect(p.days[monday + 6]!.xp == mission.xp)
     }
 }

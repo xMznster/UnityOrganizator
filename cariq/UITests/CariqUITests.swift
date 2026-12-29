@@ -170,6 +170,30 @@ final class CariqUITests: XCTestCase {
         shot("45-area-built")
     }
 
+    func testEndless() {
+        XCTAssertTrue(app.buttons["continueLearning"].waitForExistence(timeout: 20))
+        tab("Lernen")
+        let row = app.buttons["topic-endless"].firstMatch
+        for _ in 0..<4 where !row.isHittable { app.swipeUp() }
+        shot("50-learn-quiz")
+        row.tap()
+        // Nine right answers go past the first batch, then three wrong ones end it.
+        for i in 0..<12 {
+            let option = app.buttons[i < 9 ? "option-right" : "option-wrong"].firstMatch
+            XCTAssertTrue(option.waitForExistence(timeout: 5))
+            if i == 10 { shot("51-endless") }
+            option.tap()
+            XCTAssertTrue(app.buttons["next"].waitForExistence(timeout: 5))
+            app.buttons["next"].tap()
+        }
+        XCTAssertTrue(app.staticTexts["9 richtig"].waitForExistence(timeout: 5))
+        shot("52-endless-summary")
+        app.buttons["finishRound"].tap()
+        tab("Start")
+        app.swipeUp()
+        shot("53-missions")
+    }
+
     func testLesson() {
         XCTAssertTrue(app.buttons["continueLearning"].waitForExistence(timeout: 20))
         tab("Lernen")

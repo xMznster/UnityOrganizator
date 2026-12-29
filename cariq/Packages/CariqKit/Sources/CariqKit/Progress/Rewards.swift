@@ -5,6 +5,7 @@ public enum Economy {
     public static let creditsPerCorrect = 5
     public static let perfectRoundXP = 30
     public static let perfectRoundCredits = 20
+    public static let endlessLives = 3
     public static let dailyRewards = [50, 60, 75, 90, 110, 130, 200]
 }
 
@@ -60,6 +61,33 @@ public struct DailyChallenge: Identifiable, Hashable, Sendable {
     }
 }
 
+/// Three goals from Monday to Sunday. Like the daily ones they follow from the date alone.
+public struct WeeklyMission: Identifiable, Hashable, Sendable {
+    public enum Kind: String, CaseIterable, Sendable { case correctAnswers, learningDays, topicRounds, jobs, perfectRounds }
+
+    public let kind: Kind
+    public let goal: Int
+    public let xp: Int
+    public let credits: Int
+    /// Stored next to the daily challenges of the week's Monday.
+    public var id: String { "week-\(kind.rawValue)" }
+
+    public static func forWeek(of day: Day) -> [WeeklyMission] {
+        var rng = SeededGenerator(seed: UInt64(bitPattern: Int64(day.startOfWeek.number)) &* 7_919)
+        let others = Kind.allCases.dropFirst().shuffled(using: &rng).prefix(2)
+        return ([.correctAnswers] + others).map { kind in
+            let goals = switch kind {
+            case .correctAnswers: [60, 80, 100]
+            case .learningDays: [4, 5]
+            case .topicRounds: [4, 6]
+            case .jobs: [5, 8]
+            case .perfectRounds: [2, 3]
+            }
+            return WeeklyMission(kind: kind, goal: goals.randomElement(using: &rng)!, xp: 100, credits: 120)
+        }
+    }
+}
+
 public struct WeekSummary: Hashable, Sendable {
     public let start: Day
     /// XP Monday to Sunday.
@@ -101,6 +129,32 @@ extension PlayerProgress {
         days[day] = stats
         xp += challenge.xp
         credits += challenge.credits
+        return true
+    }
+
+    public func value(of mission: WeeklyMission, on day: Day) -> Int {
+        let week = (0..<7).compactMap { days[day.startOfWeek + $0] }
+        let value = switch mission.kind {
+        case .correctAnswers: week.reduce(0) { $0 + $1.correct }
+        case .learningDays: week.filter { $0.answered > 0 }.count
+        case .topicRounds: week.reduce(0) { $0 + ($1.topicRounds?.values.reduce(0, +) ?? 0) }
+        case .jobs: week.reduce(0) { $0 + ($1.jobs ?? 0) }
+        case .perfectRounds: week.reduce(0) { $0 + $1.perfectRounds }
+        }
+        return min(value, mission.goal)
+    }
+
+    public func isClaimed(_ mission: WeeklyMission, on day: Day) -> Bool {
+        days[day.startOfWeek]?.claimedChallenges.contains(mission.id) ?? false
+    }
+
+    @discardableResult
+    public mutating func claim(_ mission: WeeklyMission, on day: Day) -> Bool {
+        guard value(of: mission, on: day) >= mission.goal,
+              days[day.startOfWeek, default: DayStats()].claimedChallenges.insert(mission.id).inserted else { return false }
+        days[day, default: DayStats()].xp += mission.xp
+        xp += mission.xp
+        credits += mission.credits
         return true
     }
 
