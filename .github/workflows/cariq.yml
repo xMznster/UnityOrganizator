@@ -20,7 +20,7 @@ jobs:
 
   ios:
     name: iOS app (build, UI tests, IPA)
-    runs-on: macos-26
+    runs-on: macos-15
     timeout-minutes: 60
     defaults:
       run:
