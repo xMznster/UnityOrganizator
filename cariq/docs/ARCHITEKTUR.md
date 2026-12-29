@@ -38,11 +38,19 @@ Manufacturer 1─n VehicleModel 1─n Generation 1─n Photo
 | VehicleModel | Hersteller, Name |
 | Generation | Baureihe, Bauzeit, Facelift-Jahr, Karosserien, Klasse, Seltenheit, Quellen, Prüfstatus |
 | Photo | Datei, Ansicht, vor oder nach Facelift, Urheber, Lizenz, Seite |
-| Engine | Kennbuchstaben, Hubraum, Zylinder, Kraftstoff, Aufladung, Quellen, Prüfstatus |
-| Powertrain | Generation, Motor, Bezeichnung, Zeitraum, Markt, kW, Nm, 0–100, Quellen, Prüfstatus |
+| Engine | Kennbuchstaben, Familie, Hubraum, Bauform, Zylinder, Kraftstoff, Aufladung |
+| Powertrain | Generation, Motor, Bezeichnung, Antrieb, Zeitraum, kW, Nm, 0–100, Spitze, Prüfstatus. Die Quelle steht einmal an der Generation |
 
 Leistung und Drehmoment stehen absichtlich nur in `Powertrain`: Derselbe Motorcode leistet je nach Auto, Baujahr und Markt
-Unterschiedliches. PS wird aus kW berechnet. `Engine` und `Powertrain` sind definiert, enthalten aber noch keine Daten.
+Unterschiedliches. PS wird aus kW berechnet.
+
+`tools/engines.py` liest die Motortabellen der deutschen Wikipedia und sucht jede Zeile in der englischen wieder. Steht sie in
+beiden gleich, ist der Status `verified`, sonst `partial`. Passen kW und PS einer Zeile nicht zusammen, fällt sie weg. Autos ohne
+Tabelle stehen als Liste im Werkzeug; dort muss jeder Wert im Artikeltext vorkommen, sonst wird er nicht übernommen.
+
+Eine Motorfrage wird nur gestellt, wenn der Katalog genau eine richtige Antwort zulässt. Den „2.0 TDI“ im Golf V gab es mit
+mehreren Leistungen, also fragt niemand danach. Motor- und Facelift-Wissen zählt getrennt (`engines/…`, `facelift/…`) und
+schaltet keine Autos frei.
 
 `Catalog` prüft beim Laden Schema-Version, doppelte IDs und fehlende Verknüpfungen. `catalog.json` ist versioniert und kann
 später durch eine heruntergeladene Fassung ersetzt werden, der Bildordner ebenso.

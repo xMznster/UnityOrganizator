@@ -19,10 +19,13 @@ import SwiftData
     var lastRewardDay: Int?
     var lastRewardStep: Int?
     var lastFocus: String?
+    /// Optional: rows from before the levels existed have none.
+    var difficulty: String?
     init() {}
 }
 
 @Model final class MasteryRecord {
+    /// `Question.masteryKey`: the car's ID, with a prefix for engine and facelift knowledge.
     @Attribute(.unique) var vehicleID: String
     var correct: Int = 0
     var wrong: Int = 0
@@ -69,6 +72,7 @@ import SwiftData
             p.lastRewardDay = player.lastRewardDay.map(Day.init(number:))
             p.lastRewardStep = player.lastRewardStep
             p.lastFocus = player.lastFocus
+            p.difficulty = player.difficulty.flatMap(Difficulty.init) ?? .advanced
         }
         for record in try context.fetch(FetchDescriptor<MasteryRecord>()) {
             mastery[record.vehicleID] = record
@@ -101,6 +105,7 @@ import SwiftData
         row.lastRewardDay = p.lastRewardDay?.number
         row.lastRewardStep = p.lastRewardStep
         row.lastFocus = p.lastFocus
+        row.difficulty = p.difficulty.rawValue
 
         for (id, item) in p.mastery where saved.mastery[id] != item || saved.unlocked[id] != p.unlocked[id] {
             let record = mastery[id] ?? MasteryRecord(vehicleID: id)

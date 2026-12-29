@@ -74,8 +74,15 @@ final class AppModel {
         save()
     }
 
+    func setDifficulty(_ difficulty: Difficulty) {
+        progress.difficulty = difficulty
+        save()
+    }
+
     func resetProgress() {
+        let difficulty = progress.difficulty
         progress = PlayerProgress()
+        progress.difficulty = difficulty
         save()
     }
 

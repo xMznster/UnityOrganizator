@@ -3,6 +3,7 @@ import SwiftUI
 
 struct LearnView: View {
     @Environment(AppModel.self) private var app
+    @Environment(\.startRound) private var startRound
     @State private var query = ""
 
     var body: some View {
@@ -10,6 +11,8 @@ struct LearnView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: Theme.sectionGap) {
                     if query.isEmpty {
+                        level
+                        topics
                         brands
                         PlannedModules()
                     } else {
@@ -25,6 +28,56 @@ struct LearnView: View {
             .navigationDestination(for: Manufacturer.self) { ManufacturerView(manufacturer: $0) }
             .navigationDestination(for: Vehicle.self) { VehicleDetailView(vehicle: $0) }
         }
+    }
+
+    private var level: some View {
+        VStack(alignment: .leading, spacing: Theme.gap) {
+            SectionHeader(title: "Schwierigkeit")
+            Picker("Schwierigkeit", selection: Binding(get: { app.progress.difficulty }, set: app.setDifficulty)) {
+                ForEach(Difficulty.allCases, id: \.self) { Text($0.title).tag($0) }
+            }
+            .pickerStyle(.segmented)
+            Text(app.progress.difficulty.explanation).font(.footnote).foregroundStyle(Theme.secondary)
+        }
+    }
+
+    private var topics: some View {
+        VStack(alignment: .leading, spacing: Theme.gap) {
+            SectionHeader(title: "Themen")
+            VStack(spacing: 0) {
+                ForEach(Focus.topics, id: \.self) { topic in
+                    Button { startRound(topic) } label: { row(topic) }
+                        .buttonStyle(PressableStyle())
+                        .accessibilityIdentifier("topic-\(topic.storageKey)")
+                    if topic != Focus.topics.last { Divider().overlay(Theme.line).padding(.leading, 116) }
+                }
+            }
+            .card(padding: 0)
+        }
+    }
+
+    private func row(_ topic: Focus) -> some View {
+        let score = app.progress.score(of: topic)
+        return HStack(spacing: 14) {
+            PhotoView(photo: app.planner.cover(for: topic, player: app.progress, on: app.today)?.heroPhoto, maxPixel: 400)
+                .frame(width: 86, height: 62)
+                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+            VStack(alignment: .leading, spacing: 3) {
+                Text(topic.title(in: app.catalog)).font(.body.weight(.semibold)).foregroundStyle(Theme.text)
+                Text(topic == .engines ? "Leistung, Hubraum, Bauform und Motorcode" : "Erkenne die Modellpflege am Foto")
+                    .font(.footnote).foregroundStyle(Theme.secondary)
+                if score.answered > 0 {
+                    Text("Trefferquote \((Double(score.correct) / Double(score.answered)).percent)")
+                        .font(.footnote).foregroundStyle(Theme.accent)
+                }
+            }
+            .multilineTextAlignment(.leading)
+            Spacer(minLength: 0)
+            Image(systemName: "play.fill").font(.footnote).foregroundStyle(Theme.accent)
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 12)
+        .contentShape(Rectangle())
     }
 
     private var brands: some View {
@@ -92,7 +145,6 @@ struct VehicleGrid: View {
 /// What the brief asks for but does not work yet. Listed openly, not tappable.
 private struct PlannedModules: View {
     private let modules = [
-        ("engine.combustion", "Motoren", "Hubraum, Leistung und Kennbuchstaben, jeweils mit Quelle"),
         ("gearshape.2", "Technik", "Turbo, Getriebe, Antrieb, Abgasanlage"),
         ("arrow.left.and.right", "Vergleiche", "Welches Auto ist stärker, schwerer, schneller?"),
     ]

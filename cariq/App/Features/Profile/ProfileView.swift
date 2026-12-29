@@ -23,6 +23,7 @@ struct ProfileView: View {
                         stat("Längste Serie", p.bestStreak == 1 ? "1 Tag" : "\(p.bestStreak) Tage")
                         stat("In der Garage", "\(p.unlocked.count) von \(app.catalog.vehicles.count)")
                     }
+                    topics
                     brands
                     VStack(spacing: 0) {
                         NavigationLink { PhotoCreditsView() } label: { linkRow("Fotos und Lizenzen") }
@@ -55,6 +56,35 @@ struct ProfileView: View {
         .accessibilityElement(children: .combine)
     }
 
+    /// Appears once there is more than recognising cars to compare.
+    @ViewBuilder private var topics: some View {
+        let known = ([.mixed] + Focus.topics).map { ($0, app.progress.score(of: $0)) }.filter { $0.1.answered > 0 }
+        if known.contains(where: { $0.0.isTopic }) {
+            VStack(alignment: .leading, spacing: Theme.gap) {
+                SectionHeader(title: "Trefferquote nach Thema")
+                VStack(spacing: 16) {
+                    ForEach(known, id: \.0) { topic, score in
+                        bar(topic.isTopic ? topic.title(in: app.catalog) : "Autos erkennen", Double(score.correct) / Double(score.answered))
+                    }
+                }
+                .card()
+            }
+        }
+    }
+
+    private func bar(_ title: String, _ accuracy: Double) -> some View {
+        VStack(spacing: 8) {
+            HStack {
+                Text(title).foregroundStyle(Theme.text)
+                Spacer()
+                Text(accuracy.percent).monospacedDigit().foregroundStyle(Theme.secondary)
+            }
+            .font(.subheadline)
+            ProgressTrack(fraction: accuracy)
+        }
+        .accessibilityElement(children: .combine)
+    }
+
     @ViewBuilder private var brands: some View {
         let known = app.catalog.manufacturers.map { app.planner.progress(of: $0, in: app.progress) }
             .filter { $0.answered > 0 }.sorted { $0.answered > $1.answered }
@@ -62,18 +92,7 @@ struct ProfileView: View {
             VStack(alignment: .leading, spacing: Theme.gap) {
                 SectionHeader(title: "Trefferquote nach Marke")
                 VStack(spacing: 16) {
-                    ForEach(known) { item in
-                        VStack(spacing: 8) {
-                            HStack {
-                                Text(item.manufacturer.name).foregroundStyle(Theme.text)
-                                Spacer()
-                                Text((item.accuracy ?? 0).percent).monospacedDigit().foregroundStyle(Theme.secondary)
-                            }
-                            .font(.subheadline)
-                            ProgressTrack(fraction: item.accuracy ?? 0)
-                        }
-                        .accessibilityElement(children: .combine)
-                    }
+                    ForEach(known) { bar($0.manufacturer.name, $0.accuracy ?? 0) }
                 }
                 .card()
             }
@@ -144,10 +163,19 @@ private struct DataStatusView: View {
             } footer: {
                 Text("Abgeglichen wird die Bauzeit mit der Wikipedia. Facelift-Jahr, Karosserien und Klasse sind von Hand eingetragen. Katalog \(app.catalog.version).")
             }
+            Section("Motoren") {
+                count("In zwei Wikipedias gleich", app.catalog.powertrains.filter { $0.verification == .verified }.count)
+                count("Nur in einer Wikipedia", app.catalog.powertrains.filter { $0.verification != .verified }.count)
+                count("Autos ohne Motordaten", app.catalog.vehicles.filter { app.catalog.variants(of: $0.id).isEmpty }.count)
+            }
         }
         .scrollContentBackground(.hidden)
         .screenBackground()
         .navigationTitle("Fahrzeugdaten")
         .navigationBarTitleDisplayMode(.inline)
+    }
+
+    private func count(_ title: String, _ number: Int) -> some View {
+        LabeledContent(title) { Text(number.grouped).monospacedDigit() }.listRowBackground(Theme.surface)
     }
 }

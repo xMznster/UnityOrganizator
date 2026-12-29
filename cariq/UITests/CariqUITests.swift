@@ -83,11 +83,59 @@ final class CariqUITests: XCTestCase {
         shot("11-profile")
     }
 
+    /// Plays one round; `shots` names the pictures of a question, a right and a wrong answer.
+    private func playRound(wrongAt wrongIndex: Int, shots: String) {
+        for i in 0..<8 {
+            let button = i == wrongIndex ? app.buttons["option-wrong"].firstMatch : app.buttons["option-right"]
+            XCTAssertTrue(button.waitForExistence(timeout: 5))
+            if i < 4 { shot("\(shots)-\(i)") }
+            button.tap()
+            XCTAssertTrue(app.buttons["next"].waitForExistence(timeout: 5))
+            if i < 4 { shot("\(shots)-\(i)-answered") }
+            app.buttons["next"].tap()
+        }
+        XCTAssertTrue(app.staticTexts["7 von 8 richtig"].waitForExistence(timeout: 5))
+        app.buttons["finishRound"].tap()
+    }
+
+    func testTopicsAndDifficulty() {
+        XCTAssertTrue(app.buttons["continueLearning"].waitForExistence(timeout: 20))
+        tab("Lernen")
+        let engines = app.buttons["topic-engines"], facelift = app.buttons["topic-facelift"]
+        XCTAssertTrue(engines.waitForExistence(timeout: 5))
+        engines.tap()
+        playRound(wrongAt: 1, shots: "20-engine")
+        XCTAssertTrue(facelift.waitForExistence(timeout: 5))
+        facelift.tap()
+        playRound(wrongAt: 1, shots: "21-facelift")
+
+        XCTAssertTrue(app.buttons["Profi"].waitForExistence(timeout: 5))
+        app.buttons["Profi"].tap()
+        shot("22-learn-expert")
+        tab("Garage")
+        XCTAssertEqual(app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'vehicle-'")).count, 0,
+                       "engine and facelift answers must not unlock cars")
+        tab("Profil")
+        XCTAssertTrue(app.staticTexts["Trefferquote nach Thema"].waitForExistence(timeout: 5))
+        shot("23-profile-topics")
+        tab("Lernen")
+        let mazda = app.descendants(matching: .any)["brand-mazda"].firstMatch
+        mazda.scrollIntoView(in: app)
+        mazda.tap()
+        app.buttons["Mazda üben"].tap()
+        XCTAssertTrue(app.staticTexts["Welches Auto ist das?"].waitForExistence(timeout: 5))
+        shot("24-expert-question")
+        app.buttons["option-right"].tap()
+        XCTAssertTrue(app.staticTexts["Richtig, +18 XP"].waitForExistence(timeout: 5))
+    }
+
     func testBrowseAndTabs() {
         XCTAssertTrue(app.buttons["continueLearning"].waitForExistence(timeout: 20))
         tab("Lernen")
         shot("12-learn")
-        app.descendants(matching: .any)["brand-audi"].firstMatch.tap()
+        let audi = app.descendants(matching: .any)["brand-audi"].firstMatch
+        audi.scrollIntoView(in: app)
+        audi.tap()
         XCTAssertTrue(app.buttons["Audi üben"].waitForExistence(timeout: 5))
         shot("13-brand")
         let car = app.buttons["vehicle-audi-a4-b5"]
@@ -96,6 +144,11 @@ final class CariqUITests: XCTestCase {
         let fact = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Bauzeit'")).firstMatch
         XCTAssertTrue(fact.waitForExistence(timeout: 5))
         shot("14-vehicle")
+        let engines = app.descendants(matching: .any)["engines"].firstMatch
+        engines.scrollIntoView(in: app)
+        engines.tap()
+        XCTAssertTrue(app.staticTexts["Benziner"].waitForExistence(timeout: 5))
+        shot("17-engines")
         tab("Garage")
         shot("15-garage-empty")
         tab("Werkstatt")

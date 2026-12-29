@@ -16,6 +16,7 @@ struct VehicleDetailView: View {
                 VStack(alignment: .leading, spacing: 28) {
                     title
                     facts
+                    engines
                     learning
                     source
                 }
@@ -90,9 +91,31 @@ struct VehicleDetailView: View {
             if let year = generation.faceliftYear { row("Facelift", "ab \(year)") }
             row("Karosserie", generation.bodyStyles.map(\.title).formatted(.list(type: .and).locale(Locale(identifier: "de_DE"))))
             row("Klasse", generation.segment.title)
-            row("Motoren", "Noch nicht erfasst")
+            if app.catalog.variants(of: vehicle.id).isEmpty { row("Motoren", "Noch nicht erfasst") }
         }
         .card()
+    }
+
+    @ViewBuilder private var engines: some View {
+        let variants = app.catalog.variants(of: vehicle.id)
+        let power = variants.map(\.powertrain.powerPS)
+        if let least = power.min(), let most = power.max() {
+            NavigationLink { EngineListView(vehicle: vehicle) } label: {
+                HStack(spacing: 14) {
+                    Image(systemName: "engine.combustion").font(.title3).foregroundStyle(Theme.accent).frame(width: 32)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Motoren").font(.body.weight(.semibold)).foregroundStyle(Theme.text)
+                        Text("\(variants.count == 1 ? "1 Version" : "\(variants.count) Versionen"), \(least == most ? "" : "\(least.grouped) bis ")\(most.grouped) PS")
+                            .font(.subheadline).foregroundStyle(Theme.secondary)
+                    }
+                    Spacer()
+                    Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(Theme.tertiary)
+                }
+                .card()
+            }
+            .buttonStyle(PressableStyle())
+            .accessibilityIdentifier("engines")
+        }
     }
 
     private func row(_ name: String, _ value: String) -> some View {

@@ -90,8 +90,10 @@ private struct QuestionView: View {
                 .accessibilityElement()
                 .accessibilityLabel(question.photo.view == .rear ? "Foto des Autos von hinten" : "Foto des Autos von vorn")
 
-            Text(question.kind == .manufacturer ? "Von welcher Marke ist es?" : "Welches Auto ist das?")
-                .font(.cardTitle).foregroundStyle(Theme.text)
+            VStack(alignment: .leading, spacing: 4) {
+                if let context = question.context { Text(context).font(.subheadline).foregroundStyle(Theme.secondary) }
+                Text(question.prompt).font(.cardTitle).foregroundStyle(Theme.text)
+            }
 
             ScrollView {
                 VStack(spacing: 10) { ForEach(question.options) { option in answer(option) } }
@@ -110,8 +112,10 @@ private struct QuestionView: View {
         return Button { choose(option.id) } label: {
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(option.title).font(.body.weight(.semibold)).foregroundStyle(Theme.text)
-                    if let subtitle = option.subtitle {
+                    Text(question.title(of: option)).font(.body.weight(.semibold)).foregroundStyle(Theme.text)
+                    if chosen != nil, let power = option.powerPS {
+                        Text("\(power.grouped) PS").font(.footnote).monospacedDigit().foregroundStyle(Theme.secondary)
+                    } else if let subtitle = option.subtitle {
                         Text(subtitle).font(.footnote).monospacedDigit().foregroundStyle(Theme.secondary)
                     }
                 }
@@ -133,14 +137,12 @@ private struct QuestionView: View {
     @ViewBuilder private var feedback: some View {
         if let chosen {
             VStack(alignment: .leading, spacing: 12) {
-                Text(chosen == question.answerID
-                     ? "Richtig, +\(question.xp) XP"
-                     : "Das ist der \(question.vehicle.fullName), \(question.vehicle.years).")
+                let correct = chosen == question.answerID
+                Text(question.verdict(correct: correct))
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(chosen == question.answerID ? Theme.correct : Theme.text)
-                if chosen == question.answerID, question.kind == .manufacturer {
-                    Text("\(question.vehicle.fullName), \(question.vehicle.years)")
-                        .font(.subheadline).foregroundStyle(Theme.secondary)
+                    .foregroundStyle(correct ? Theme.correct : Theme.text)
+                if let text = question.explanation(correct: correct) {
+                    Text(text).font(.subheadline).foregroundStyle(Theme.secondary)
                 }
                 Button("Weiter", action: next).buttonStyle(PrimaryButtonStyle()).accessibilityIdentifier("next")
             }
@@ -169,7 +171,7 @@ private struct RoundSummary: View {
                     } else if result.isPerfect {
                         Text("Fehlerfrei. Dafür gibt es \(Economy.perfectRoundXP) XP extra.").foregroundStyle(Theme.accent)
                     } else {
-                        Text("Falsche Autos kommen bald wieder dran.").foregroundStyle(Theme.secondary)
+                        Text("Was falsch war, kommt bald wieder dran.").foregroundStyle(Theme.secondary)
                     }
                 }
                 .multilineTextAlignment(.center)
