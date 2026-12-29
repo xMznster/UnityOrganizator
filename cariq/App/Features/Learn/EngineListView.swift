@@ -63,7 +63,7 @@ private struct EngineRow: View {
                 Spacer()
                 Text("\(p.powerPS.grouped) PS").font(.body.weight(.semibold)).monospacedDigit().foregroundStyle(Theme.accent)
             }
-            line([e.displacementCC.map { "\($0.grouped) cm³" }, e.layout.map(Engine.layoutTitle), p.drive?.title, variant.years])
+            line([e.displacementCC.map { "\($0.grouped) cm³" }, e.layout, p.drive?.title, variant.years])
                 .foregroundStyle(Theme.secondary)
             line([p.torqueNm.map { "\($0.grouped) Nm" }, p.zeroToHundred.map { "0–100 in \($0.oneDecimal) s" }, p.topSpeedKmh.map { "\($0) km/h" }])
                 .foregroundStyle(Theme.secondary)

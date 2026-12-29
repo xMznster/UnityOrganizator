@@ -95,10 +95,14 @@ private struct QuestionView: View {
                 Text(question.prompt).font(.cardTitle).foregroundStyle(Theme.text)
             }
 
-            ScrollView {
-                VStack(spacing: 10) { ForEach(question.options) { option in answer(option) } }
+            ScrollViewReader { proxy in
+                ScrollView {
+                    VStack(spacing: 8) { ForEach(question.options) { option in answer(option) } }
+                }
+                .scrollBounceBehavior(.basedOnSize)
+                // The explanation takes space from below; on small screens keep the right answer in sight.
+                .onChange(of: chosen) { withAnimation(.snappy) { proxy.scrollTo(question.answerID, anchor: .bottom) } }
             }
-            .scrollBounceBehavior(.basedOnSize)
 
             feedback
         }
@@ -124,7 +128,7 @@ private struct QuestionView: View {
             }
             .multilineTextAlignment(.leading)
             .padding(.horizontal, 16)
-            .frame(maxWidth: .infinity, minHeight: 56)
+            .frame(maxWidth: .infinity, minHeight: 52)
             .background(state?.opacity(0.16) ?? Theme.surface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
             .overlay { RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(state ?? .clear, lineWidth: 1.5) }
             .opacity(chosen != nil && state == nil ? 0.5 : 1)

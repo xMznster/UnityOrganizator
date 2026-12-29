@@ -7,18 +7,18 @@ struct EngineQuestions: Sendable {
 
     func canAsk(about vehicle: Vehicle) -> Bool {
         let variants = catalog.variants(of: vehicle.id)
-        return variants.contains { variant in Question.EngineTopic.allCases.contains { isClear($0, variant, among: variants) } }
+        return variants.contains { variant in Question.EngineTopic.allCases.contains { isClear($0, variant, of: vehicle, among: variants) } }
     }
 
     func question(_ index: Int, about vehicle: Vehicle, using rng: inout some RandomNumberGenerator) -> Question? {
         guard let photo = vehicle.heroPhoto else { return nil }
         let variants = catalog.variants(of: vehicle.id)
-        if Int.random(in: 0..<4, using: &rng) == 0, let options = versions(variants, using: &rng) {
+        if Int.random(in: 0..<4, using: &rng) == 0, let options = versions(of: vehicle, using: &rng) {
             let answer = options.max { $0.powerPS! < $1.powerPS! }!
             return Question(id: index, kind: .strongest, vehicle: vehicle, photo: photo, options: options, answerID: answer.id)
         }
         for topic in Question.EngineTopic.allCases.shuffled(using: &rng) {
-            guard let variant = variants.filter({ isClear(topic, $0, among: variants) }).randomElement(using: &rng),
+            guard let variant = variants.filter({ isClear(topic, $0, of: vehicle, among: variants) }).randomElement(using: &rng),
                   let answer = value(topic, of: variant) else { continue }
             let wrong = distractors(topic, for: variant, answer: answer, siblings: variants, using: &rng)
             guard wrong.count == 3 else { continue }
@@ -38,7 +38,7 @@ struct EngineQuestions: Sendable {
     }
 
     /// Exactly one answer, and the name of the version does not already contain it.
-    private func isClear(_ topic: Question.EngineTopic, _ variant: EngineVariant, among variants: [EngineVariant]) -> Bool {
+    private func isClear(_ topic: Question.EngineTopic, _ variant: EngineVariant, of vehicle: Vehicle, among variants: [EngineVariant]) -> Bool {
         guard let answer = value(topic, of: variant),
               variants.allSatisfy({ $0.badge != variant.badge || value(topic, of: $0) == answer }) else { return false }
         let badge = variant.badge.replacingOccurrences(of: ",", with: ".")
@@ -47,7 +47,10 @@ struct EngineQuestions: Sendable {
             let tenths = Int((Double(variant.engine.displacementCC!) / 100).rounded())
             return !badge.contains("\(tenths / 10).\(tenths % 10)")
         case .layout, .code: return !badge.contains(answer)
-        case .power: return !badge.contains(answer)
+        case .power:
+            // "720S" has 721 PS: a number in the name close to the answer gives it away.
+            let numbers = "\(vehicle.fullName) \(badge)".split { !$0.isNumber }.compactMap { Int($0) }
+            return !numbers.contains { abs($0 - variant.powertrain.powerPS) * 50 <= variant.powertrain.powerPS }
         }
     }
 
@@ -91,9 +94,10 @@ struct EngineQuestions: Sendable {
     }
 
     /// Four versions of one car with clearly different output.
-    private func versions(_ variants: [EngineVariant], using rng: inout some RandomNumberGenerator) -> [Question.Option]? {
+    private func versions(of vehicle: Vehicle, using rng: inout some RandomNumberGenerator) -> [Question.Option]? {
+        let variants = catalog.variants(of: vehicle.id)
         var chosen: [EngineVariant] = []
-        for variant in variants.shuffled(using: &rng) where isClear(.power, variant, among: variants) {
+        for variant in variants.shuffled(using: &rng) where isClear(.power, variant, of: vehicle, among: variants) {
             let power = variant.powertrain.powerPS
             if chosen.count < 4, chosen.allSatisfy({ $0.badge != variant.badge && abs($0.powertrain.powerPS - power) * 20 >= power }) {
                 chosen.append(variant)

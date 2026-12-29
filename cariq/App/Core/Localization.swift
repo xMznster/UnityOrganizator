@@ -162,7 +162,8 @@ extension Question {
         switch kind {
         case .manufacturer, .generation: nil
         case .facelift, .strongest: vehicle.fullName
-        case .engine(_, let variant): "\(vehicle.fullName), \(variant.badge)"
+        case .engine(_, let variant):
+            vehicle.fullName.contains(variant.badge) ? vehicle.fullName : "\(vehicle.fullName), \(variant.badge)"
         }
     }
 
@@ -174,7 +175,7 @@ extension Question {
         case .strongest: "Welche Version hat am meisten PS?"
         case .engine(.power, _): "Wie viel PS hat diese Version?"
         case .engine(.displacement, _): "Wie viel Hubraum hat der Motor?"
-        case .engine(.code, _): "Welcher Motorcode gehört dazu?"
+        case .engine(.code, _): "Welcher Motorcode passt?"
         case .engine(.layout, _): "Wie ist der Motor gebaut?"
         }
     }

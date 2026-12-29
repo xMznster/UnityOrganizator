@@ -79,7 +79,7 @@ private struct ContinueCard: View {
             Spacer(minLength: 150)
             VStack(alignment: .leading, spacing: 4) {
                 Text(focus.title(in: app.catalog)).font(.screenTitle).foregroundStyle(.white)
-                Text("\(RoundBuilder.length) Fotos: Welches Auto ist das?")
+                Text(focus.isTopic ? "\(RoundBuilder.length) Fragen, eigene Trefferquote" : "\(RoundBuilder.length) Fotos: Welches Auto ist das?")
                     .font(.subheadline).foregroundStyle(.white.opacity(0.85))
             }
             Button(app.progress.answered == 0 ? "Erste Runde starten" : "Weiterlernen") { startRound(focus) }

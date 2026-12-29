@@ -318,7 +318,9 @@ private func shipped() throws -> Catalog {
                     let same = variants.filter { $0.badge == variant.badge }
                     let wrong = Set(q.options.map(\.id)).subtracting([q.answerID])
                     switch topic {
-                    case .power: #expect(same.allSatisfy { String($0.powertrain.powerPS) == q.answerID })
+                    case .power:
+                        #expect(same.allSatisfy { String($0.powertrain.powerPS) == q.answerID })
+                        #expect(vehicle.id != "mclaren-720s", "the name gives the answer away")
                     case .displacement: #expect(same.allSatisfy { String($0.engine.displacementCC!) == q.answerID })
                     case .layout: #expect(same.allSatisfy { $0.engine.layout == q.answerID })
                     case .code: #expect(same.allSatisfy { wrong.isDisjoint(with: $0.engine.codes) })

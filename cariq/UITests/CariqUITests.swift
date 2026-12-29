@@ -112,6 +112,8 @@ final class CariqUITests: XCTestCase {
         XCTAssertTrue(app.buttons["Profi"].waitForExistence(timeout: 5))
         app.buttons["Profi"].tap()
         shot("22-learn-expert")
+        tab("Start")
+        shot("25-home-topic")
         tab("Garage")
         XCTAssertEqual(app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'vehicle-'")).count, 0,
                        "engine and facelift answers must not unlock cars")
