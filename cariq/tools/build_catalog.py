@@ -24,7 +24,7 @@ def text_of(fragment):
 
 def credit(title):
     """Author, licence and licence URL from the machine-readable part of a Commons file page."""
-    body = commons.page("File:" + title)
+    body = commons.page("File:" + title).replace("&#95;", "_")
     author = re.search(r'id="fileinfotpl_aut".*?</td>\s*<td[^>]*>(.*?)</td>', body, re.S)
     licenses = [(text_of(n), None) for n in re.findall(r'class="licensetpl_short"[^>]*>(.*?)</span>', body, re.S)]
     urls = [html.unescape(text_of(u)) for u in re.findall(r'class="licensetpl_link"[^>]*>(.*?)</span>', body, re.S)]
@@ -34,6 +34,7 @@ def credit(title):
         raise SystemExit(f"no free licence found for {title}: {licenses}")
     name, url = sorted(options, key=lambda o: o[0], reverse=True)[0]
     who = text_of(author.group(1)) if author else ""
+    who = re.sub(r"^No machine-readable author provided\. (.*?) assumed.*", r"\1", who)
     who = re.sub(r"\s*\((talk|Diskussion|discussion).*", "", who)[:80].strip() or "Unbekannt (siehe Dateiseite)"
     if url and url.startswith("//"):
         url = "https:" + url
@@ -45,8 +46,8 @@ def photo(title, view, facelift, stem):
     if not os.path.exists(path):
         body = commons.fetch(commons.thumb_url(title, 1280), media=True)
         im = Image.open(io.BytesIO(body)).convert("RGB")
-        im.thumbnail((1200, 1200), Image.LANCZOS)
-        im.save(path, quality=74, method=6)
+        im.thumbnail((1120, 1120), Image.LANCZOS)
+        im.save(path, quality=70, method=6)
     who, name, url = credit(title)
     entry = dict(file=f"{stem}.webp", view=view, author=who, license=name, pageURL=page_url("File:" + title))
     if url:
@@ -124,9 +125,9 @@ def main():
     chosen = picks()
     jobs = []
     for v in vehicles():
-        for n, (index, view) in enumerate(chosen.get(v["id"], [])):
+        for n, (index, view, phase) in enumerate(chosen.get(v["id"], [])):
             c = found[v["id"]][index]
-            jobs.append((v["id"], (c["title"], view, c["facelift"], f"{v['id']}-{n + 1}")))
+            jobs.append((v["id"], (c["title"], view, c["facelift"] if phase is None else phase, f"{v['id']}-{n + 1}")))
     with ThreadPoolExecutor(4) as ex:
         entries = list(ex.map(lambda j: photo(*j[1]), jobs))
         status = dict(zip([v["id"] for v in vehicles()], ex.map(verify, vehicles())))

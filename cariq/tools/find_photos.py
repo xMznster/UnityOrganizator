@@ -12,12 +12,13 @@ from vehicles import vehicles
 
 BAD = re.compile(
     r"interi|innenraum|cockpit|engine|motor\b|motorraum|badge|logo|emblem|wheel|felge|rall(y|ye)|\brac(e|ing)|police|poliz|policía|policja|"
-    r"miniatur|model car|toy|lego|dashboard|armaturen|crash|wreck|headl|scheinwerfer|taill|light|detail|sketch|render|concept|cutaway|"
+    r"miniatur|model car|\btoys?\b|lego|dashboard|armaturen|crash|wreck|headl|scheinwerfer|taill|light|detail|sketch|render|concept|cutaway|"
     r"chassis|safety|taxi|liberty|mansory|novitec|tuning|tuned|custom|modif|replica|drift|gt3|gt4|gt2|gte\b|dtm|steering|seat|convoy|"
     r"burn|accident|unfall|ambulance|hearse|pace car|limo\b|pickup|trunk|boot|door|plate|key|clay|mule|prototype|erlkönig|dash|"
     r"in service|competition|parts|production|museum|automobiles in|speedo|gauge|radio|console|kofferraum|cropped|black and white|cup\b|"
-    r"brabus|techart|gemballa|hamann|abt\b|alpina|\bm3\b|\brs ?[34567]|s/n|mirror|exhaust|side view|profile|spoiler|vandal|stolen|snow", re.I)
+    r"brabus|techart|gemballa|hamann|abt\b|alpina|\bm3\b|\brs ?[34567]|s/n|mirror|exhaust|side view|profile|spoiler|vandal|stolen|snow|\bruf\b|singer|gunther|theon|burago|clone", re.I)
 REAR = re.compile(r"rear|heck|back\b|arri[eè]re|hinten|posteriore|tail", re.I)
+YEAR = re.compile(r"^(19|20)\d\d ")  # "2008 Audi TT …" is how the careful photographers name their series
 GOOD = re.compile(r"front|\(\d{4}\)|1x7a|img|dsc|auto zuerich|iaa|\bmsp|washington|\d{4}-\d\d-\d\d", re.I)
 FIRST = re.compile(r"frontansicht|front", re.I)
 
@@ -51,7 +52,7 @@ def candidates(vid):
     result = []
     n = {1: (5, 3), 2: (2, 2)}.get(len(phases), (0, 0))
     for phase, titles in phases.items():
-        titles.sort(key=lambda t: (not FIRST.search(t), not GOOD.search(t)))
+        titles.sort(key=lambda t: (not FIRST.search(t), not YEAR.search(t), not GOOD.search(t)))
         fronts = [t for t in titles if not REAR.search(t)]
         rears = [t for t in titles if REAR.search(t)]
         # spread over the category instead of eight pictures of the same car
@@ -80,7 +81,7 @@ def main():
         found.update(zip(ids, ex.map(candidates, ids)))
     json.dump(found, open(path, "w"), indent=1, ensure_ascii=False)
     print({i: len(found[i]) for i in ids if len(found[i]) < 5}, flush=True)
-    start = 100 if only else 0
+    start = 100 + sum(f.startswith("sheet-1") and len(f) == 13 for f in os.listdir(work)) if only else 0  # do not overwrite the full run
     for n in range(0, len(ids), ROWS):
         part = ids[n:n + ROWS]
         jobs = [(r, i, c) for r, vid in enumerate(part) for i, c in enumerate(found[vid])]

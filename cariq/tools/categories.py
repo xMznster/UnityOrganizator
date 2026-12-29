@@ -44,21 +44,21 @@ mercedes-a-klasse-w177: <Mercedes-Benz W 177 (2018–2022) | >Mercedes-Benz W177
 mercedes-g-klasse-w463: Mercedes-Benz W 463 (1990–2018)*
 mercedes-sls-amg-c197: Mercedes-AMG type 197*
 mercedes-300-sl-w198: Mercedes-Benz W198 300 SL Gullwing | Mercedes-Benz W198 300 SL Roadster
-volkswagen-kafer-typ-1: Volkswagen Beetle | Volkswagen Type 1 | Volkswagen 1200 | Volkswagen 1303 | Volkswagen Beetles
+volkswagen-kafer-typ-1: Volkswagen 1200 | Volkswagen 1303 | Volkswagen 1200 (1974–1985)
 volkswagen-golf-i: Volkswagen Golf I
 volkswagen-golf-ii: Volkswagen Golf II
 volkswagen-golf-iii: Volkswagen Golf III
-volkswagen-golf-iv: Volkswagen Golf IV
+volkswagen-golf-iv: Volkswagen Golf IV hatchback* | Volkswagen Golf IV Variant
 volkswagen-golf-v: Volkswagen Golf V
 volkswagen-golf-vi: Volkswagen Golf VI
 volkswagen-golf-vii: <Volkswagen Golf (2012–2016) | >Volkswagen Golf VII (2016)
 volkswagen-golf-viii: Volkswagen Golf VIII
 volkswagen-scirocco-iii: <Volkswagen Scirocco III (2008) | >Volkswagen Scirocco III (2014)
-porsche-911-964: Porsche 964 coupes | Porsche 964 Carrera
-porsche-911-993: Porsche 993 coupes | Porsche 993 Carrera | Porsche 993
-porsche-911-996: Porsche 996 coupes | Porsche 996 Carrera | Porsche 996
-porsche-911-997: Porsche 997 coupes | Porsche 997 Carrera | <Porsche 997.1 | >Porsche 997.2
-porsche-911-991: <Porsche 991.1 | >Porsche 991.2 | Porsche 991 coupes | Porsche 991 Carrera
+porsche-911-964: Porsche 964 Carrera coupes | Porsche 964 Carrera 4
+porsche-911-993: Porsche 993 Carrera coupes | Porsche 993 Carrera with all wheel drive
+porsche-911-996: <Porsche 996 Carrera (1997) coupes | >Porsche 996 Carrera (2001) coupes
+porsche-911-997: <Porsche 997 Carrera (2004) coupes | >Porsche 997 Carrera (2008) coupes
+porsche-911-991: <Porsche 991 Carrera (2011–2015) coupes | >Porsche 911 Carrera (991.2) coupes
 porsche-911-992: <Porsche 992.1* | >Porsche 992.2* | Porsche 992 Carrera*
 porsche-boxster-986: Porsche 986 Boxster | Porsche 986 Boxster S
 porsche-taycan-j1: Porsche Taycan | Porsche Taycan 4S | Porsche Taycan Turbo
@@ -72,7 +72,7 @@ ferrari-f430-f131: Ferrari F430 Berlinetta | Ferrari F430 Spider
 ferrari-458-italia-f142: Ferrari 458 Italia
 ferrari-488-gtb-f142m: Ferrari 488 GTB | Ferrari 488 Spider
 ferrari-laferrari-f150: Ferrari LaFerrari | LaFerrari (automobile) | Ferrari F150
-lamborghini-miura: Lamborghini Miura* 
+lamborghini-miura: Lamborghini Miura P400 | Lamborghini Miura P400 S | Lamborghini Miura P400 SV | Lamborghini Miura
 lamborghini-countach: Lamborghini Countach*
 lamborghini-diablo: Lamborghini Diablo*
 lamborghini-murcielago: Lamborghini Murciélago* 
@@ -83,11 +83,11 @@ lamborghini-urus: Lamborghini Urus
 mclaren-f1: McLaren F1 | 1992 McLaren F1
 mclaren-p1: McLaren P1
 mclaren-720s: McLaren 720S | McLaren 720S coupes
-toyota-supra-a80: Toyota Supra (A80)
-toyota-gr-supra-j29: Toyota GR Supra*
-toyota-gt86-zn6: Toyota 86 | >Toyota 86 (facelift)
+toyota-supra-a80: Toyota Supra (A80) | Toyota Supra (A80, pre-facelift) | Toyota Supra (A80, facelift)
+toyota-gr-supra-j29: Toyota Supra (J29)
+toyota-gt86-zn6: <Toyota 86 | >Toyota 86 (facelift)
 toyota-2000gt: Toyota 2000GT
-nissan-gt-r-r35: Front views of Nissan GT-R | Rear views of Nissan GT-R | Nissan GT-R
+nissan-gt-r-r35: Nissan GT-R (R35, pre-facelift) | Nissan GT-R (R35, 2011 facelift) | Nissan GT-R (R35, 2017 facelift)
 nissan-skyline-gt-r-r34: Nissan Skyline GT-R R34* | Nissan Skyline (R34)*
 nissan-350z-z33: Nissan 350Z | Nissan 350Z Roadster
 nissan-370z-z34: Nissan 370Z | Nissan 370Z Roadster
@@ -110,7 +110,7 @@ chevrolet-camaro-v: Chevrolet Camaro (2010–2015)*
 dodge-viper-sr-i: Dodge Viper RT/10 | Dodge Viper (SR I)
 dodge-challenger-iii: Dodge Challenger (LC)*
 tesla-model-s: <Tesla Model S (2012–2016) | Tesla Model S (2016–2021) | >Tesla Model S (2021–)
-tesla-model-3: Tesla Model 3 | >Tesla Model 3 (2023) | >Tesla Model 3 Highland | >Tesla Model 3 (2023–)
+tesla-model-3: <Tesla Model 3 (2017–2023) | >Tesla Model 3 (2023–)
 bugatti-veyron-16-4: Bugatti Veyron 16.4 | Bugatti Veyron
 bugatti-chiron: Bugatti Chiron
 astonmartin-db5: Aston Martin DB5 coupe | Aston Martin DB5 Convertible

@@ -1,0 +1,74 @@
+# Architektur
+
+## Ausgangslage im Repository
+
+Das Repository enthält mehrere unabhängige Projekte: die native App Unity Vault (`App/`, `Packages/VaultKit`), Web-Apps
+(`web/`) und Werkzeuge. CARIQ liegt deshalb eigenständig unter `cariq/` und teilt keinen Code. Übernommen ist das
+bewährte Muster von Unity Vault: SwiftUI-App plus reines Swift-Paket, das auch unter Linux getestet wird.
+
+Nativ statt Web, wie gewünscht: Es gibt bereits eine macOS-CI, die eine IPA liefert, also braucht es keinen eigenen Mac.
+
+## Schichten
+
+```
+App/Features/*        SwiftUI-Ansichten, ohne Regeln und ohne Fahrzeugdaten
+App/Core/AppModel     einzige Quelle für den Zustand, wendet Regeln an und speichert
+App/Core/*            ProgressRepository (SwiftData), PhotoStore, deutsche Bezeichnungen
+Packages/CariqKit     Katalog, Fragen, Wiederholung, Fortschritt, Belohnungen: reine Werte und Funktionen
+App/Resources/Catalog catalog.json und Fotos, erzeugt von tools/
+```
+
+- **Zustand:** `AppModel` ist `@Observable` und kommt über das Environment in die Ansichten. Ein ViewModel pro Bildschirm gibt
+  es nicht, weil die Ansichten nur anzeigen, was `CariqKit` berechnet. Kurzlebiges, etwa die aktuelle Frage, bleibt `@State`.
+- **Abhängigkeiten** (Katalog, Fotos, Speicher, Uhr) setzt nur `CariqApp.swift` zusammen. Die UI-Tests nutzen einen Speicher im RAM.
+- **Speichern** nach jeder Antwort, nicht erst am Rundenende. Je Auto und je Tag eine Zeile, damit ein späterer Sync nur
+  Geändertes überträgt. Schlägt das Speichern fehl, zeigt die App das an.
+- **Zeit:** `Day` ist ein Kalendertag in der Zeitzone des Nutzers. Zurückgestellte Uhren zahlen keinen Bonus doppelt.
+
+## Datenbankschema
+
+```
+Manufacturer 1─n VehicleModel 1─n Generation 1─n Photo
+                                  Generation 1─n Powertrain n─1 Engine
+```
+
+| Tabelle | Wichtige Felder |
+|---|---|
+| Manufacturer | Name, Land, Gründung, Logo, Quellen |
+| VehicleModel | Hersteller, Name |
+| Generation | Baureihe, Bauzeit, Facelift-Jahr, Karosserien, Klasse, Seltenheit, Quellen, Prüfstatus |
+| Photo | Datei, Ansicht, vor oder nach Facelift, Urheber, Lizenz, Seite |
+| Engine | Kennbuchstaben, Hubraum, Zylinder, Kraftstoff, Aufladung, Quellen, Prüfstatus |
+| Powertrain | Generation, Motor, Bezeichnung, Zeitraum, Markt, kW, Nm, 0–100, Quellen, Prüfstatus |
+
+Leistung und Drehmoment stehen absichtlich nur in `Powertrain`: Derselbe Motorcode leistet je nach Auto, Baujahr und Markt
+Unterschiedliches. PS wird aus kW berechnet. `Engine` und `Powertrain` sind definiert, enthalten aber noch keine Daten.
+
+`Catalog` prüft beim Laden Schema-Version, doppelte IDs und fehlende Verknüpfungen. `catalog.json` ist versioniert und kann
+später durch eine heruntergeladene Fassung ersetzt werden, der Bildordner ebenso.
+
+**Genauigkeit:** `build_catalog.py` vergleicht jede Bauzeit mit der Infobox der Wikipedia. Nur ein exakter Treffer wird
+„abgeglichen“, sonst „teilweise“ oder „nicht geprüft“, und die App zeigt das an. Facelift-Jahr, Karosserien und Klasse sind von Hand
+eingetragen. Die Einordnung der Fotos folgt den Commons-Kategorien und einer Sichtprüfung der Kontaktabzüge.
+
+## Navigation und Abläufe
+
+Fünf Tabs: Start, Lernen, Garage, Werkstatt, Profil. Eine Lernrunde öffnet sich von überall als Vollbild (`startRound`).
+
+1. **Täglich:** Start → Tagesbonus → Weiterlernen → 8 Fotos → Ergebnis → Aufgabe abholen
+2. **Gezielt:** Lernen → Marke → üben, oder Auto → Fotos, Daten, Quelle
+3. **Sammeln:** Auto oft genug erkannt → Garage
+
+Fragen: unbekannte Autos beginnen mit der Marke, danach wird die Baureihe gefragt. Falsche Antworten sind möglichst ähnliche
+Autos (gleiches Modell, dann Marke, dann Klasse). Wiederholung nach Leitner mit 0, 1, 3, 7, 16 und 35 Tagen; ein Fehler setzt auf 0.
+
+## Belohnungen
+
+Alle Werte stehen in `Rewards.swift`. Richtige Antwort 8 oder 12 XP und 5 Credits, fehlerfreie Runde +30 XP. Level n kostet
+100 + 50·(n−1) XP. Die Serie zählt Tage mit Antworten, nicht mit App-Starts. Es gibt keinen Weg, XP ohne Lernen zu bekommen.
+
+## Gestaltung
+
+Dunkle Garage, die Fotos sind das Licht. Flächen in Anthrazit, **ein** Akzent: Selektivgelb, die Farbe alter Rallye- und
+Nebelscheinwerfer. Überschriften in der breiten SF Pro, nah am Schriftzug auf einer Heckklappe. Erkennungszeichen ist der
+Drehzahlmesser als Level-Anzeige, auch im App-Icon. Farbe trägt sonst nur Bedeutung: richtig, falsch, Seltenheit.
