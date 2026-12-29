@@ -264,7 +264,8 @@ public struct RoundBuilder: Sendable {
         for turn in 0..<Self.length {
             for source in sources where turn < source.count && result.count < Workshop.questionsPerJob {
                 let q = source[turn]
-                let key = "\(q.kind)" + q.options.map(\.id).sorted().joined()
+                // By what the player sees: the same two cars with other engines would feel like a repetition.
+                let key = q.masteryKey + "\(q.kind)" + q.options.map(\.title).sorted().joined()
                 if asked.insert(key).inserted { result.append(q.numbered(result.count, difficulty: progress.difficulty)) }
             }
         }

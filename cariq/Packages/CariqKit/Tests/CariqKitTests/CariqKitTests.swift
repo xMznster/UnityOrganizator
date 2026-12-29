@@ -518,7 +518,7 @@ private func shipped() throws -> Catalog {
             let photo = try #require(catalog.workshopPhotos[key], "\(key)")
             #expect(FileManager.default.fileExists(atPath: catalogFolder.appending(path: "photos/\(photo.file)").path), "\(key)")
         }
-        for n in 0..<120 {
+        for n in 0..<200 {
             p.workshop.jobs = []
             p.refillJobs(catalog: catalog, using: &rng)
             #expect(p.workshop.jobs.count == Workshop.openJobs && Set(p.workshop.jobs.map(\.area)).count == Workshop.openJobs)
