@@ -146,6 +146,18 @@ def add_powertrain(file, engines, v, p):
     file["powertrains"].append({k: x for k, x in row.items() if x is not None})
 
 
+WORKSHOP = {
+    "hall": "Classic Mustang at Garage, West Miami Florida August 2024.jpg",
+    "engine": "Chery A1 - service shop in Ukraine (7).jpg",
+    "exhaust": "Auspuff-gras-audi-r8 (3577855445).jpg",
+    "wheels": "Wheel alignment on a Ford Focus 1.jpg",
+    "diagnostics": "Ford Diagnosis Test Set pic3.JPG",
+    "paint": "Palatine Spray (4788371744).jpg",
+    "testing": "FXX-Programm5.jpg",
+    "dyno": "005 Chassis dynamometer car testing in car factory - Opel Factory in Gliwice, Poland - Rollenprüfstand.jpg",
+}
+
+
 def lesson(l):
     texts = [plain_text(a, "de.wikipedia.org") for a in l["articles"]]
     for check in l.pop("checks"):
@@ -221,8 +233,9 @@ def main():
     file["models"] = list(models.values())
     file["engines"] = list(engines.values())
     file["lessons"] = [lesson(l) for l in lessons()]
+    file["workshop"] = {k: photo(title, "detail", None, "workshop-" + k) for k, title in WORKSHOP.items()}
     write(file)
-    used = {e["file"] for e in entries} | {l["photo"]["file"] for l in file["lessons"]} | {l["file"] for l in logos.values() if l}
+    used = {e["file"] for e in entries} | {l["photo"]["file"] for l in file["lessons"]} | {p["file"] for p in file["workshop"].values()} | {l["file"] for l in logos.values() if l}
     for f in set(os.listdir(f"{OUT}/photos")) - used:
         os.remove(f"{OUT}/photos/{f}")
     print(len(file["generations"]), "vehicles,", len(entries), "photos,", sum(1 for l in logos.values() if l), "logos")

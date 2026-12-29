@@ -37,7 +37,7 @@ public struct Question: Identifiable, Hashable, Sendable {
 
     public static let beforeFacelift = "before", afterFacelift = "after"
 
-    public let id: Int
+    public private(set) var id: Int
     public let kind: Kind
     /// The car it is about; technical questions have none.
     public let vehicle: Vehicle?
@@ -54,6 +54,13 @@ public struct Question: Identifiable, Hashable, Sendable {
         case .engine, .strongest: 15
         }
         return difficulty == .expert ? base * 3 / 2 : base
+    }
+
+    func numbered(_ index: Int, difficulty: Difficulty) -> Question {
+        var copy = self
+        copy.id = index
+        copy.difficulty = difficulty
+        return copy
     }
 
     /// Each kind of knowledge about a car is repeated on its own schedule.
@@ -91,6 +98,8 @@ public enum Focus: Hashable, Sendable {
     /// Questions from all technical lessons.
     case technology
     case lesson(String)
+    /// A customer job in the workshop.
+    case job(Workshop.Job)
 
     public var storageKey: String {
         switch self {
@@ -101,6 +110,7 @@ public enum Focus: Hashable, Sendable {
         case .compare: "compare"
         case .technology: "technology"
         case .lesson(let id): "lesson:\(id)"
+        case .job: "job"
         case .manufacturer(let id): "maker:\(id)"
         }
     }
@@ -123,7 +133,7 @@ public enum Focus: Hashable, Sendable {
     public static let topics: [Focus] = [.technology, .engines, .compare, .facelift]
     public var isTopic: Bool {
         switch self {
-        case .mixed, .manufacturer, .review: false
+        case .mixed, .manufacturer, .review, .job: false
         case .facelift, .engines, .compare, .technology, .lesson: true
         }
     }
@@ -131,7 +141,7 @@ public enum Focus: Hashable, Sendable {
     /// Start of every mastery key that belongs to this topic.
     var keyPrefix: String {
         switch self {
-        case .mixed, .manufacturer, .review: ""
+        case .mixed, .manufacturer, .review, .job: ""
         case .lesson(let id): "technology/\(id)/"
         case .facelift, .engines, .compare, .technology: storageKey + "/"
         }
@@ -162,6 +172,7 @@ public struct RoundBuilder: Sendable {
         switch focus {
         case .technology: return lessonRound(catalog.lessons, progress: progress, day: day, using: &rng)
         case .lesson(let id): return lessonRound(catalog.lesson(id).map { [$0] } ?? [], progress: progress, day: day, using: &rng)
+        case .job(let job): return jobRound(job, progress: progress, day: day, using: &rng)
         default: break
         }
         let pool = pool(for: focus, progress: progress, day: day)
@@ -205,11 +216,62 @@ public struct RoundBuilder: Sendable {
         }
     }
 
+    /// Questions that fit the work: exhaust jobs ask about exhausts, the dyno about power.
+    private func jobRound(_ job: Workshop.Job, progress: PlayerProgress, day: Day,
+                          using rng: inout some RandomNumberGenerator) -> [Question] {
+        guard let car = catalog.vehicle(job.vehicleID) else { return [] }
+        let engines = EngineQuestions(catalog: catalog), compare = CompareQuestions(catalog: catalog)
+        func theory(_ categories: [Lesson.Category]) -> [Question] {
+            lessonRound(catalog.lessons.filter { categories.contains($0.category) }, progress: progress, day: day, using: &rng)
+        }
+        func about(_ make: (inout SeededGenerator) -> Question?) -> [Question] {
+            var seeded = SeededGenerator(seed: rng.next())
+            return (0..<8).compactMap { _ in make(&seeded) }
+        }
+        let engineQuestions = about { engines.question(0, about: car, using: &$0) }
+        let comparisons = about { compare.question(0, about: car, difficulty: progress.difficulty, using: &$0) }
+        // The first list opens the job, then they take turns.
+        let sources: [[Question]] = switch job.area {
+        case .engine: [engineQuestions, theory([.engine, .boost])]
+        case .exhaust: [theory([.exhaust])]
+        case .wheels: [theory([.chassis, .drive])]
+        case .diagnostics: [theory([.gearbox, .exhaust, .boost])]
+        case .paint: [about { generation(0, vehicle: car, using: &$0) },
+                      build(.facelift, progress: progress, day: day, using: &rng)]
+        case .testing: [comparisons, theory([.chassis])]
+        case .dyno: [engineQuestions, comparisons, theory([.boost])]
+        }
+        var result: [Question] = [], asked: Set<String> = []
+        for turn in 0..<Self.length {
+            for source in sources where turn < source.count && result.count < Workshop.questionsPerJob {
+                let q = source[turn]
+                let key = "\(q.kind)" + q.options.map(\.id).sorted().joined()
+                if asked.insert(key).inserted { result.append(q.numbered(result.count, difficulty: progress.difficulty)) }
+            }
+        }
+        // A car with little data: fill up with theory, so that every job has the same length.
+        for q in theory(Lesson.Category.allCases) where result.count < Workshop.questionsPerJob {
+            if !result.contains(where: { $0.masteryKey == q.masteryKey }) { result.append(q.numbered(result.count, difficulty: progress.difficulty)) }
+        }
+        return result
+    }
+
+    /// Which generation of the model stands in the yard? Several photos, the closest relatives as answers.
+    private func generation(_ index: Int, vehicle: Vehicle, using rng: inout some RandomNumberGenerator) -> Question? {
+        guard let photo = vehicle.generation.photos.randomElement(using: &rng) else { return nil }
+        let others = catalog.vehicles.filter { $0.id != vehicle.id }.shuffled(using: &rng)
+            .sorted { similarity($0, vehicle) > similarity($1, vehicle) }.prefix(3)
+        return Question(id: index, kind: .generation, vehicle: vehicle, photo: photo,
+                        options: ([vehicle] + others).shuffled(using: &rng).map { .init(id: $0.id, title: $0.fullName, subtitle: $0.years) },
+                        answerID: vehicle.id)
+    }
+
     /// Whether the catalogue has anything to ask about this.
     func isAvailable(_ focus: Focus, day: Day) -> Bool {
         switch focus {
         case .technology: !catalog.lessons.isEmpty
         case .lesson(let id): catalog.lesson(id) != nil
+        case .job(let job): catalog.vehicle(job.vehicleID) != nil
         default: !pool(for: focus, progress: PlayerProgress(), day: day).isEmpty
         }
     }
@@ -219,7 +281,7 @@ public struct RoundBuilder: Sendable {
         case .mixed: catalog.vehicles
         case .manufacturer(let id): catalog.vehicles(of: id)
         case .review: dueVehicles(progress, on: day)
-        case .technology, .lesson: []
+        case .technology, .lesson, .job: []
         case .facelift: catalog.vehicles.filter { !faceliftPhotos($0).isEmpty }
         case .engines: catalog.vehicles.filter { EngineQuestions(catalog: catalog).canAsk(about: $0) }
         case .compare: catalog.vehicles.filter { CompareQuestions(catalog: catalog).canAsk(about: $0) }
@@ -323,6 +385,8 @@ public struct RoundResult: Hashable, Sendable {
     public var unlocked: [String] = []
     /// Reached with this round; their credits are included above.
     public var achievements: [Achievement] = []
+    /// What the customer paid, included in the credits above. `nil` when the round was not a job.
+    public var jobPay: Int?
     public var isPerfect: Bool { total > 0 && correct == total }
 
     public init() {}
@@ -376,7 +440,13 @@ extension PlayerProgress {
             result.credits += Economy.perfectRoundCredits
         }
         days[day] = stats
-        lastFocus = focus.storageKey
+        if case .job(let job) = focus {
+            let pay = finish(job, result: result)
+            result.jobPay = pay
+            result.credits += pay
+        } else {
+            lastFocus = focus.storageKey
+        }
     }
 
     private mutating func touchStreak(on day: Day) {

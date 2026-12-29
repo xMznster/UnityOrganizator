@@ -58,6 +58,7 @@ public struct PlayerProgress: Codable, Hashable, Sendable {
     /// Reached achievements by ID.
     public var achievements: [String: Date] = [:]
     public var days: [Day: DayStats] = [:]
+    public var workshop = Workshop()
 
     public init() {}
 

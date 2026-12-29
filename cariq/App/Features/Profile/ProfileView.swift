@@ -150,6 +150,12 @@ private struct PhotoCreditsView: View {
             Section("Technik") {
                 ForEach(app.catalog.lessons) { credit($0.title, $0.photo) }
             }
+            Section("Werkstatt") {
+                ForEach(Workshop.Area.allCases, id: \.self) { area in
+                    if let photo = app.catalog.workshopPhotos[area.rawValue] { credit(area.title, photo) }
+                }
+                if let photo = app.catalog.workshopPhotos["hall"] { credit("Übersicht", photo) }
+            }
             Section("Markenlogos") {
                 ForEach(app.catalog.manufacturers) { maker in
                     if let logo = maker.logo { credit(maker.name, logo) }

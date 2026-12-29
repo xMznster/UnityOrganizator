@@ -54,6 +54,7 @@ public struct LearningPlanner: Sendable {
         case .review: return .mixed
         // A finished lesson leads on to all of them.
         case .lesson: return .technology
+        case .job: return .mixed
         default: return focus
         }
     }
@@ -62,6 +63,7 @@ public struct LearningPlanner: Sendable {
         switch focus {
         case .technology: return catalog.lessons.isEmpty ? nil : catalog.lessons[abs(day.number) % catalog.lessons.count].photo
         case .lesson(let id): return catalog.lesson(id)?.photo
+        case .job(let job): return catalog.vehicle(job.vehicleID)?.heroPhoto
         default: break
         }
         let pool = RoundBuilder(catalog: catalog).pool(for: focus, progress: player, day: day)

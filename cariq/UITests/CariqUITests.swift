@@ -139,6 +139,37 @@ final class CariqUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Richtig, +18 XP"].waitForExistence(timeout: 5))
     }
 
+    func testWorkshop() {
+        XCTAssertTrue(app.buttons["continueLearning"].waitForExistence(timeout: 20))
+        tab("Werkstatt")
+        let job = app.buttons["job-0"].firstMatch
+        XCTAssertTrue(job.waitForExistence(timeout: 5))
+        shot("40-workshop")
+        // Three jobs in a row pay enough for the first building.
+        for n in 0..<3 {
+            job.tap()
+            for i in 0..<4 {
+                XCTAssertTrue(app.buttons["option-right"].waitForExistence(timeout: 5))
+                if n == 0, i == 0 { shot("41-job-question") }
+                app.buttons["option-right"].tap()
+                XCTAssertTrue(app.buttons["next"].waitForExistence(timeout: 5))
+                app.buttons["next"].tap()
+            }
+            XCTAssertTrue(app.buttons["finishJob"].waitForExistence(timeout: 5))
+            if n == 0 { shot("42-job-summary") }
+            app.buttons["finishJob"].tap()
+            XCTAssertTrue(job.waitForExistence(timeout: 5))
+        }
+        app.swipeUp()
+        shot("43-workshop-areas")
+        app.buttons["area-exhaust"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["Bauen für 150 Credits"].waitForExistence(timeout: 5))
+        shot("44-area")
+        app.buttons["upgrade"].tap()
+        XCTAssertTrue(app.buttons["Ausbauen für 400 Credits"].waitForExistence(timeout: 5))
+        shot("45-area-built")
+    }
+
     func testLesson() {
         XCTAssertTrue(app.buttons["continueLearning"].waitForExistence(timeout: 20))
         tab("Lernen")

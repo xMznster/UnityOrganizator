@@ -26,6 +26,7 @@ final class AppModel {
         self.clock = clock
         progress = try repository.load()
         today = Day(clock())
+        refillJobs()
         // Goals added by an update count for what was learned before it.
         if !progress.collectAchievements(catalog: catalog, at: clock()).isEmpty { save() }
     }
@@ -75,7 +76,21 @@ final class AppModel {
         progress.finishRound(focus, on: today, result: &result)
         result.achievements = progress.collectAchievements(catalog: catalog, at: clock())
         result.credits += result.achievements.reduce(0) { $0 + $1.credits }
+        refillJobs()
         save()
+    }
+
+    /// Returns the achievements that came with it, or `nil` when something is still missing.
+    func upgrade(_ area: Workshop.Area) -> [Achievement]? {
+        guard progress.upgrade(area) else { return nil }
+        let achievements = progress.collectAchievements(catalog: catalog, at: clock())
+        save()
+        return achievements
+    }
+
+    private func refillJobs() {
+        var rng = SystemRandomNumberGenerator()
+        progress.refillJobs(catalog: catalog, using: &rng)
     }
 
     func setDifficulty(_ difficulty: Difficulty) {
@@ -87,6 +102,7 @@ final class AppModel {
         let difficulty = progress.difficulty
         progress = PlayerProgress()
         progress.difficulty = difficulty
+        refillJobs()
         save()
     }
 

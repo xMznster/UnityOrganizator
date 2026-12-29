@@ -64,6 +64,9 @@ eingetragen. Die Einordnung der Fotos folgt den Commons-Kategorien und einer Sic
 
 ## Navigation und Abläufe
 
+**Werkstatt** (`Progress/Workshop.swift`): Geld kommt nur durch Antworten, nie durch Warten. Ein Auftrag ist eine Runde mit dem Fokus
+`.job`; `RoundBuilder` mischt Fragen, die zum Bereich passen. Fortschritt pro Frage zählt dabei wie in jeder anderen Runde.
+
 Fünf Tabs: Start, Lernen, Garage, Werkstatt, Profil. Eine Lernrunde öffnet sich von überall als Vollbild (`startRound`).
 
 1. **Täglich:** Start → Tagesbonus → Weiterlernen → 8 Fotos → Ergebnis → Aufgabe abholen

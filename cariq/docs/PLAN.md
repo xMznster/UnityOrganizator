@@ -7,7 +7,7 @@
 | 3 | Quiz-Engine, Fragetypen, Schwierigkeit | begonnen: Autos erkennen, Motor-Experte, Vergleiche, Facelift oder nicht, drei Stufen, Wiederholung je Thema. Es fehlen die übrigen Modi |
 | 4 | XP, Level, Erfolge, Serie | begonnen: XP, Level, Titel, 29 Erfolge, Serie, Tagesaufgaben, Tagesbonus. Es fehlen Wochenmissionen |
 | 5 | Garage | begonnen: Freischalten, Filter. Es fehlt das Freischalten über Lernziele |
-| 6 | Werkstatt-Tycoon | offen, der Tab sagt das |
+| 6 | Werkstatt-Tycoon | 7 Bereiche mit je 5 Stufen, Kosten und Voraussetzungen, Kundenaufträge mit passenden Fragen |
 | 7 | Feinschliff, Barrierefreiheit, Leistung | laufend |
 
 Aus Meilenstein 2 bis 5 ist so viel vorgezogen, dass auf dem Startbildschirm jeder Knopf wirklich etwas tut.
@@ -31,5 +31,4 @@ Aus Meilenstein 2 bis 5 ist so viel vorgezogen, dass auf dem Startbildschirm jed
 
 ## Als Nächstes
 
-1. Werkstatt mit Ausbau, Kosten und Kundenaufträgen
-2. Endlos-Modus und Wochenmissionen
+1. Endlos-Modus und Wochenmissionen

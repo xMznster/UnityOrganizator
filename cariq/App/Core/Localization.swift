@@ -86,6 +86,7 @@ extension Focus {
         case .compare: "Vergleiche"
         case .technology: "Technik-Quiz"
         case .lesson(let id): catalog.lesson(id)?.title ?? id
+        case .job(let job): job.title
         case .facelift: "Facelift oder nicht?"
         case .manufacturer(let id): catalog.manufacturer(id)?.name ?? id
         }
@@ -223,6 +224,7 @@ extension Focus {
         case .facelift: "Erkenne die Modellpflege am Foto"
         case .technology: "Turbo, Getriebe, Antrieb, Abgas und mehr"
         case .lesson: "Fragen zu dieser Lektion"
+        case .job(let job): job.area.topics
         case .mixed, .manufacturer, .review: ""
         }
     }
@@ -233,7 +235,56 @@ extension Focus {
         case .compare: "arrow.left.and.right"
         case .facelift: "arrow.triangle.2.circlepath"
         case .technology, .lesson: "gearshape.2"
+        case .job: "wrench.and.screwdriver"
         case .mixed, .manufacturer, .review: "car.side"
+        }
+    }
+}
+
+extension Workshop.Area {
+    var title: String { texts.title }
+    /// What the jobs of this area ask about.
+    var topics: String { texts.topics }
+    /// The equipment that comes with a level, 1…5.
+    func equipment(at level: Int) -> String? { texts.equipment.indices.contains(level - 1) ? texts.equipment[level - 1] : nil }
+
+    fileprivate var texts: (title: String, topics: String, equipment: [String], jobs: [String]) {
+        switch self {
+        case .engine: ("Motorenwerkstatt", "Motoren und Aufladung",
+                       ["Werkzeugwagen", "Hebebühne", "Motorkran", "Zylinderkopfbank", "Motorenbau"],
+                       ["Ölwechsel", "Kühlsystem spülen", "Motorlager tauschen", "Zylinderkopf überholen", "Motor revidieren"])
+        case .exhaust: ("Auspuffwerkstatt", "Abgastechnik",
+                        ["Schweißgerät", "Rohrbieger", "Abgastester", "WIG-Schweißplatz", "Eigene Anlagen"],
+                        ["Auspuff abdichten", "Endschalldämpfer tauschen", "Krümmer erneuern", "Abgasanlage anpassen", "Edelstahlanlage bauen"])
+        case .wheels: ("Räder und Fahrwerk", "Fahrwerk, Bremsen, Antrieb",
+                       ["Montiermaschine", "Wuchtmaschine", "Achsvermessung", "Bremsenprüfstand", "Fahrwerksabstimmung"],
+                       ["Reifen wechseln", "Räder auswuchten", "Achsen vermessen", "Bremsen erneuern", "Sportfahrwerk abstimmen"])
+        case .diagnostics: ("Diagnose", "Getriebe, Abgas, Aufladung",
+                            ["Lesegerät", "Diagnose-Laptop", "Oszilloskop", "Steuergeräteplatz", "Elektroniklabor"],
+                            ["Fehlerspeicher auslesen", "Sensoren prüfen", "Kabelbaum prüfen", "Steuergerät tauschen", "Sporadischen Fehler finden"])
+        case .paint: ("Lackiererei", "Generationen und Facelifts",
+                      ["Poliermaschine", "Smart-Repair-Platz", "Lackierkabine", "Mischanlage", "Trockenkammer"],
+                      ["Kratzer polieren", "Steinschläge ausbessern", "Stoßstange lackieren", "Kotflügel lackieren", "Komplett lackieren"])
+        case .testing: ("Testfahrten", "Fahrleistungen und Fahrwerk",
+                        ["GPS-Messgerät", "Teststrecke gemietet", "Telemetrie", "Boxengasse", "Eigene Teststrecke"],
+                        ["Probefahrt", "Beschleunigung messen", "Bremsweg messen", "Rundenzeit fahren", "Auto für die Rennstrecke abstimmen"])
+        case .dyno: ("Leistungsprüfstand", "Motoren und Leistung",
+                     ["Rollenprüfstand", "Kühlgebläse", "Allradprüfstand", "Kennfeldplatz", "Klimakammer"],
+                     ["Leistung messen", "Drehmoment aufzeichnen", "Leistungsverlust suchen", "Kennfeld abstimmen", "Volllastlauf fahren"])
+        }
+    }
+}
+
+extension Workshop.Job {
+    var title: String { area.texts.jobs[level - 1] }
+}
+
+extension Workshop.Obstacle {
+    var text: String {
+        switch self {
+        case .playerLevel(let level): "Ab Level \(level)"
+        case .area(let area, let level): "Erst \(area.title) auf Stufe \(level)"
+        case .credits(let missing): "Es fehlen \(missing.grouped) Credits"
         }
     }
 }
@@ -271,6 +322,8 @@ extension Achievement {
         case .topic(.compare): "\(goal) Vergleiche richtig"
         case .topic(.facelift): "\(goal) Facelifts richtig"
         case .topic: "\(goal) Fragen richtig"
+        case .jobs: goal == 1 ? "Erster Auftrag erledigt" : "\(goal) Aufträge erledigt"
+        case .workshopLevels: "Werkstatt mit \(goal) Ausbaustufen"
         case .lessons: goal == 1 ? "Erste Lektion geschafft" : "\(goal) Lektionen geschafft"
         }
     }
@@ -286,6 +339,8 @@ extension Achievement {
         case .streak: "flame"
         case .topic(let focus): focus.symbol
         case .lessons: "book"
+        case .jobs: "key"
+        case .workshopLevels: "wrench.and.screwdriver"
         }
     }
 }

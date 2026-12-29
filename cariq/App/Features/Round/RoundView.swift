@@ -229,6 +229,11 @@ private struct RoundSummary: View {
                 LevelGauge(level: app.progress.level, size: 168).padding(.top, 36)
                 VStack(spacing: 8) {
                     Text("\(result.correct) von \(result.total) richtig").font(.screenTitle).foregroundStyle(Theme.text)
+                    if let pay = result.jobPay {
+                        Text(pay > 0 ? "Auftrag erledigt. Der Kunde zahlt \(pay.grouped) Credits."
+                             : "Zu viele Fehler, der Kunde zahlt nicht. Der nächste wartet schon.")
+                            .foregroundStyle(pay > 0 ? Theme.accent : Theme.secondary)
+                    }
                     if app.progress.level.number > levelBefore {
                         Text(app.progress.level.title > Level.title(at: levelBefore)
                              ? "Level \(app.progress.level.number), neuer Titel: \(app.progress.level.titleName)"
@@ -236,7 +241,7 @@ private struct RoundSummary: View {
                             .foregroundStyle(Theme.accent)
                     } else if result.isPerfect {
                         Text("Fehlerfrei. Dafür gibt es \(Economy.perfectRoundXP) XP extra.").foregroundStyle(Theme.accent)
-                    } else {
+                    } else if result.jobPay == nil {
                         Text("Was falsch war, kommt bald wieder dran.").foregroundStyle(Theme.secondary)
                     }
                 }
@@ -274,9 +279,14 @@ private struct RoundSummary: View {
         }
         .safeAreaInset(edge: .bottom) {
             VStack(spacing: 4) {
-                Button("Noch eine Runde", action: again).buttonStyle(PrimaryButtonStyle())
-                Button("Fertig", action: close).font(.headline).foregroundStyle(Theme.secondary)
-                    .frame(maxWidth: .infinity, minHeight: 48).accessibilityIdentifier("finishRound")
+                // A job is done once; the next one is chosen in the workshop.
+                if result.jobPay != nil {
+                    Button("Zurück zur Werkstatt", action: close).buttonStyle(PrimaryButtonStyle()).accessibilityIdentifier("finishJob")
+                } else {
+                    Button("Noch eine Runde", action: again).buttonStyle(PrimaryButtonStyle())
+                    Button("Fertig", action: close).font(.headline).foregroundStyle(Theme.secondary)
+                        .frame(maxWidth: .infinity, minHeight: 48).accessibilityIdentifier("finishRound")
+                }
             }
             .padding(.horizontal, Theme.margin)
             .padding(.top, 12)

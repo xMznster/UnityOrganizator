@@ -485,3 +485,76 @@ private func shipped() throws -> Catalog {
         #expect(stats.xp == 5 && stats.topicRounds == nil)
     }
 }
+
+@Suite struct WorkshopTests {
+    @Test func upgradesNeedMoneyLevelAndOrder() throws {
+        var p = PlayerProgress()
+        #expect(p.obstacles(to: .exhaust) == [.credits(missing: 150)])
+        p.credits = 1000
+        #expect(p.obstacles(to: .dyno).contains(.area(.engine, level: 3)))
+        #expect(!p.upgrade(.dyno) && p.credits == 1000)
+        #expect(p.upgrade(.exhaust) && p.credits == 850 && p.workshop.level(of: .exhaust) == 1)
+        #expect(p.obstacles(to: .exhaust) == [.playerLevel(2)])
+        #expect(!p.upgrade(.exhaust) && p.credits == 850)
+
+        // With enough of everything the whole workshop can be finished, and not beyond.
+        p.xp = 1_000_000
+        p.credits = 1_000_000
+        // Some areas wait for others, hence more rounds than levels.
+        for _ in 0..<2 * Workshop.maxLevel { for area in Workshop.Area.allCases { p.upgrade(area) } }
+        #expect(Workshop.Area.allCases.allSatisfy { p.workshop.level(of: $0) == Workshop.maxLevel })
+        let left = p.credits
+        #expect(Workshop.Area.allCases.allSatisfy { p.workshop.price(of: $0) == nil && !p.upgrade($0) } && p.credits == left)
+        #expect(Achievement.all.filter { $0.kind == .workshopLevels }.allSatisfy { p.workshop.totalLevel >= $0.goal })
+    }
+
+    @Test func everyJobHasFittingQuestions() throws {
+        let catalog = try shipped()
+        var p = PlayerProgress()
+        for area in Workshop.Area.allCases { p.workshop.levels[area] = 5 }
+        var rng = SeededGenerator(seed: 7)
+        var areas: Set<Workshop.Area> = []
+        for key in Workshop.Area.allCases.map(\.rawValue) + ["hall"] {
+            let photo = try #require(catalog.workshopPhotos[key], "\(key)")
+            #expect(FileManager.default.fileExists(atPath: catalogFolder.appending(path: "photos/\(photo.file)").path), "\(key)")
+        }
+        for n in 0..<120 {
+            p.workshop.jobs = []
+            p.refillJobs(catalog: catalog, using: &rng)
+            #expect(p.workshop.jobs.count == Workshop.openJobs && Set(p.workshop.jobs.map(\.area)).count == Workshop.openJobs)
+            let job = p.workshop.jobs[n % 3]
+            areas.insert(job.area)
+            let round = RoundBuilder(catalog: catalog).build(.job(job), progress: p, day: today, using: &rng)
+            #expect(round.count == Workshop.questionsPerJob, "\(job)")
+            #expect(round.map(\.id) == Array(0..<round.count))
+            #expect(round.allSatisfy { q in q.options.contains { $0.id == q.answerID } })
+            let prompts = round.map { q in "\(q.kind)\(q.photo.file)" + q.options.map(\.title).sorted().joined() }
+            #expect(Set(prompts).count == prompts.count, "\(job) asks the same twice")
+        }
+        #expect(areas.count == Workshop.Area.allCases.count)
+    }
+
+    @Test func jobsPayOnceAndByResult() throws {
+        let catalog = try shipped()
+        var p = PlayerProgress(), rng = SeededGenerator(seed: 5)
+        p.refillJobs(catalog: catalog, using: &rng)
+        let job = p.workshop.jobs[0]
+        #expect(job.area == .engine && job.level == 1)
+        let r = play(&p, catalog, .job(job))
+        #expect(r.jobPay == 60 && p.workshop.finishedJobs == 1 && p.workshop.earned == 60)
+        #expect(p.credits == r.credits)
+        #expect(p.lastFocus == nil)
+        #expect(!p.workshop.jobs.contains(job))
+        let again = play(&p, catalog, .job(job))
+        #expect(again.jobPay == 0 && p.workshop.finishedJobs == 1)
+        p.refillJobs(catalog: catalog, using: &rng)
+        #expect(p.workshop.jobs.count == Workshop.openJobs && Set(p.workshop.jobs.map(\.id)).count == Workshop.openJobs)
+
+        #expect(p.workshop.pay(for: job, correct: 3, of: 4) == 45)
+        #expect(p.workshop.pay(for: job, correct: 2, of: 4) == 30)
+        #expect(p.workshop.pay(for: job, correct: 1, of: 4) == 0)
+        p.workshop.levels[.engine] = 3
+        #expect(p.workshop.pay(for: job) == 72)
+        #expect(try JSONDecoder().decode(Workshop.self, from: JSONEncoder().encode(p.workshop)) == p.workshop)
+    }
+}

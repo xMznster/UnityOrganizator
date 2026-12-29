@@ -53,6 +53,7 @@ public struct Catalog: Sendable {
     public let engines: [Engine]
     public let powertrains: [Powertrain]
     public let lessons: [Lesson]
+    public let workshopPhotos: [String: Photo]
 
     private let vehicleByID: [String: Vehicle]
     private let vehiclesByManufacturer: [String: [Vehicle]]
@@ -97,6 +98,7 @@ public struct Catalog: Sendable {
         engines = file.engines
         powertrains = file.powertrains
         lessons = file.lessons ?? []
+        workshopPhotos = file.workshop ?? [:]
         _ = try Self.index(lessons)
         self.vehicles = vehicles
         vehicleByID = byID

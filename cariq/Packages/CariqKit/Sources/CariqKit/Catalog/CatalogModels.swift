@@ -195,4 +195,6 @@ public struct CatalogFile: Codable, Sendable {
     public var powertrains: [Powertrain]
     /// Optional: catalogues from before the lessons have none.
     public var lessons: [Lesson]?
+    /// Optional: photos for the workshop by `Workshop.Area`, and "hall" for the whole.
+    public var workshop: [String: Photo]?
 }

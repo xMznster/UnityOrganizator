@@ -21,6 +21,8 @@ import SwiftData
     var lastFocus: String?
     /// Optional: rows from before the levels existed have none.
     var difficulty: String?
+    /// `Workshop` as JSON; it is small and always changes as a whole.
+    var workshop: Data?
     init() {}
 }
 
@@ -83,6 +85,7 @@ import SwiftData
             p.lastRewardStep = player.lastRewardStep
             p.lastFocus = player.lastFocus
             p.difficulty = player.difficulty.flatMap(Difficulty.init) ?? .advanced
+            if let data = player.workshop { p.workshop = try JSONDecoder().decode(Workshop.self, from: data) }
         }
         for record in try context.fetch(FetchDescriptor<MasteryRecord>()) {
             mastery[record.vehicleID] = record
@@ -120,6 +123,7 @@ import SwiftData
         row.lastRewardStep = p.lastRewardStep
         row.lastFocus = p.lastFocus
         row.difficulty = p.difficulty.rawValue
+        if row.workshop == nil || p.workshop != saved.workshop { row.workshop = try JSONEncoder().encode(p.workshop) }
 
         for (id, item) in p.mastery where saved.mastery[id] != item || saved.unlocked[id] != p.unlocked[id] {
             let record = mastery[id] ?? MasteryRecord(vehicleID: id)
