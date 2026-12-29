@@ -157,7 +157,9 @@ public struct Powertrain: Codable, Identifiable, Hashable, Sendable {
 
 /// A short text about one piece of technology with questions to go with it.
 public struct Lesson: Codable, Identifiable, Hashable, Sendable {
-    public enum Category: String, Codable, CaseIterable, Sendable { case engine, boost, exhaust, gearbox, drive, chassis }
+    public enum Category: String, Codable, CaseIterable, Sendable {
+        case engine, boost, exhaust, gearbox, drive, chassis, tuning, history, motorsport
+    }
 
     public struct Section: Codable, Hashable, Sendable {
         public var heading: String

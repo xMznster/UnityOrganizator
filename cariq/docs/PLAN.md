@@ -3,7 +3,7 @@
 | | Meilenstein | Stand |
 |---|---|---|
 | 1 | Fundament, Navigation, Designsystem, Startbildschirm | fertig |
-| 2 | Fahrzeugdatenbank, Detailseiten, Lernkategorien | begonnen: 122 Autos mit Fotos, Detailseiten, 1.481 Motorversionen für alle 122, 20 Technik-Lektionen mit 80 Fragen. Es fehlen Tuning, Geschichte, Motorsport |
+| 2 | Fahrzeugdatenbank, Detailseiten, Lernkategorien | begonnen: 122 Autos mit Fotos, Detailseiten, 1.481 Motorversionen für alle 122, 32 Lektionen mit 128 Fragen zu Technik, Tuning, Geschichte und Motorsport |
 | 3 | Quiz-Engine, Fragetypen, Schwierigkeit | begonnen: Autos erkennen, Motor-Experte, Vergleiche, Facelift oder nicht, Technik, Endlos-Modus, drei Stufen, Wiederholung je Thema. Es fehlen Details am Foto und Motorgeräusche |
 | 4 | XP, Level, Erfolge, Serie | fertig: XP, Level, Titel, 38 Erfolge, Serie, Tagesaufgaben, Wochenmissionen, Tagesbonus |
 | 5 | Garage | begonnen: Freischalten, Filter. Es fehlt das Freischalten über Lernziele |
@@ -31,6 +31,5 @@ Aus Meilenstein 2 bis 5 ist so viel vorgezogen, dass auf dem Startbildschirm jed
 
 ## Als Nächstes
 
-1. Lektionen zu Tuning, Geschichte und Motorsport
-2. Quiz mit Details am Foto: Scheinwerfer, Grill, Felgen
-3. Besondere Autos über Lernziele freischalten
+1. Quiz mit Details am Foto: Scheinwerfer, Grill, Felgen
+2. Besondere Autos über Lernziele freischalten

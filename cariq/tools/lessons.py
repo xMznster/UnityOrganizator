@@ -348,6 +348,240 @@ Bei Kälte reicht die Verdichtungswärme allein oft nicht. Glühkerzen heizen de
 ! Selbstzündung
 ! Glühkerzen
 ! höheren Verdichtungsverhältnis
+
+@ chiptuning | tuning | Chiptuning | Tuning World Bodensee 2018, Friedrichshafen (OW1A0784).jpg | Chiptuning
+= Andere Daten im Motorsteuergerät holen mehr Leistung aus demselben Motor.
+# Was geändert wird
+Im Steuergerät liegen Kennfelder. Sie legen fest, wie viel Kraftstoff eingespritzt wird, wann gezündet wird und wie viel Druck der Turbo aufbaut. Chiptuning ändert diese Werte. Bei Turbomotoren bringt das am meisten, weil sich der Ladedruck anheben lässt.
+# Vom Löten zur Steckdose
+Früher tauschten Tuner einen Chip aus, daher der Name. Heute werden die Daten meist über die Diagnosebuchse (OBD) überschrieben.
+# Die Kehrseite
+Motor, Getriebe und Kühlung werden stärker belastet. Die Herstellergarantie kann verloren gehen.
+# Recht
+Mehr Leistung muss ein Prüfer abnehmen, danach wird sie in die Papiere eingetragen. Ohne Eintragung erlischt die Betriebserlaubnis.
+? Was wird beim Chiptuning verändert? | Die Kennfelder im Steuergerät | Die Zylinderzahl | Der Hubraum | Die Getriebeübersetzung | Sie steuern Einspritzung, Zündung und Ladedruck.
+? Bei welchen Motoren bringt es am meisten? | Bei Turbomotoren | Bei Saugmotoren | Bei Motoren ohne Elektronik | Bei Zweitaktern | Dort lässt sich der Ladedruck anheben.
+? Worüber werden die Daten heute meist überschrieben? | Über die Diagnosebuchse | Über das Autoradio | Über den Tankdeckel | Über die Zündkerzen | Früher musste ein Chip umgelötet werden.
+? Was passiert ohne Eintragung der Mehrleistung? | Die Betriebserlaubnis erlischt | Nichts | Nur die Steuer steigt | Der Motor schaltet sich ab | Ein Prüfer muss die Änderung vorher abnehmen.
+! Kennfeld
+! Löten
+! OBD
+! Eintragung nach § 22 StVZO vor, erlischt die Betriebserlaubnis
+
+@ tieferlegung | tuning | Tieferlegung | Ammortizzatore.jpg | Tieferlegung, Gewindefahrwerk
+= Weniger Bodenfreiheit senkt den Schwerpunkt und verändert das Fahrverhalten.
+# Warum tiefer?
+Der Schwerpunkt wandert nach unten. Das Auto neigt sich in Kurven weniger. Vielen geht es aber vor allem um das Aussehen.
+# Nur Federn
+Kürzere und härtere Federn sind die einfachste Lösung. Ab etwa 40 bis 50 mm passen die Seriendämpfer nicht mehr dazu.
+# Sportfahrwerk
+Hier sind Federn und Dämpfer aufeinander abgestimmt.
+# Gewindefahrwerk
+Am Federbein sitzt ein Gewinde. Darüber lässt sich die Höhe verstellen, bei teuren Modellen auch die Dämpfung. Das Foto zeigt ein einstellbares Federbein.
+? Was bewirkt eine Tieferlegung? | Der Schwerpunkt sinkt | Der Motor bekommt mehr Luft | Der Radstand wächst | Das Auto wird leichter | In Kurven neigt sich das Auto dadurch weniger.
+? Was lässt sich beim Gewindefahrwerk einstellen? | Die Höhe | Der Ladedruck | Die Reifenbreite | Die Lenkübersetzung | Dafür sitzt am Federbein ein Gewinde.
+? Welche Federn nutzt man zum Tieferlegen? | Kürzere und härtere | Längere und weichere | Längere und härtere | Dieselben, nur umgedreht | Härter, damit das Auto trotz weniger Weg nicht durchschlägt.
+? Was braucht es ab etwa 40 bis 50 mm zusätzlich? | Passende Dämpfer | Einen größeren Tank | Einen anderen Motor | Zweite Scheinwerfer | Die Seriendämpfer sind für den kurzen Federweg nicht gemacht.
+! Schwerpunkt
+! 40–50 mm
+! Kontermuttern
+! kürzere Federn mit höherer Federrate
+
+@ spoiler | tuning | Spoiler und Flügel | BMW M8 GTE spoiler.jpg | Spoiler (Fahrzeug)
+= Sie lenken die Luft so, dass das Auto bei hohem Tempo besser am Boden bleibt.
+# Das Problem
+Eine Karosserie wirkt bei hohem Tempo ein wenig wie eine Tragfläche. Es entsteht Auftrieb, die Reifen verlieren an Halt.
+# Spoiler
+Er stört die Strömung und verringert den Auftrieb. Frontspoiler halten Luft vom Unterboden fern, Heckspoiler dienen meist als Abrisskante.
+# Flügel
+Ein Flügel wird oben und unten umströmt. Er erzeugt echten Abtrieb und drückt das Auto auf die Straße. Das Foto zeigt den Heckflügel des BMW M8 GTE.
+# Der Preis
+Mehr Abtrieb bedeutet meist auch mehr Luftwiderstand. Auf der Geraden kostet das Tempo.
+? Was unterscheidet einen Flügel von einem Spoiler? | Luft strömt oben und unten vorbei | Er sitzt immer vorn | Er ist immer aus Stahl | Er lässt sich nie verstellen | Der Spoiler liegt an der Karosserie an.
+? Was ist Abtrieb? | Eine Kraft, die das Auto auf die Straße drückt | Der Verlust von Öl | Das Ausrollen ohne Gas | Der Sog hinter einem Lkw | Er verbessert den Halt in schnellen Kurven.
+? Welchen Nachteil hat viel Abtrieb meist? | Mehr Luftwiderstand | Weniger Halt in Kurven | Kürzere Bremsbeläge | Lauteres Getriebe | Auf der Geraden kostet das Tempo.
+? Was bewirkt ein Frontspoiler? | Er verringert den Auftrieb vorn | Er kühlt den Innenraum | Er verstärkt die Lenkung | Er senkt das Gewicht | Weniger Auftrieb vorn heißt mehr Kontrolle beim Lenken.
+! Oberseite des|Ober- als auch die Unterseite des Bauteils umströmt
+! Abrisskante
+! Abtrieb
+! Erhöhung des Luftwiderstandes
+
+@ motorwagen | history | Der erste Benz | Patent-Motorwagen Nr.1 Benz 2.jpg | Benz Patent-Motorwagen Nummer 1, Bertha Benz
+= 1886 meldete Carl Benz ein dreirädriges Fahrzeug mit Verbrennungsmotor zum Patent an.
+# Das Patent
+Am 29. Januar 1886 reichte Benz sein „Fahrzeug mit Gasmotorenbetrieb“ ein, Patentnummer 37435. Der Tag gilt als Geburtsstunde des Autos.
+# Die Technik
+Ein liegender Einzylinder mit 954 cm³ leistete 0,75 PS. Damit fuhr der Wagen bis zu 16 km/h. Vorn hatte er nur ein Rad.
+# Die erste Fernfahrt
+Im August 1888 fuhr Bertha Benz mit ihren Söhnen von Mannheim nach Pforzheim. Sie bewies damit, dass der Motorwagen im Alltag taugt.
+? Wann meldete Carl Benz seinen Motorwagen zum Patent an? | 1886 | 1866 | 1901 | 1914 | Es war der 29. Januar 1886.
+? Wie viele Räder hatte der erste Benz? | Drei | Zwei | Vier | Sechs | Vorn saß nur ein Rad.
+? Wie viel leistete sein Motor? | 0,75 PS | 7,5 PS | 25 PS | 75 PS | Das reichte für 16 km/h.
+? Wer machte 1888 die erste Fernfahrt? | Bertha Benz | Gottlieb Daimler | Henry Ford | Ferdinand Porsche | Sie fuhr mit ihren Söhnen von Mannheim nach Pforzheim.
+! 29. Januar 1886
+! 0,75 PS
+! 16 km/h
+! 954 cm³
+! 1888.{0,400}Pforzheim|Pforzheim.{0,400}1888
+
+@ modell-t | history | Ford Modell T | Ford T, Bj. 1912 (2017-07-02 Sp).JPG | Ford Modell T
+= Das Fließband machte das Auto für Millionen bezahlbar.
+# Ein Auto für viele
+Ford baute das Modell T von 1908 bis 1927, rund 15 Millionen Mal. Lange war es das meistverkaufte Auto der Welt.
+# Das Fließband
+Ab Januar 1914 kam das Auto zum Arbeiter statt umgekehrt. Die Fertigung wurde so viel schneller, dass der Preis deutlich sank.
+# Jede Farbe, solange sie schwarz ist
+Erst ab dem Modelljahr 1914 gab es nur noch Schwarz. Eine einzige Lackierstraße genügte, und der Lack war günstig und haltbar. Davor war Schwarz gar nicht lieferbar. Das Auto auf dem Foto stammt von 1912.
+# Fahrleistung
+20 PS reichten für 67 km/h.
+? Was machte das Modell T so günstig? | Die Fertigung am Fließband | Ein Motor aus Holz | Der Verzicht auf Bremsen | Staatliche Zuschüsse | Die Umstellung kam im Januar 1914.
+? Wie viele Modell T wurden etwa gebaut? | 15 Millionen | 150.000 | 1 Million | 50 Millionen | Zwischen 1908 und 1927.
+? Warum gab es ab 1914 nur Schwarz? | Eine Lackierstraße genügte | Andere Farben waren verboten | Schwarz wog weniger | Die Käufer stimmten ab | Der Lack war außerdem günstig und langlebig.
+? Wie schnell fuhr das Modell T? | 67 km/h | 25 km/h | 110 km/h | 160 km/h | Dafür reichten 20 PS.
+! Zwischen 1908 und 1927.{0,60}15 Millionen
+! 14. Januar 1914
+! nur schwarze Karosserieteile
+! vorher war schwarz nicht als lieferbare Farbe
+! 67 km/h
+
+@ kaefer | history | VW Käfer | VW Käfer Baujahr 1966.jpg | VW Käfer
+= Über 21,5 Millionen Stück: Der Käfer löste das Modell T als meistverkauftes Auto ab.
+# Der Auftrag
+1934 bekam Ferdinand Porsche den Auftrag, einen günstigen Wagen für alle zu entwickeln. Die Nationalsozialisten warben damit unter dem Namen KdF-Wagen. Im Krieg baute das Werk aber vor allem Militärfahrzeuge.
+# Neustart
+Die Serienfertigung für zivile Käufer begann erst nach dem Krieg, unter britischer Verwaltung in Wolfsburg.
+# Die Technik
+Ein luftgekühlter Vierzylinder-Boxer sitzt im Heck und treibt die Hinterräder an.
+# Das Ende
+Im Sommer 2003 lief in Mexiko der letzte Käfer vom Band.
+? Wo sitzt der Motor des Käfers? | Im Heck | Vorn quer | Vorn längs | Unter dem Fahrersitz | Er treibt die Hinterräder an.
+? Welche Bauart hat der Motor? | Luftgekühlter Vierzylinder-Boxer | Reihensechszylinder | Wassergekühlter V4 | Zweizylinder-Diesel | Luftkühlung heißt: kein Kühlwasser, das einfrieren kann.
+? Wann wurde der letzte Käfer gebaut? | 2003 | 1978 | 1989 | 2010 | Die letzten Käfer kamen aus Mexiko.
+? Wer entwickelte den Käfer im Auftrag? | Ferdinand Porsche | Carl Benz | Felix Wankel | Enzo Ferrari | Der Auftrag stammt von 1934.
+! 22. Juni 1934
+! luftgekühltem Vierzylinder - Boxermotor und Heckantrieb
+! über 21,5 Millionen
+! Sommer 2003
+! Mexiko
+! britische
+
+@ wankel | history | Wankelmotor | Wankel Rotationskolbenmotor (1).jpg | Wankelmotor
+= Statt Kolben, die auf und ab gehen, dreht sich eine dreieckige Scheibe.
+# So funktioniert er
+Ein Läufer mit drei gewölbten Seiten dreht sich in einem ovalen Gehäuse. Zwischen Läufer und Wand entstehen drei Kammern. In jeder laufen Ansaugen, Verdichten, Zünden und Ausstoßen ab. Ventile braucht er nicht.
+# Vorteile
+Er ist klein und leicht und läuft fast ohne Vibrationen.
+# Nachteile
+Die Dichtleisten an den Ecken des Läufers sind stark belastet. Dazu kommt ein hoher Verbrauch.
+# Berühmte Autos
+NSU zeigte 1967 den Ro 80. Mazda baute den RX-7 von 1978 bis 2002 und gewann 1991 mit dem 787B die 24 Stunden von Le Mans.
+? Was dreht sich im Wankelmotor? | Ein dreieckiger Läufer | Ein runder Kolben | Eine Kette aus Ventilen | Ein Turbinenrad | Seine drei Seiten bilden drei Kammern.
+? Welches Bauteil gilt als Schwachstelle? | Die Dichtleisten | Der Zahnriemen | Die Ventile | Die Pleuelstangen | Ventile und Pleuel hat er gar nicht.
+? Welche Marke gewann 1991 mit Wankelmotor in Le Mans? | Mazda | NSU | Porsche | Toyota | Der Siegerwagen war der 787B.
+? Welches deutsche Auto bekam 1967 einen Wankelmotor? | NSU Ro 80 | Opel Kadett | BMW 2002 | Audi 100 | Vorgestellt wurde er auf der IAA in Frankfurt.
+! 1967 wurde der NSU Ro 80
+! gewann Mazda 1991 das 24-Stunden-Rennen von Le Mans
+! Dichtleiste
+! 1978 den Zweischeiben-KKM RX-7
+! 2002 den letzten RX-7
+
+@ formel-1 | motorsport | Formel 1 | 2015 Malaysian GP opening lap.jpg | Formel 1
+= Die Königsklasse: einsitzige Rennwagen, die nur für diesen Zweck gebaut werden.
+# Weltmeisterschaft
+Seit 1950 wird um den Fahrertitel gefahren. Seit 1958 gibt es zusätzlich einen Titel für das beste Team, die Konstrukteurswertung.
+# Der Name
+„Formel“ meint das Regelwerk. Alle Autos müssen denselben technischen Vorgaben entsprechen.
+# Der Antrieb
+Seit 2014 fährt die Formel 1 mit V6-Turbomotoren mit 1,6 Litern Hubraum, unterstützt von einem Hybridsystem. Es gewinnt Energie zurück und gibt sie beim Beschleunigen wieder ab.
+# Eine Serie
+Mercedes gewann von 2014 bis 2021 acht Konstrukteurstitel in Folge.
+? Seit wann gibt es die Fahrerweltmeisterschaft? | 1950 | 1923 | 1973 | 1984 | Der Titel für Konstrukteure kam 1958 dazu.
+? Was bedeutet „Formel“ im Namen? | Das technische Regelwerk | Die Form der Autos | Eine Reifenmischung | Die Startreihenfolge | Alle Autos folgen denselben Vorgaben.
+? Welcher Motor steckt seit 2014 in den Autos? | 1,6-Liter-V6-Turbo mit Hybrid | 3,0-Liter-V10-Sauger | 2,4-Liter-V8-Sauger | 4,0-Liter-Boxer | V10 und V8 fuhren in den Jahren davor.
+? Wer gewann von 2014 bis 2021 jede Konstrukteurswertung? | Mercedes | Ferrari | McLaren | Williams | Das waren acht Titel in Folge.
+! seit der Saison 1958
+! 1950 wurde dann die Automobil-Weltmeisterschaft
+! acht Konstrukteurstiteln in Folge von 2014 bis 2021
+! 1,6-Liter-V6-Turbo-Hybrid
+! 3,0-Liter-V10
+
+@ le-mans | motorsport | 24 Stunden von Le Mans | 1966 24 Hours of Le Mans 2 (4770980771).jpg | 24-Stunden-Rennen von Le Mans
+= Ein Tag und eine Nacht Vollgas: Es gewinnt, wer die weiteste Strecke schafft.
+# Das Rennen
+Seit 1923 fahren Teams auf dem Circuit des 24 Heures in Frankreich. Mehrere Fahrer wechseln sich ab. Ein Teil der gut 13 km langen Strecke ist sonst normale Straße.
+# Die lange Gerade
+Auf der Hunaudières-Geraden fuhren Autos vor 1990 über 400 km/h. Seitdem bremsen Schikanen das Tempo.
+# Labor für Technik
+2006 siegte mit dem Audi R10 TDI erstmals ein Diesel. 2012 folgte mit dem Audi R18 e-tron quattro der erste Hybrid. Mazda gewann 1991 mit einem Wankelmotor.
+# Rekordsieger
+Porsche ist mit 19 Siegen der erfolgreichste Hersteller. Das Foto zeigt einen Ford GT40 beim Rennen 1966.
+? Welcher Hersteller hat Le Mans am häufigsten gewonnen? | Porsche | Ferrari | Audi | Ford | Es sind 19 Gesamtsiege.
+? Mit welchem Antrieb siegte Audi 2006 erstmals? | Diesel | Hybrid | Wankel | Elektro | Der R10 TDI war der erste Diesel-Sieger.
+? Wie lang ist eine Runde ungefähr? | Gut 13 km | 5 km | 21 km | 42 km | Teile davon sind normale Landstraße.
+? Seit wann gibt es das Rennen? | 1923 | 1950 | 1984 | 1899 | Nur wenige Rennen sind älter.
+! Porsche mit 19 Siegen
+! 2006 gewann erstmals.{0,60}Audi R10 TDI
+! Audi R18 e-tron quattro erstmals ein Fahrzeug mit Hybridantrieb
+! seit 1923 jährlich
+! über 400 km/h
+! öffentlichen Landstraßen
+
+@ gruppe-b | motorsport | Gruppe B | Stig Blomqvist - 2007 Race of Champions 4.jpg | Gruppe B
+= Die wildeste Zeit des Rallyesports, beendet nach schweren Unfällen.
+# Die Regeln
+Ab 1982 genügten 200 straßentaugliche Autos für die Zulassung. Die Hersteller konnten nahezu reine Rennwagen bauen.
+# Die Autos
+Allrad, Turbo und bis zu 550 PS: Audi Sport quattro S1, Peugeot 205 Turbo 16, Lancia Delta S4 und Ford RS200. Das Foto zeigt den Sport quattro S1.
+# Das Ende
+1986 starben Zuschauer bei der Rallye Portugal. Bei der Rallye Korsika verunglückten Henri Toivonen und Sergio Cresto im Lancia tödlich. Nach der Saison wurden die Autos für die Rallye-WM verboten.
+? Wie viele Straßenautos verlangte die Gruppe B? | 200 | 5.000 | 25 | 1.000 | So konnten die Hersteller fast reine Rennwagen bauen.
+? Wann endete die Gruppe B in der Rallye-WM? | Nach der Saison 1986 | Nach der Saison 1979 | Nach der Saison 1994 | Nach der Saison 2002 | Auslöser waren mehrere schwere Unfälle.
+? Welches Auto fuhr in der Gruppe B? | Peugeot 205 Turbo 16 | Subaru Impreza WRC | Mitsubishi Lancer Evo | VW Polo WRC | Die anderen kamen erst in späteren Klassen.
+? Wie viel Leistung hatten die stärksten Autos etwa? | 550 PS | 150 PS | 250 PS | 1.500 PS | Meist verteilt auf alle vier Räder.
+! seit 1982
+! nur noch 200 straßentaugliche
+! bis zu 550 PS
+! für die Rallye-Weltmeisterschaft verboten
+! Toivonen
+! Zuschauer
+
+@ nordschleife | motorsport | Nordschleife | Trazado Nordschleife.jpg | Nordschleife
+= Über 20 Kilometer durch die Eifel: Die Rennstrecke, auf der Autos ihren Ruf erwerben.
+# Zahlen
+Die Runde ist 20,832 km lang und hat offiziell 73 Kurven. Eröffnet wurde sie 1927.
+# Grüne Hölle
+Den Namen verdankt sie dem Rennfahrer Jackie Stewart.
+# Abschied der Formel 1
+1976 verunglückte Weltmeister Niki Lauda hier schwer. Danach kehrte die Formel 1 nicht mehr auf die Nordschleife zurück.
+# Rekord
+Die schnellste Runde fuhr Timo Bernhard im Porsche: 5 Minuten und 19,5 Sekunden.
+? Wie lang ist die Nordschleife? | Rund 20,8 km | Rund 5,1 km | Rund 13 km | Rund 32 km | Genau sind es 20,832 km.
+? Wer gab ihr den Namen „Grüne Hölle“? | Jackie Stewart | Michael Schumacher | Niki Lauda | Walter Röhrl | Stewart war Formel-1-Weltmeister.
+? Welcher Weltmeister verunglückte dort 1976 schwer? | Niki Lauda | Ayrton Senna | Alain Prost | Juan Manuel Fangio | Danach fuhr die Formel 1 dort nicht mehr.
+? In welcher Region liegt sie? | In der Eifel | Im Schwarzwald | Im Harz | In den Alpen | Sie gehört zum Nürburgring.
+! 20832 km lang, hat offiziell 73 Kurven
+! Jackie Stewart
+! Niki Lauda am 1. August 1976
+! 5:19546 min \\( Timo Bernhard
+! Eifel
+
+@ dtm | motorsport | DTM | DTM Meisterauto 1992.jpg | Deutsche Tourenwagen-Masters
+= Deutschlands bekannteste Tourenwagenserie, mit zwei Leben.
+# Das erste Leben
+Von 1984 bis 1996 fuhren Rennwagen, die ihren Straßenversionen ähnlich sahen. Das Foto zeigt einen Mercedes 190 E aus dem Jahr 1992.
+# Das zweite Leben
+Im Jahr 2000 startete die Serie neu, als Deutsche Tourenwagen-Masters.
+# Heute
+Seit 2021 fahren GT3-Autos, also Rennversionen von Sportwagen wie Porsche 911, Mercedes-AMG GT oder Lamborghini. Seit 2023 veranstaltet der ADAC die DTM.
+? Welche Autos fahren seit 2021 in der DTM? | GT3-Autos | Formel-Rennwagen | Rallyeautos | Serienautos ohne Umbau | GT3 sind Rennversionen von Sportwagen.
+? Wann startete die neue DTM? | 2000 | 1984 | 1996 | 2010 | Die erste Serie war Ende 1996 eingestellt worden.
+? Wofür steht DTM seit dem Neustart? | Deutsche Tourenwagen-Masters | Deutsche Turbo-Meisterschaft | Deutscher Test-Marathon | Deutsche Team-Meile | Davor hieß es Deutsche Tourenwagen-Meisterschaft.
+? Wer veranstaltet die DTM seit 2023? | Der ADAC | Der TÜV | Die FIA | Mercedes-Benz | Er übernahm die Serie von der bisherigen Dachorganisation.
+! ursprüngliche DTM/ITC 1984–1996
+! seit 2023 vom ADAC|2023 vom ADAC veranstaltet
+! 2021 entsprechend dem neu geltenden GT3-Reglement
+! Nachfolger der Ende 1996 eingestellten
+! Mercedes 190E DTM von 1992
 """
 
 

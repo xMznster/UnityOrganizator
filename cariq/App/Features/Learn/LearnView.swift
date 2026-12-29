@@ -47,7 +47,7 @@ struct LearnView: View {
         let done = lessons.filter { $0.isComplete(for: app.progress) }.count
         return VStack(alignment: .leading, spacing: Theme.gap) {
             HStack(alignment: .firstTextBaseline) {
-                SectionHeader(title: "Technik", detail: "\(done) von \(lessons.count)")
+                SectionHeader(title: "Lektionen", detail: "\(done) von \(lessons.count)")
                 NavigationLink("Alle ansehen") { LessonListView() }.font(.subheadline).accessibilityIdentifier("allLessons")
             }
             ScrollView(.horizontal) {

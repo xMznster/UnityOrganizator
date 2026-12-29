@@ -84,7 +84,7 @@ extension Focus {
         case .review: "Wiederholen"
         case .engines: "Motor-Experte"
         case .compare: "Vergleiche"
-        case .technology: "Technik-Quiz"
+        case .technology: "Wissensquiz"
         case .lesson(let id): catalog.lesson(id)?.title ?? id
         case .job(let job): job.title
         case .endless: "Endlos"
@@ -223,7 +223,7 @@ extension Focus {
         case .engines: "Leistung, Hubraum, Bauform und Motorcode"
         case .compare: "Zwei Autos: Welches ist stärker oder schneller?"
         case .facelift: "Erkenne die Modellpflege am Foto"
-        case .technology: "Turbo, Getriebe, Antrieb, Abgas und mehr"
+        case .technology: "Fragen aus allen Lektionen"
         case .lesson: "Fragen zu dieser Lektion"
         case .job(let job): job.area.topics
         case .endless: "Fragen aus allem, bis \(Economy.endlessLives) Antworten falsch sind"
@@ -305,6 +305,9 @@ extension Lesson.Category {
         case .gearbox: "Getriebe"
         case .drive: "Antrieb"
         case .chassis: "Fahrwerk und Bremsen"
+        case .tuning: "Tuning"
+        case .history: "Geschichte"
+        case .motorsport: "Motorsport"
         }
     }
 }
@@ -393,7 +396,7 @@ extension WeeklyMission {
         switch kind {
         case .correctAnswers: "\(goal) Fragen richtig beantworten"
         case .learningDays: "An \(goal) Tagen lernen"
-        case .topicRounds: "\(goal) Runden zu Technik, Motoren, Vergleichen oder Facelifts"
+        case .topicRounds: "\(goal) Runden zu Wissen, Motoren, Vergleichen oder Facelifts"
         case .jobs: "\(goal) Aufträge in der Werkstatt erledigen"
         case .perfectRounds: "\(goal) Runden ohne Fehler"
         }

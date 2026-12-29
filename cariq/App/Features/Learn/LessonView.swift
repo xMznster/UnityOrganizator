@@ -1,7 +1,7 @@
 import CariqKit
 import SwiftUI
 
-/// All technical lessons by category.
+/// All lessons by category.
 struct LessonListView: View {
     @Environment(AppModel.self) private var app
 
@@ -26,7 +26,7 @@ struct LessonListView: View {
             .padding(.vertical, 12)
         }
         .screenBackground()
-        .navigationTitle("Technik")
+        .navigationTitle("Lektionen")
         .navigationBarTitleDisplayMode(.inline)
     }
 }

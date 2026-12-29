@@ -393,7 +393,7 @@ private func shipped() throws -> Catalog {
 
     @Test func lessons() throws {
         let catalog = try shipped()
-        #expect(catalog.lessons.count == 20)
+        #expect(catalog.lessons.count == 32)
         for lesson in catalog.lessons {
             #expect(!lesson.sections.isEmpty && !lesson.sources.isEmpty && lesson.questions.count >= 4, "\(lesson.id)")
             #expect(FileManager.default.fileExists(atPath: catalogFolder.appending(path: "photos/\(lesson.photo.file)").path), "\(lesson.id)")
