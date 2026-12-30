@@ -111,3 +111,6 @@ article { display: grid; gap: 6px; -webkit-user-select: text; user-select: text;
 dialog { width: min(340px, calc(100% - 40px)); margin: auto; padding: 22px; border: 0; border-radius: 26px; background: var(--raised); color: var(--text); } dialog::backdrop { background: rgb(0 0 0 / .6); } dialog h2 { outline: none; } dialog p { color: var(--second); margin: 8px 0 18px; font-size: .9375rem; } dialog .plain { margin-top: 4px; }
 @media (max-height: 600px) and (orientation: landscape) { .play { height: auto; min-height: 100%; } .opts { flex: none; } .media { max-height: 60vh; } .duel { grid-template: 220px / 1fr 1fr; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+.switch { display: flex; align-items: center; gap: 14px; width: 100%; } .switch span { flex: 1; display: grid; gap: 3px; } .switch small { color: var(--second); }
+.switch i { width: 52px; height: 32px; flex: none; border-radius: 16px; padding: 3px; background: var(--line); transition: background .2s; } .switch i::before { content: ""; display: block; width: 26px; height: 26px; border-radius: 50%; background: var(--text); transition: transform .2s; } .switch[aria-checked=true] i { background: var(--accent); } .switch[aria-checked=true] i::before { transform: translateX(20px); background: var(--on); }

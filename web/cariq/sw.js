@@ -5,7 +5,7 @@ const MEDIA = "cariqmedia-1";
 const ASSETS = [
   "./", "index.html", "styles.css", "manifest.webmanifest", "catalog/catalog.json",
   "fonts/archivo.woff2", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png",
-  "js/app.js", "js/game.js", "js/icons.js", "js/sound.js", "js/text.js", "js/ui.js", "js/views.js",
+  "js/app.js", "js/effects.js", "js/game.js", "js/icons.js", "js/sound.js", "js/text.js", "js/ui.js", "js/views.js",
   "js/core/catalog.js", "js/core/planner.js", "js/core/progress.js", "js/core/round.js", "js/core/store.js", "js/core/util.js",
 ];
 self.addEventListener("install", (e) => e.waitUntil(caches.open(VERSION).then((c) => c.addAll(ASSETS.map((u) => new Request(u, { cache: "reload" }))))));

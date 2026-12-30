@@ -7,6 +7,7 @@ import * as S from "./core/store.js";
 import * as V from "./views.js";
 import { Game } from "./game.js";
 import * as sound from "./sound.js";
+import { effects, play } from "./effects.js";
 
 const $ = (s) => document.querySelector(s), view = $("#view"), tabs = $("#tabs"), note = $("#note"), MEDIA = "cariqmedia-1";
 const TABS = [["start", "Start", "start", V.start], ["lernen", "Lernen", "learn", V.learn], ["garage", "Garage", "garage", V.garage], ["werkstatt", "Werkstatt", "workshop", V.workshop], ["profil", "Profil", "me", V.me]];
@@ -23,6 +24,8 @@ const app = {
   },
 };
 function memo(key, value) { try { if (value === undefined) return localStorage.getItem(`cariq.${key}`); localStorage.setItem(`cariq.${key}`, value); } catch { return null; } }
+
+effects.on = memo("effects") !== "0";
 
 /* ---------- Hinweise ---------- */
 let timer;
@@ -69,23 +72,26 @@ function render() {
   patch(tabs, html`${TABS.map(([id, label, symbol]) => html`<a href="#/${id}" ${id === tab ? html`aria-current="page"` : ""}>${icon(symbol)}${label}</a>`)}`);
   const field = $("[data-input=search]"); if (field && field !== document.activeElement && field.value !== app.query) field.value = app.query;
 }
-addEventListener("hashchange", route);
+addEventListener("hashchange", () => app.p && route());
 sound.player.changed = () => app.cat && render();
 
 /* ---------- Aktionen ---------- */
 const buzz = () => navigator.vibrate?.(12);
+/** Der Ton zum Rundenende: das Wichtigste zuerst, nie zwei übereinander. */
+const finale = () => { const r = game.r, half = r.correct * 2 >= r.total; play(r.unlocked.length ? "unlock" : P.level(app.p.xp).number > game.before ? "level" : r.jobPay > 0 ? "coins" : P.isPerfect(r) && game.focus !== "endless" ? "perfect" : r.isRecord || half ? "done" : "tap"); };
 const actions = {
   back, hush: () => say(), hideHint: () => { app.installHint = false; memo("hint", "1"); render(); },
-  daily: () => { if (P.claimDaily(app.p, app.today())) { app.save(); buzz(); } render(); },
-  claim: (id) => { const g = [...P.challenges(app.cat, app.today()), ...P.missions(app.day)].find((x) => x.id === id); if (g && P.claimGoal(app.p, g, app.day)) { app.save(); buzz(); } render(); },
-  difficulty: (d) => { app.p.difficulty = d; app.save(); render(); },
-  rarity: (r) => { app.rarity = r; render(); },
-  upgrade: (a) => { if (P.upgrade(app.p, a)) { app.reached = P.collectAchievements(app.cat, app.p, Date.now()); app.save(); buzz(); } render(); },
+  daily: () => { if (P.claimDaily(app.p, app.today())) { app.save(); buzz(); play("coins"); } render(); },
+  claim: (id) => { const g = [...P.challenges(app.cat, app.today()), ...P.missions(app.day)].find((x) => x.id === id); if (g && P.claimGoal(app.p, g, app.day)) { app.save(); buzz(); play("coins"); } render(); },
+  difficulty: (d) => { play("tap"); app.p.difficulty = d; app.save(); render(); },
+  rarity: (r) => { play("tap"); app.rarity = r; render(); },
+  upgrade: (a) => { if (P.upgrade(app.p, a)) { app.reached = P.collectAchievements(app.cat, app.p, Date.now()); app.save(); buzz(); play("build"); } render(); },
+  effects: () => { effects.on = !effects.on; memo("effects", effects.on ? "1" : "0"); play("right"); render(); },
   sound: (file) => sound.toggle(file).catch(() => say(navigator.onLine ? "Die Aufnahme ließ sich nicht abspielen. Tippe noch einmal." : "Diese Aufnahme ist noch nicht auf dem Gerät, und du bist offline.")),
-  choose: (id) => { game.choose(id); buzz(); render(); const el = $(".opt.right"); el?.scrollIntoView({ block: "nearest" }); },
-  next: () => { game.next(); render(); $("#view .play h1")?.scrollIntoView({ block: "nearest" }); },
-  again: () => { game.start(); render(); },
-  quit: () => { if (game && game.focus === "endless" && game.r.total && !game.done) { game.end(); render(); } else back(); },
+  choose: (id) => { if (game.chosen != null) return; game.choose(id); if (game.chosen == null) return; buzz(); play(id === game.q.answerID ? "right" : "wrong"); render(); const el = $(".opt.right"); el?.scrollIntoView({ block: "nearest" }); },
+  next: () => { game.next(); if (game.done) finale(); else play("tap"); render(); $("#view .play h1")?.scrollIntoView({ block: "nearest" }); },
+  again: () => { play("tap"); game.start(); render(); },
+  quit: () => { if (game && game.focus === "endless" && game.r.total && !game.done) { game.end(); finale(); render(); } else back(); },
   offline: () => (app.offline.busy ? (app.offline.busy = false, render()) : loadAll()),
   async backup() {
     const file = new File([S.backup(app.p)], `cariq-${new Date().toISOString().slice(0, 10)}.json`, { type: "application/json" });
