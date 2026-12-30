@@ -152,7 +152,7 @@ private struct PhotoCreditsView: View {
                     if let sound = car.generation.sound { credit(car.fullName, sound.author, sound.license, sound.pageURL) }
                 }
             } header: {
-                Text("Motorsounds von Wikimedia Commons, gekürzt und in der Lautstärke angeglichen.").textCase(nil)
+                Text("Motorsounds von Wikimedia Commons und archive.org, gekürzt und in der Lautstärke angeglichen.").textCase(nil)
             }
             Section("Lektionen") {
                 ForEach(app.catalog.lessons) { credit($0.title, $0.photo) }

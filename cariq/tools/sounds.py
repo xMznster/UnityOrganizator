@@ -1,5 +1,5 @@
 """Recordings of engine and exhaust on Wikimedia Commons: vehicle ID, version that was recorded,
-its engine layout, file on Commons, second at which the excerpt starts.
+its engine layout, file on Commons, start and length of the excerpt in seconds.
 
 Only recordings whose title or description names the generation beyond doubt. Left out: aftermarket exhausts,
 race versions, videos with several cars, and names that fit more than one generation (RX-7, MX-5, Elise, Golf GTI …).

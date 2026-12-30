@@ -18,13 +18,12 @@ from details import DETAILS
 from photo_picks import picks
 from engines import plain_text, variants
 from lessons import lessons
-from sounds import SOUNDS
+from sounds import ELSEWHERE, SOUNDS
 from vehicles import BRANDS, vehicles
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../App/Resources/Catalog")
 TODAY = datetime.date.today().strftime("%d.%m.%Y")
 FREE = re.compile(r"^(cc0|cc[- ]by([- ]sa)?[- ]?\d|public domain|pd\b|copyrighted free use|fal|free art|attribution)", re.I)
-SECONDS = 10  # length of an engine recording
 
 
 def text_of(fragment):
@@ -87,20 +86,20 @@ def details(entry, title):
     return result
 
 
-def sound(vehicle, version, layout, title, start):
-    """An excerpt of SECONDS from `start`, mono, equally loud for every car."""
+def sound(vehicle, version, layout, title, start, length):
+    """An excerpt of `length` seconds from `start`, mono, equally loud for every car."""
     path = f"{OUT}/sounds/{vehicle}.m4a"
     if not os.path.exists(path):
         os.makedirs(f"{OUT}/sounds", exist_ok=True)
         with tempfile.NamedTemporaryFile(suffix=os.path.splitext(title)[1]) as source:
-            source.write(commons.fetch(commons.original_url(title), media=True))
+            source.write(commons.fetch(title if title in ELSEWHERE else commons.original_url(title), media=True))
             source.flush()
-            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(start), "-t", str(SECONDS), "-i", source.name, "-vn", "-ac", "1", "-ar", "44100",
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(start), "-t", str(length), "-i", source.name, "-vn", "-ac", "1", "-ar", "44100",
                             "-af", "loudnorm=I=-16:TP=-1.5:LRA=11,aresample=44100,afade=t=in:d=0.15,areverse,afade=t=in:d=0.6,areverse",
                             "-c:a", "aac", "-b:a", "80k", "-map_metadata", "-1", "-movflags", "+faststart", path], check=True)
-    who, name, url = credit(title)
+    who, name, url, page = ELSEWHERE.get(title) or (*credit(title), page_url("File:" + title))
     entry = dict(file=f"{vehicle}.m4a", version=version, layout=layout, author=re.sub(r"\s*\(YouTube\)$", "", who), license=name,
-                 pageURL=page_url("File:" + title))
+                 pageURL=page)
     if url:
         entry["licenseURL"] = url
     return entry
