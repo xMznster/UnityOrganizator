@@ -3,7 +3,7 @@ name: PWA (GitHub Pages)
 on:
   push:
     branches: [main]
-    paths: ["web/**", ".github/workflows/pages.yml"]
+    paths: ["web/**", "cariq/App/Resources/Catalog/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
@@ -33,6 +33,13 @@ jobs:
           sed -i "s/const VERSION = \".*\";/const VERSION = \"uv-${GITHUB_SHA::8}\";/" web/sw.js
           sed -i "s/const VERSION = \".*\";/const VERSION = \"org-${GITHUB_SHA::8}\";/" web/board/sw.js
           sed -i "s/const VERSION = \".*\";/const VERSION = \"fal-${GITHUB_SHA::8}\";/" web/falter/sw.js
+          sed -i "s/const VERSION = \".*\";/const VERSION = \"cariq-${GITHUB_SHA::8}\";/" web/cariq/sw.js
+      # Im Repository ist web/cariq/catalog nur ein Verweis auf den Katalog der nativen App.
+      - name: Copy CARIQ catalogue (photos, sounds, data)
+        run: |
+          rm web/cariq/catalog
+          cp -r cariq/App/Resources/Catalog web/cariq/catalog
+          test -s web/cariq/catalog/catalog.json
       - uses: actions/configure-pages@v5
         with:
           enablement: true

@@ -1,0 +1,82 @@
+name: CARIQ
+
+on:
+  push:
+    paths: ["cariq/**", ".github/workflows/cariq.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: cariq-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  kit:
+    name: CariqKit tests (Linux)
+    runs-on: ubuntu-latest
+    container: swift:6.0
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift test --package-path cariq/Packages/CariqKit
+
+  ios:
+    name: iOS app (build, UI tests, IPA)
+    runs-on: macos-15
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: cariq
+    steps:
+      - uses: actions/checkout@v4
+      - name: Newest stable Xcode
+        run: |
+          LATEST=$(ls -d /Applications/Xcode*.app | grep -viE "beta|rc" | sort -V | tail -1)
+          sudo xcode-select -s "$LATEST"
+          xcodebuild -version
+      - name: Unsigned device build
+        run: |
+          xcodebuild -project CARIQ.xcodeproj -scheme CARIQ -destination 'generic/platform=iOS' -configuration Release \
+            -derivedDataPath dd CODE_SIGNING_ALLOWED=NO build > device.log 2>&1 || { grep -E "error:|Stack dump:|Please submit a bug report" -A14 device.log | cut -c1-600 | head -150; tail -20 device.log; exit 1; }
+          grep -E "warning:" device.log | sort -u | head -30 || true
+          mkdir -p ipa/Payload && cp -R dd/Build/Products/Release-iphoneos/CARIQ.app ipa/Payload/
+          (cd ipa && zip -qry ../CARIQ-unsigned.ipa Payload) && ls -lh CARIQ-unsigned.ipa
+      - name: UI tests
+        # Also after a failed device build: one run should report everything that is wrong.
+        if: success() || failure()
+        run: |
+          DEST=$(xcrun simctl list devices available | grep -E "iPhone [0-9]+ Pro \(" | tail -1 | sed -E 's/.*\(([0-9A-F-]{36})\).*/\1/')
+          xcodebuild test -project CARIQ.xcodeproj -scheme CARIQ -destination "id=$DEST" -derivedDataPath dd \
+            -resultBundlePath TestResults.xcresult CODE_SIGNING_ALLOWED=NO > test.log 2>&1 \
+            || { grep -A14 "Stack dump:" test.log | cut -c1-600 | head -40; grep -E "error:|Test Case.*(failed|passed)" test.log | head -60; tail -15 test.log; exit 1; }
+          grep -E "Test Case.*passed" test.log
+      - name: Crash reports
+        if: failure()
+        run: |
+          sleep 20  # macOS writes them with a delay
+          for f in ~/Library/Logs/DiagnosticReports/CARIQ*.ips; do
+            [ -e "$f" ] || { echo "none"; break; }
+            python3 - "$f" <<'PY'
+          import json, sys
+          report = json.loads(open(sys.argv[1]).read().split("\n", 1)[1])
+          print("CRASH", sys.argv[1].split("/")[-1], report.get("exception"), report.get("termination"), report.get("asi"))
+          images = report["usedImages"]
+          for thread in report["threads"]:
+              if thread.get("triggered"):
+                  for frame in thread["frames"][:45]:
+                      print("CRASH", images[frame["imageIndex"]].get("name"), frame.get("symbol"), frame.get("sourceFile", ""), frame.get("sourceLine", ""))
+          PY
+          done
+      - name: Screenshots
+        if: always()
+        run: |
+          mkdir -p screenshots
+          [ -d TestResults.xcresult ] && xcrun xcresulttool export attachments --path TestResults.xcresult --output-path screenshots || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cariq-screenshots
+          path: cariq/screenshots
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CARIQ-unsigned-ipa
+          path: cariq/CARIQ-unsigned.ipa

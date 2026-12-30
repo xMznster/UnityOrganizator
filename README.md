@@ -32,6 +32,12 @@ Eigenständige, minimalistische Board-App (PWA) im selben Repository: **https://
 Tastatur: `N` neue Karte/neues Board · `F` oder `/` filtern · `Esc` schließen · `⌘/Strg+S` sofort speichern.
 Lokal starten: `cd web && python3 -m http.server 8000` → http://localhost:8000/board/ · Tests: `node --test web/test/board.test.mjs`
 
+## CARIQ – Autos erkennen und verstehen (`web/cariq/`)
+
+Eigenständige App (PWA) im selben Repository: **https://xmznster.github.io/UnityOrganizator/cariq/** → in Safari „Zum Home-Bildschirm“. Sie hat dieselben Inhalte wie die native App in [`cariq/`](cariq/README.md); der Fortschritt wird zwischen beiden nicht übertragen.
+
+Lokal starten: `cd web && python3 -m http.server 8000` → http://localhost:8000/cariq/ · Tests: `node --test web/test/cariq.test.mjs`
+
 ## Falter – Disziplin als Garten (`web/falter/`)
 
 Eigenständige App (PWA) im selben Repository: **https://xmznster.github.io/UnityOrganizator/falter/** → in Safari „Zum Home-Bildschirm“.

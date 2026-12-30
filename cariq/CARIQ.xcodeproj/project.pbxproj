@@ -1,0 +1,422 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		3CC6271B8B35D3F1BEA71359 /* CariqKit in Frameworks */ = {isa = PBXBuildFile; productRef = 8101A228584DBF71564FBA16 /* CariqKit */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		6CFEDD824360F3DFC308E6EC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A3F48F408883EC6349D7EEC8 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1DAB6B696899BABCDBBB9378;
+			remoteInfo = CARIQ;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		B8A94B57FEDE3C8B4DC75D08 /* CARIQ.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CARIQ.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		1C01C2340629C9463D0C855A /* CARIQUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CARIQUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		BD51CA3031ED5A0EEEEEC8F5 /* Exceptions for "App" folder in "CARIQ" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 1DAB6B696899BABCDBBB9378 /* CARIQ */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		6F89024A658BF30973782BDF /* App */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				BD51CA3031ED5A0EEEEEC8F5 /* Exceptions for "App" folder in "CARIQ" target */,
+			);
+			explicitFolders = (
+				Resources/Catalog,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		1D74D004074761A5AD080E13 /* UITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = UITests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		31CF18CAA026E733419A0AD4 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3CC6271B8B35D3F1BEA71359 /* CariqKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F006DA12916B89675471271A = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		6E311EB1435E738E9C27302B = {
+			isa = PBXGroup;
+			children = (
+				6F89024A658BF30973782BDF /* App */,
+				1D74D004074761A5AD080E13 /* UITests */,
+				E1F6C2E88759D1945D1F59DF /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		E1F6C2E88759D1945D1F59DF /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B8A94B57FEDE3C8B4DC75D08 /* CARIQ.app */,
+				1C01C2340629C9463D0C855A /* CARIQUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		1DAB6B696899BABCDBBB9378 /* CARIQ */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BEAE41A2158EAA84A186DE56 /* Build configuration list for PBXNativeTarget "CARIQ" */;
+			buildPhases = (
+				05EBEBD5EDFBB97D8DD14380 /* Sources */,
+				31CF18CAA026E733419A0AD4 /* Frameworks */,
+				C51918F1EBCA2E7E102E4B97 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				6F89024A658BF30973782BDF /* App */,
+			);
+			name = CARIQ;
+			packageProductDependencies = (
+				8101A228584DBF71564FBA16 /* CariqKit */,
+			);
+			productName = CARIQ;
+			productReference = B8A94B57FEDE3C8B4DC75D08 /* CARIQ.app */;
+			productType = "com.apple.product-type.application";
+		};
+		0900C3F45AC341B4E1620D7F /* CARIQUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 778240BE94A8E3DEF3025182 /* Build configuration list for PBXNativeTarget "CARIQUITests" */;
+			buildPhases = (
+				A11DAE10CE5F08A1CA82A019 /* Sources */,
+				F006DA12916B89675471271A /* Frameworks */,
+				81FF0D2C9D0C7C8E325CE836 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				72D7B0D57F5898E1F450E90F /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				1D74D004074761A5AD080E13 /* UITests */,
+			);
+			name = CARIQUITests;
+			packageProductDependencies = (
+			);
+			productName = CARIQUITests;
+			productReference = 1C01C2340629C9463D0C855A /* CARIQUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A3F48F408883EC6349D7EEC8 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					1DAB6B696899BABCDBBB9378 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					0900C3F45AC341B4E1620D7F = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = 1DAB6B696899BABCDBBB9378;
+					};
+				};
+			};
+			buildConfigurationList = A9ADA738DE8DDC827AEC719A /* Build configuration list for PBXProject "CARIQ" */;
+			developmentRegion = de;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				de,
+				en,
+				Base,
+			);
+			mainGroup = 6E311EB1435E738E9C27302B;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				3A7951C3227124E47E9CA98D /* XCLocalSwiftPackageReference "Packages/CariqKit" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = E1F6C2E88759D1945D1F59DF /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				1DAB6B696899BABCDBBB9378 /* CARIQ */,
+				0900C3F45AC341B4E1620D7F /* CARIQUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		C51918F1EBCA2E7E102E4B97 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		81FF0D2C9D0C7C8E325CE836 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		05EBEBD5EDFBB97D8DD14380 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A11DAE10CE5F08A1CA82A019 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		72D7B0D57F5898E1F450E90F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1DAB6B696899BABCDBBB9378 /* CARIQ */;
+			targetProxy = 6CFEDD824360F3DFC308E6EC /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		2301BD6AAB27DE0996459D50 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		B2A810C200FCEE2887110076 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 6.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		31A63D5A34C1251D27D2C5A8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.xmznster.cariq;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		E33A192CBBD1AF54B1FDB935 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.xmznster.cariq;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		D62A33008F238F5B21BDF617 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.xmznster.cariq.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = CARIQ;
+			};
+			name = Debug;
+		};
+		7A6917334DA42F99170700F9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.xmznster.cariq.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = CARIQ;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A9ADA738DE8DDC827AEC719A /* Build configuration list for PBXProject "CARIQ" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2301BD6AAB27DE0996459D50 /* Debug */,
+				B2A810C200FCEE2887110076 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		BEAE41A2158EAA84A186DE56 /* Build configuration list for PBXNativeTarget "CARIQ" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				31A63D5A34C1251D27D2C5A8 /* Debug */,
+				E33A192CBBD1AF54B1FDB935 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		778240BE94A8E3DEF3025182 /* Build configuration list for PBXNativeTarget "CARIQUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D62A33008F238F5B21BDF617 /* Debug */,
+				7A6917334DA42F99170700F9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		3A7951C3227124E47E9CA98D /* XCLocalSwiftPackageReference "Packages/CariqKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/CariqKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		8101A228584DBF71564FBA16 /* CariqKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 3A7951C3227124E47E9CA98D /* XCLocalSwiftPackageReference "Packages/CariqKit" */;
+			productName = CariqKit;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = A3F48F408883EC6349D7EEC8 /* Project object */;
+}
