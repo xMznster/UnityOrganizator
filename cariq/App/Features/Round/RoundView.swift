@@ -258,27 +258,33 @@ private struct QuestionView: View {
 private struct SpecSheet: View {
     let variant: EngineVariant
 
+    // No ViewThatFits and no ForEach here: during the transition iOS 26 measures the alternatives on a background thread,
+    // and a ForEach closure bound to the main actor then crashes the app.
     var body: some View {
-        // Scrolls only when large text needs more room than the photo has.
-        ViewThatFits(in: .vertical) {
-            rows
-            ScrollView { rows }
+        let sheet = variant.sheet
+        ScrollView {
+            Grid(alignment: .leading, horizontalSpacing: 16, verticalSpacing: 9) {
+                row(0, of: sheet)
+                row(2, of: sheet)
+                row(4, of: sheet)
+                row(6, of: sheet)
+            }
+            .padding(14)
         }
+        // Moves only when large text needs more room than the photo has.
+        .scrollBounceBehavior(.basedOnSize)
+        .defaultScrollAnchor(.center, for: .alignment)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Theme.surface)
     }
 
-    private var rows: some View {
-        let sheet = variant.sheet
-        return Grid(alignment: .leading, horizontalSpacing: 16, verticalSpacing: 9) {
-            ForEach(Array(stride(from: 0, to: sheet.count, by: 2)), id: \.self) { index in
-                GridRow {
-                    figure(sheet[index].name, sheet[index].value)
-                    if index + 1 < sheet.count { figure(sheet[index + 1].name, sheet[index + 1].value) }
-                }
+    @ViewBuilder private func row(_ index: Int, of sheet: [(name: String, value: String)]) -> some View {
+        if index < sheet.count {
+            GridRow {
+                figure(sheet[index].name, sheet[index].value)
+                if index + 1 < sheet.count { figure(sheet[index + 1].name, sheet[index + 1].value) }
             }
         }
-        .padding(14)
     }
 
     private func figure(_ name: String, _ value: String) -> some View {
