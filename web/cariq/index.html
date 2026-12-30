@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CARIQ</title>
+  <meta name="theme-color" content="#0D0F11">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Autos erkennen, Technik verstehen, Garage und Werkstatt ausbauen.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="CARIQ">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // iOS 26 meldet Apps vom Home-Bildschirm eine Höhe ohne Statusleiste, unten bliebe ein leerer Streifen.
+    // Dort füllt die App immer den ganzen Bildschirm, also gilt die echte Bildschirmhöhe.
+    (() => {
+      if (navigator.standalone !== true || !/iPhone|iPod/.test(navigator.userAgent)) return;
+      const root = document.documentElement, fit = () => {
+        const quer = matchMedia("(orientation: landscape)").matches, a = Math.min(screen.width, screen.height), b = Math.max(screen.width, screen.height);
+        root.style.setProperty("--full", `${quer ? a : b}px`); root.classList.add("voll");
+      };
+      fit(); addEventListener("resize", fit); addEventListener("orientationchange", () => setTimeout(fit, 300)); addEventListener("pageshow", fit);
+    })();
+  </script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <div id="note" role="status"></div>
+  <main id="view" tabindex="-1"><p class="boot">CARIQ</p></main>
+  <nav id="tabs" aria-label="Bereiche"></nav>
+  <dialog id="ask"></dialog>
+  <noscript>CARIQ braucht JavaScript.</noscript>
+</body>
+</html>

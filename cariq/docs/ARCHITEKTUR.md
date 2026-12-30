@@ -94,3 +94,12 @@ Alle Werte stehen in `Rewards.swift`. Richtige Antwort 8 oder 12 XP und 5 Credit
 Dunkle Garage, die Fotos sind das Licht. Flächen in Anthrazit, **ein** Akzent: Selektivgelb, die Farbe alter Rallye- und
 Nebelscheinwerfer. Überschriften in der breiten SF Pro, nah am Schriftzug auf einer Heckklappe. Erkennungszeichen ist der
 Drehzahlmesser als Level-Anzeige, auch im App-Icon. Farbe trägt sonst nur Bedeutung: richtig, falsch, Seltenheit.
+
+## Web-Version (`web/cariq/`)
+
+- Reines JavaScript ohne Framework und Build-Schritt. `js/core/` enthält die Spielregeln (Gegenstück zu CariqKit, getestet in `web/test/cariq.test.mjs`), `js/views.js` und `js/game.js` die Oberfläche, `js/text.js` die Texte.
+- **Regeln stehen doppelt**, in Swift und in JavaScript. Wer Belohnungen, Fragen oder Ziele ändert, ändert beide.
+- Katalog, Fotos und Sounds liegen nur einmal im Repository: `web/cariq/catalog` ist ein Verweis auf `cariq/App/Resources/Catalog`, der Workflow `pages.yml` kopiert den Inhalt beim Veröffentlichen.
+- Offline: Die App selbst liegt sofort im Speicher, Fotos und Sounds nach dem ersten Ansehen oder über „Alles laden“ im Profil. Wird eine Mediendatei unter gleichem Namen ersetzt, muss `MEDIA` in `sw.js` (und `js/app.js`) hochgezählt werden.
+- Der Fortschritt liegt in `localStorage`. Safari kann ihn löschen, deshalb gibt es Sichern und Laden als Datei.
+- Schrift Archivo (SIL OFL 1.1), Symbole Lucide (ISC).
