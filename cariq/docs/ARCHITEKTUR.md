@@ -101,5 +101,6 @@ Drehzahlmesser als Level-Anzeige, auch im App-Icon. Farbe trägt sonst nur Bedeu
 - **Regeln stehen doppelt**, in Swift und in JavaScript. Wer Belohnungen, Fragen oder Ziele ändert, ändert beide.
 - Katalog, Fotos und Sounds liegen nur einmal im Repository: `web/cariq/catalog` ist ein Verweis auf `cariq/App/Resources/Catalog`, der Workflow `pages.yml` kopiert den Inhalt beim Veröffentlichen.
 - Offline: Die App selbst liegt sofort im Speicher, Fotos und Sounds nach dem ersten Ansehen oder über „Alles laden“ im Profil. Wird eine Mediendatei unter gleichem Namen ersetzt, muss `MEDIA` in `sw.js` (und `js/app.js`) hochgezählt werden.
+- Soundeffekte erzeugt `js/effects.js` zur Laufzeit mit Web Audio, es gibt dafür keine Dateien. Die native App hat keine.
 - Der Fortschritt liegt in `localStorage`. Safari kann ihn löschen, deshalb gibt es Sichern und Laden als Datei.
 - Schrift Archivo (SIL OFL 1.1), Symbole Lucide (ISC).

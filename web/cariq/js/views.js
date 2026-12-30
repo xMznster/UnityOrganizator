@@ -7,6 +7,7 @@ import * as T from "./text.js";
 import { RARITIES, CATEGORIES, NEEDED, plain, matches } from "./core/catalog.js";
 import { weekday } from "./core/util.js";
 import { player } from "./sound.js";
+import { effects } from "./effects.js";
 
 export const roundLink = (focus) => `#/runde/${encodeURIComponent(focus)}`;
 const grid = (cars) => html`<div class="grid">${cars.map((c) => tile(c, T.RARITY[c.g.rarity]))}</div>`;
@@ -143,6 +144,7 @@ export function me(app) {
     <section>${head("Erfolge", `${Object.keys(p.achievements).length} von ${P.ACHIEVEMENTS.length}`)}<div class="card list"><div class="rows pad">${open.map((a) => achievementRow(app, a))}</div>${more("#/erfolge", "Alle Erfolge")}</div></section>
     ${topics.some((t) => t[0] !== "mixed") && html`<section data-key="topics">${head("Trefferquote nach Thema")}<div class="card rows">${topics.map(([t, s]) => quota(t === "mixed" ? "Autos erkennen" : T.topicTitle(cat, t), s.correct, s.answered))}</div></section>`}
     ${brands.length > 0 && html`<section data-key="brands">${head("Trefferquote nach Marke")}<div class="card rows">${brands.map((m) => quota(m.maker.name, m.correct, m.answered))}</div></section>`}
+    <section data-key="sound">${head("Ton")}<button class="card switch" role="switch" aria-checked="${String(effects.on)}" data-act="effects"><span><b>Soundeffekte</b><small>Der Stummschalter am iPhone schaltet sie auch aus.</small></span><i></i></button></section>
     <section data-key="offline">${head("Offline")}<div class="card rows"><p>${o == null ? "Speicher wird geprüft …" : o.error ? "Der Offline-Speicher ist hier nicht verfügbar." : o.have >= o.all ? "Alle Fotos und Sounds sind auf diesem Gerät." : `${T.num(o.have)} von ${T.num(o.all)} Fotos und Sounds sind auf diesem Gerät. Was du ansiehst, bleibt gespeichert.`}</p>${o && !o.error && o.have < o.all && html`${track(o.have, o.all)}${o.failed && html`<p class="bad">${o.failed}</p>`}<button class="btn soft" data-act="offline">${icon(o.busy ? "stop" : "download")}${o.busy ? "Anhalten" : "Alles laden, etwa 75 MB"}</button>`}</div></section>
     <section data-key="backup">${head("Sicherung")}<div class="card rows"><p>Dein Fortschritt liegt nur auf diesem Gerät. Eine Sicherung schützt ihn, falls Safari die Daten löscht oder du das iPhone wechselst.</p><div class="pair"><button class="btn soft" data-act="backup">${icon("download")}Sichern</button><label class="btn soft">${icon("upload")}Laden<input type="file" data-input="restore" accept=".json,application/json"></label></div></div></section>
     <div class="card list">${more("#/quellen", "Quellen und Lizenzen")}${more("#/daten", "Stand der Fahrzeugdaten")}</div><button class="plain bad" data-act="reset">Fortschritt löschen</button></div>`;
