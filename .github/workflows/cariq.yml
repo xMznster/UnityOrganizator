@@ -39,12 +39,6 @@ jobs:
           grep -E "warning:" device.log | sort -u | head -30 || true
           mkdir -p ipa/Payload && cp -R dd/Build/Products/Release-iphoneos/CARIQ.app ipa/Payload/
           (cd ipa && zip -qry ../CARIQ-unsigned.ipa Payload) && ls -lh CARIQ-unsigned.ipa
-      - name: Endless mode until it crashes (temporary)
-        run: |
-          DEST=$(xcrun simctl list devices available | grep -E "iPhone [0-9]+ Pro \(" | tail -1 | sed -E 's/.*\(([0-9A-F-]{36})\).*/\1/')
-          xcodebuild test -project CARIQ.xcodeproj -scheme CARIQ -destination "id=$DEST" -derivedDataPath dd CODE_SIGNING_ALLOWED=NO \
-            -only-testing:CARIQUITests/CariqUITests/testEndless -test-iterations 12 -run-tests-until-failure > endless.log 2>&1 \
-            || { grep -E "error:|Test Case.*(failed|passed)|crash|Fatal" endless.log | head -40; exit 1; }
       - name: UI tests
         # Also after a failed device build: one run should report everything that is wrong.
         if: success() || failure()
