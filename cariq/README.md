@@ -30,7 +30,7 @@ Am App-Code ändert sich dabei nichts. Voraussetzung: Python 3.10 oder neuer mit
 
 ## Fotos und Motorsounds
 
-Alle Fotos und Motorsounds sind echte Aufnahmen von Wikimedia Commons unter freier Lizenz. Urheber und Lizenz stehen in
+Alle Fotos und Motorsounds sind echte Aufnahmen unter freier Lizenz, fast alle von Wikimedia Commons, der BMW M3 von archive.org. Urheber und Lizenz stehen in
 `catalog.json`, in der App beim Auto und gesammelt unter Profil → Quellen und Lizenzen. Dieses Repository ist
 öffentlich: **Pressefotos oder Bilder aus der Google-Suche gehören hier nicht hinein**, auch wenn die App privat bleibt.
 Wer eigene Bilder nutzen will, macht zuerst das Repository privat.

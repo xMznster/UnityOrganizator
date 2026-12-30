@@ -22,7 +22,6 @@ from sounds import ELSEWHERE, SOUNDS
 from vehicles import BRANDS, vehicles
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../App/Resources/Catalog")
-TODAY = datetime.date.today().strftime("%d.%m.%Y")
 FREE = re.compile(r"^(cc0|cc[- ]by([- ]sa)?[- ]?\d|public domain|pd\b|copyrighted free use|fal|free art|attribution)", re.I)
 
 
@@ -211,13 +210,18 @@ WORKSHOP = {
 }
 
 
+def wikipedia(article, language="en"):
+    url = page_url(article, f"{language}.wikipedia.org")
+    return dict(title=f"Wikipedia: {article}", url=url, retrieved=commons.retrieved(url))
+
+
 def lesson(l):
     texts = [plain_text(a, "de.wikipedia.org") for a in l["articles"]]
     for check in l.pop("checks"):
         if not any(re.search(check, t) for t in texts):
             raise SystemExit(f"lesson {l['id']}: {check!r} is not in {l['articles']}")
     l["photo"] = photo(l["photo"], "detail", None, "lesson-" + l["id"])
-    l["sources"] = [dict(title=f"Wikipedia: {a}", url=page_url(a, "de.wikipedia.org"), retrieved=TODAY) for a in l.pop("articles")]
+    l["sources"] = [wikipedia(a, "de") for a in l.pop("articles")]
     return l
 
 
@@ -265,12 +269,9 @@ def main():
     if unknown:
         raise SystemExit(f"sounds.py names unknown vehicles: {sorted(unknown)}")
 
-    def source(article, language="en"):
-        return dict(title=f"Wikipedia: {article}", url=page_url(article, f"{language}.wikipedia.org"), retrieved=TODAY)
-
     file = dict(schema=1, version=datetime.date.today().isoformat(), manufacturers=[], models=[], generations=[], engines=[], powertrains=[])
     for b, (name, country, founded, article) in BRANDS.items():
-        m = dict(id=b, name=name, country=country, founded=founded, sources=[source(article)])
+        m = dict(id=b, name=name, country=country, founded=founded, sources=[wikipedia(article)])
         if logos[b]:
             m["logo"] = logos[b]
         file["manufacturers"].append(m)
@@ -284,12 +285,12 @@ def main():
         state, note = status[v["id"]]
         g = dict(id=v["id"], modelID=mid, code=v["generation"], productionStart=v["start"], productionEnd=v["end"], faceliftYear=v["facelift"],
                  bodyStyles=v["bodies"], segment=v["segment"], rarity=v["rarity"], photos=photos[v["id"]], details=parts[v["id"]] or None,
-                 sources=[source(v["article"])], verification=state, verificationNote=note)
+                 sources=[wikipedia(v["article"])], verification=state, verificationNote=note)
         origin, found, _ = technical[v["id"]]
         if v["id"] in sounds:
             g["sound"] = sounds[v["id"]]
         if found:
-            g["engineSource"] = source(origin[1], origin[0])
+            g["engineSource"] = wikipedia(origin[1], origin[0])
         for p in found:
             add_powertrain(file, engines, v, p)
         file["generations"].append({k: x for k, x in g.items() if x is not None})

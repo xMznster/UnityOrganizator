@@ -402,7 +402,7 @@ private func shipped() throws -> Catalog {
     @Test func soundQuestions() throws {
         let catalog = try shipped()
         let recorded = catalog.vehicles.filter { $0.generation.sound != nil }
-        #expect(recorded.count > 30, "\(recorded.count)")
+        #expect(recorded.count >= RoundBuilder.length, "\(recorded.count)")
         for difficulty in Difficulty.allCases {
             var p = PlayerProgress()
             p.difficulty = difficulty

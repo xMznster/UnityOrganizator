@@ -40,6 +40,12 @@ def page(title, host="commons.wikimedia.org"):
     return body.decode("utf-8", "replace") if body else None
 
 
+def retrieved(url):
+    """The day a page was loaded, which is earlier than today when it came from the cache."""
+    path = f"{CACHE}/{hashlib.sha1(url.encode()).hexdigest()}"
+    return time.strftime("%d.%m.%Y", time.localtime(os.path.getmtime(path) if os.path.exists(path) else None))
+
+
 def category(name):
     """({file title: (width, height)}, subcategory names) of a Commons category page, or None if it does not exist."""
     text = page("Category:" + name)
