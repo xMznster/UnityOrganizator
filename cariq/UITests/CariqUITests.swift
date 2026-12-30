@@ -162,8 +162,30 @@ final class CariqUITests: XCTestCase {
         app.buttons["option-right"].tap()
         XCTAssertTrue(app.staticTexts["Richtig, +15 XP"].waitForExistence(timeout: 5))
         shot("31-sound-answer")
-        app.buttons["Motorsound anhalten"].tap()
-        XCTAssertTrue(app.buttons["Motorsound abspielen"].waitForExistence(timeout: 5))
+        // The longest recording takes ten seconds.
+        XCTAssertTrue(app.buttons["Motorsound abspielen"].waitForExistence(timeout: 15), "the button does not notice the end")
+    }
+
+    func testSoundOfACar() {
+        XCTAssertTrue(app.buttons["continueLearning"].waitForExistence(timeout: 20))
+        tab("Lernen")
+        let brand = app.descendants(matching: .any)["brand-volkswagen"].firstMatch
+        brand.scrollIntoView(in: app)
+        brand.tap()
+        let car = app.buttons["vehicle-volkswagen-kafer-typ-1"]
+        XCTAssertTrue(app.buttons["Volkswagen üben"].waitForExistence(timeout: 5))
+        car.scrollIntoView(in: app)
+        car.tap()
+        // Not in a round: there a recording of four seconds may be over before the test gets to stop it.
+        let play = app.buttons["Motorsound abspielen"]
+        XCTAssertTrue(play.waitForExistence(timeout: 5))
+        play.scrollIntoView(in: app)
+        shot("32-sound-car")
+        play.tap()
+        let stop = app.buttons["Motorsound anhalten"]
+        XCTAssertTrue(stop.waitForExistence(timeout: 5), "the recording does not play")
+        stop.tap()
+        XCTAssertTrue(play.waitForExistence(timeout: 2), "the recording does not stop")
     }
 
     func testWorkshop() {
