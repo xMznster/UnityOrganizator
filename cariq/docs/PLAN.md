@@ -16,7 +16,7 @@ Aus Meilenstein 2 bis 5 ist so viel vorgezogen, dass auf dem Startbildschirm jed
 
 - **Weltweite Rangliste:** braucht Konten und Server. Bis dahin vergleicht „Diese Woche“ mit den eigenen Wochen.
 - **Märkte:** Die Motordaten folgen den deutschen Tabellen. US- und Japan-Versionen fehlen oft.
-- **Motorgeräusche für alle Autos:** Bisher haben zehn Autos eine Aufnahme. Infrage kommt nur, was sicher zu einer Baureihe gehört und in Titel oder Beschreibung keinen Nachrüst-Auspuff nennt.
+- **Motorgeräusche für alle Autos:** Bisher haben zwölf Autos eine Aufnahme. Infrage kommt nur, was sicher zu einer Baureihe gehört und in Titel oder Beschreibung keinen Nachrüst-Auspuff nennt.
   Weitere passende Dateien stehen als `WANTED` in `tools/sounds.py`; Wikimedia Commons gab sie beim Bauen nicht heraus (HTTP 429). Mehrere stammen aus YouTube-Videos unter CC BY, deren Lizenz Commons noch nicht gegengeprüft hat.
 - **Cloud, Push, Abos, Mehrspieler:** vorbereitet durch `ProgressRepository` und den austauschbaren Katalog, nicht gebaut.
 

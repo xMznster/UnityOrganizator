@@ -2,7 +2,8 @@
 start and length of the excerpt in seconds.
 
 Only recordings whose title or description names the generation beyond doubt. Left out: aftermarket exhausts,
-race versions, videos with several cars, and names that fit more than one generation (RX-7, MX-5, Elise, Golf GTI …).
+race versions, videos with several cars, names that fit more than one generation (RX-7, MX-5, Elise, Golf GTI …),
+and the Countach, whose recording barely contains the engine.
 """
 YT = " - engine and exhaust sound (YouTube %s).opus"
 M3 = "https://archive.org/download/2008-bmw-m3-e92-s65-exhaust-sound-recordings/DJI_02_20240428_090953.mp3"
@@ -17,9 +18,11 @@ SOUNDS = [
     ("bmw-3er-e30", "318is", "R4", "BMW E30" + YT % "KIcw74dVbcY", 3.0, 9.0),
     ("bmw-3er-e90", "M3", "V8", M3, 447.5, 10.0),
     ("bmw-i8-i12", "i8", "R3", "BMW i8" + YT % "IzZtX5KCbvs", 9.0, 10.0),
+    ("bugatti-chiron", "Chiron", "W16", "Bugatti Chiron" + YT % "BtBU0O3j ZE", 18.0, 10.0),
     ("bugatti-veyron-16-4", "Grand Sport", "W16", "Bugatti Veyron Grand Sport.ogg", 2.0, 4.0),
     ("chevrolet-corvette-c6", "ZR1", "V8", "Chevrolet Corvette C6 ZR1 recorded2010.ogg", 1.0, 6.5),
     ("ferrari-458-italia-f142", "458 Italia", "V8", "Ferrari 458 Italia.ogg", 1.5, 4.0),
+    ("ferrari-f40-f120", "F40", "V8", "Ferrari F40" + YT % "yfF5gtwxBzY", 20.0, 10.0),
     ("lamborghini-aventador", "LP 700-4", "V12", "Lamborghini Aventador LP700-4 (2011).ogg", 1.5, 4.0),
     ("porsche-911-992", "GT3", "B6", "Porsche 992" + YT % "PqvY5ONBjxw", 27.5, 10.0),
     ("toyota-supra-a80", "Supra", "R6", "Toyota Supra (A80)" + YT % "YlRjnMnHRO4", 17.0, 9.0),
@@ -37,16 +40,13 @@ WANTED = [
     ("bmw-5er-e39", "M5", "V8", "BMW M5 E39" + YT % "Qc3mPzkAnuc"),
     ("bmw-5er-e60", "M5", "V10", "BMW M5 E60" + YT % "lFomO9-3vdM"),
     ("bmw-5er-g30", "540i xDrive", "R6", "BMW 540i" + YT % "94PF3qoQmfU"),
-    ("bugatti-chiron", "Chiron", "W16", "Bugatti Chiron" + YT % "BtBU0O3j ZE"),
     ("ferrari-enzo-f140", "Enzo", "V12", "Ferrari Enzo" + YT % "lbF-36BGnNc"),
-    ("ferrari-f40-f120", "F40", "V8", "Ferrari F40" + YT % "yfF5gtwxBzY"),
     ("ferrari-f430-f131", "F430 Spider", "V8", "Ferrari F430 Spider" + YT % "GpMZWVY6Sio"),
     ("ferrari-laferrari-f150", "LaFerrari", "V12", "Ferrari LaFerrari" + YT % "miX50gTQndk"),
     ("ferrari-testarossa-f110", "Testarossa", "V12", "Ferrari Testarossa" + YT % "jOiYsgNQvEM"),
     ("ford-mustang-vi", "GT", "V8", "Ford Mustang GT (S550)" + YT % "2ceiDjGgpI8"),
     ("honda-s2000-ap1", "S2000", "R4", "2002-Honda-F20C.ogg"),
     ("jaguar-f-type-x152", "SVR", "V8", "Jaguar F-Type SVR" + YT % "1aYpunE9cHo"),
-    ("lamborghini-countach", "LP500 S", "V12", "Lamborghini Countach" + YT % "uYv1l31kgKc"),
     ("lamborghini-gallardo", "LP 570-4 Superleggera", "V10", "Lamborghini Gallardo LP570-4 Superleggera.ogg"),
     ("lamborghini-urus", "Urus", "V8", "Lamborghini Urus" + YT % "VohRqzrnZ2U"),
     ("lancia-delta-integrale-831", "HF Integrale", "R4", "Lancia Delta Integrale" + YT % "0qq7MZ00ipI"),
